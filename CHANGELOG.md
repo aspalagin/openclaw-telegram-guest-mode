@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.5 — 2026-12-02
+
+- Guest hint v5: a file must be sent with `final:false`, followed by the final text.
+  Without it `message.send` counts as the complete reply and ends the turn before
+  the model can write anything, so the guest only gets the file.
+- Settle a guest placeholder when the dispatch's own run reached the terminal
+  `completed` outcome without any visible reply: the timer stops and the placeholder
+  becomes the service text, or `File attached.` when files are already in the message.
+  Previously an admission-only settle returned early and the placeholder kept ticking
+  until `retentionMinutes`.
+- Queries with another bound run (sub-agent, child or followup) are left untouched,
+  so a late result still replaces the placeholder.
+- Offline regressions cover the three cases on every supported version.
+
 ## 1.5.4 — 2026-11-12
 
 - Support OpenClaw 2026.11.3 while retaining 2026.10.9 and 2026.11.1.
