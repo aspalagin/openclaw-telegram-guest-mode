@@ -42,7 +42,15 @@ const SETTLE_PREVIOUS = `\t} finally {
 \t\tif (guestAckHandle) await guestAckHandle.settle({ failed: turn.agentRunFailed === true }).catch((err) => logVerbose(\`[hotfix][guest-ack] settle failed: \${String(err)}\`)); // ${MARK}
 \t}
 `;
-const SETTLE_NEW = SETTLE_PREVIOUS.replace("settle({ failed:", "settle({ admissionOnly: true, denied: turn.sendPolicyDenied === true, failed:");
+const SETTLE_V2 = SETTLE_PREVIOUS.replace("settle({ failed:", "settle({ admissionOnly: true, denied: turn.sendPolicyDenied === true, failed:");
+// v3 (settle-completed): an admission-only settle returned silently while the placeholder was up, so a run that ended
+// without any visible reply left the placeholder timer ticking until retentionMinutes. The dispatch now passes
+// completed=true when its own run reached the terminal "completed" outcome (readAgentRunTerminalOutcome); the registry
+// (guest-query-ownership-shared) then clears the timer and replaces the placeholder. The flag lives on guestAckHandle
+// (the kit's own object), not on turn.
+const SETTLE_NEW = SETTLE_V2.replace("settle({ admissionOnly: true,", "settle({ admissionOnly: true, completed: guestAckHandle.runCompleted === true,");
+const COMPLETED_OLD = "\t\tturn.agentRunFailed = readAgentRunTerminalOutcome(turnResult.dispatchResult) === \"failed\";\n";
+const COMPLETED_NEW = `${COMPLETED_OLD}\t\tif (guestAckHandle) guestAckHandle.runCompleted = readAgentRunTerminalOutcome(turnResult.dispatchResult) === "completed"; // ${MARK} (settle-completed)\n`;
 const TOOL_OLD = "async function handleToolStart(turn, payload) {\n\tconst toolName = payload.name?.trim();\n";
 const TOOL_NEW = `async function handleToolStart(turn, payload) {
 \tconst toolName = payload.name?.trim();
@@ -50,10 +58,12 @@ const TOOL_NEW = `async function handleToolStart(turn, payload) {
 `;
 const count = (s, n) => s.split(n).length - 1;
 export function patch(source) {
-  if (source.includes(ARM_NEW) && source.includes(SETTLE_NEW) && source.includes(TOOL_NEW)) return source;
+  if (source.includes(ARM_NEW) && source.includes(SETTLE_NEW) && source.includes(TOOL_NEW) && source.includes(COMPLETED_NEW)) return source;
   let next = source;
   if (next.includes(ARM_PREVIOUS)) next = replaceOnce(next, ARM_PREVIOUS, ARM_NEW, "ownership arm upgrade");
   if (next.includes(SETTLE_PREVIOUS)) next = replaceOnce(next, SETTLE_PREVIOUS, SETTLE_NEW, "admission settle upgrade");
+  if (next.includes(SETTLE_V2)) next = replaceOnce(next, SETTLE_V2, SETTLE_NEW, "settle-completed upgrade (v2 → v3)");
+  if (!next.includes(COMPLETED_NEW)) next = replaceOnce(next, COMPLETED_OLD, COMPLETED_NEW, "guest-ack runCompleted after turn.agentRunFailed");
   if (!next.includes(ARM_NEW)) next = replaceOnce(next, ARM_OLD, ARM_NEW, "guest-ack arm after beginDeliveryCorrelation (runTelegramDispatchTurn)");
   if (!next.includes(SETTLE_NEW)) next = replaceOnce(next, SETTLE_OLD, SETTLE_NEW, "guest-ack settle in runTelegramDispatchTurn finally");
   if (!next.includes(TOOL_NEW)) next = replaceOnce(next, TOOL_OLD, TOOL_NEW, "guest-ack noteTool in handleToolStart");
@@ -72,6 +82,8 @@ export const check = { gate: "required", assertions: [
   contains(MARK, "маркер guest-ack-edit (bot)"),
   contains(ARM_NEW, "arm плейсхолдера в runTelegramDispatchTurn"),
   contains(SETTLE_NEW, "settle в finally runTelegramDispatchTurn"),
+  contains(COMPLETED_NEW, "runCompleted set next to turn.agentRunFailed (settle-completed)"),
+  notContains(SETTLE_V2, "settle v2 without completed remnant"),
   contains(TOOL_NEW, "noteTool в handleToolStart"),
   notContains(ARM_OLD, "непропатченный вход runTelegramDispatchTurn"),
   notContains(ARM_V1, "arm v1 без richMessages/tableMode не остался"),

@@ -1,4 +1,4 @@
-# Current port: 1.5.4 / OpenClaw 2026.10.9, 2026.11.1, and 2026.11.3
+# Current port: 1.5.5 / OpenClaw 2026.10.9, 2026.11.1, and 2026.11.3
 
 The current kit supports 2026.10.9, 2026.11.1, and 2026.11.3. Earlier builds discussed below are
 historical. Content locators/assertions follow the new ingress, reply-deliverer,
@@ -59,7 +59,7 @@ names below are the 2026.9.7 names and are informational only.
 | Target key | Chunk (2026.9.7) | Modules (in order) | Version |
 | --- | --- | --- | --- |
 | `telegram-ingress` | `transport-status-*.mjs` | `telegram-guest-mode-bot.1` | 9.7 re-anchor |
-| `telegram-bot-message` | `bot-message-*.mjs` | `telegram-guest-mode-bot.2`, `guest-plain-bot-hint` (v4), `guest-inbound-kind-user-request`, `guest-ack-edit-bot` (arm v3), `guest-session-per-chat`, `guest-context-isolation`, `guest-inbound-log-sender` | v1.2.1 |
+| `telegram-bot-message` | `bot-message-*.mjs` | `telegram-guest-mode-bot.2`, `guest-plain-bot-hint` (v5: file sends with final:false), `guest-inbound-kind-user-request`, `guest-ack-edit-bot` (arm v3, settle-completed), `guest-session-per-chat`, `guest-context-isolation`, `guest-inbound-log-sender` | v1.2.1 |
 | `telegram-delivery` | `delivery-*.mjs` | `telegram-guest-mode-delivery` (apiRoot helper, English strings), `guest-plain-delivery-normalize`, `guest-single-answer-guard`, `guest-no-chat-fallback`, `guest-ack-edit-delivery` (registry v4: strings in rules), `guest-media-staging-delivery` (v4: uploads through the bot client) | v1.2.1 |
 | `telegram-allowed-updates` | `allowed-updates-*.mjs` | `telegram-guest-allowed-update` (conditional) | n/a on grammy ≥ 1.46 |
 | `telegram-send` | `send-*.mjs` | `telegram-sent-media-file-ids` (v3, rich hook conditional) | v1.2.1 |

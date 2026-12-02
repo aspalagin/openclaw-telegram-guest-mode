@@ -30,5 +30,30 @@ await test('grammy raw upload remains active and unknown errors are not retried'
  assert.equal(result.delivered,false);assert.equal(result.ambiguous,true);
  await h.r.deliverPayloads(S,payload,{runId:'raw-run'});assert.equal(attempts,1);
 });
+await test('settle-completed: a finished run without a reply replaces the placeholder and stops its timer',async()=>{
+ const h=registry(),handle=h.arm('SC');await h.box.placeholder(handle.entry);h.r.bindRun(S,'sc-run','SC');
+ assert.equal(handle.entry.state,'placeholder');assert.ok(handle.entry.progressTimer);
+ await handle.settle({admissionOnly:true});
+ assert.equal(handle.entry.state,'placeholder');assert.equal(handle.entry.settled,false);
+ await handle.settle({admissionOnly:true,completed:true});
+ assert.equal(handle.entry.state,'answered');assert.equal(handle.entry.serviceText,true);assert.equal(handle.entry.progressTimer,undefined);
+ assert.equal(h.calls.at(-1).edit.inline_message_id,'inline-SC');assert.match(h.calls.at(-1).edit.text,/no text reply/);
+});
+await test('settle-completed: a bound child run keeps the placeholder for its later delivery',async()=>{
+ const h=registry(),handle=h.arm('SD');await h.box.placeholder(handle.entry);h.r.bindRun(S,'sd-run','SD');h.r.bindBatch(S,'sd-child',['sd-run']);
+ const edits=h.calls.length;
+ await handle.settle({admissionOnly:true,completed:true});
+ assert.equal(handle.entry.state,'placeholder');assert.equal(handle.entry.settled,false);assert.equal(h.calls.length,edits);
+ const got=await h.r.deliverPayloads(S,[{text:'child result'}],{runId:'sd-child'});
+ assert.equal(got.delivered,true);assert.equal(handle.entry.state,'answered');
+});
+await test('settle-completed: a file sent with final:false and no text ends as an attachment note',async()=>{
+ const h=registry(),handle=h.arm('SM');await h.box.placeholder(handle.entry);h.r.bindRun(S,'sm-run','SM');
+ const attached=await h.r.stageAndAttachMedia(S,{path:'/fixture/a.txt',runId:'sm-run',guestQueryId:'SM'});
+ assert.equal(attached.delivered,true);assert.equal(handle.entry.state,'placeholder');
+ await handle.settle({admissionOnly:true,completed:true});
+ const blocks=h.calls.at(-1).edit.rich_message.blocks;
+ assert.equal(handle.entry.state,'answered');assert.equal(blocks[0].text,'File attached.');assert.equal(blocks[1].document.media,'FILE_ID');
+});
 assert.equal(networkCalls,0);
 console.log(JSON.stringify({pass,fail,networkCalls}));process.exitCode=fail?1:0;
