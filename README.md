@@ -4,7 +4,11 @@ Portable patch layer that adds Telegram Bot API guest-query support
 (`supports_guest_queries` / `guest_message` / `answerGuestQuery`, Bot API 10.3)
 to OpenClaw. Version 1.5.5 supports OpenClaw `2026.10.9`, `2026.11.1`, and `2026.11.3`.
 
-**OpenClaw 2026.12.3:** Guest Mode 1.5.5 requires a separate port for this release. On the pristine 2026.12.3 npm package, its default dry run returns `status=refused` before planning any writes.
+**OpenClaw 2026.12.10 and 2026.12.3 are unsupported by Guest Mode 1.5.5.**
+The installer refuses both builds before writing files. Their npm bundles have
+different code layouts. On each pristine build all 18 default patch groups fail
+to locate their targets. Keep the version guard enabled. See the
+[compatibility checks](HOTFIX_NOTES.md#december-2026-compatibility-checks).
 
 This repository is an operator patch, not an upstream OpenClaw release. It
 patches built `dist/*.mjs` bundles in an installed OpenClaw package, so review

@@ -23,6 +23,23 @@ previously finished child's query is not reused. Existing-run steering retains
 its original owner. Tests execute the bundled dispatcher with mocked admission
 and the real guest registry, including a newer query arriving before delivery.
 
+## December 2026 compatibility checks
+
+On the pristine npm packages for 2026.12.10 and 2026.12.3, the default installer
+returns `status=refused` with zero planned writes. A diagnostic dry run against
+each minified build fails at target discovery for all 18 default patch groups,
+including guest ingress, reply delivery and child follow-up.
+
+To reproduce the check on a disposable unpacked package, run
+`npm run test:unsupported -- /path/to/package`. The test hashes the runtime
+JavaScript before and after each dry run. It exercises ordinary apply only on
+a temporary fixture with a single sentinel file.
+
+For a new port, review the Telegram ingress and delivery paths together with
+query ownership, session isolation and child follow-up. Move the version from
+the guard checks into the supported CI matrix once the full `test:kit` suite
+passes on the pristine release. Keep the tests for existing builds.
+
 ## 2026.11.3 changes
 
 The command-delivery template uses the declared upstream output helper:
