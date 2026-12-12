@@ -46,6 +46,7 @@
     "test:ownership": "node tests/guest-ownership.test.mjs",
     "test:child-followup": "node tests/guest-child-followup.test.mjs",
     "test:policy": "node tests/guest-policy.test.mjs",
+    "test:unsupported": "node tests/unsupported.test.mjs",
     "test:kit": "node tests/kit.test.mjs"
   },
   "license": "MIT"

@@ -27,3 +27,22 @@ jobs:
           tar -xzf "openclaw-ai-$OPENCLAW_VERSION.tgz" --strip-components=1 -C fixture/package/node_modules/@openclaw/ai
       - name: Apply, check, functional regressions, idempotence and version guard
         run: npm run test:kit -- "$RUNNER_TEMP/fixture/package"
+
+  unsupported-builds:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        openclaw: ["2026.12.3", "2026.12.10"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify the version guard leaves the npm build unchanged
+        env:
+          OPENCLAW_VERSION: ${{ matrix.openclaw }}
+        run: |
+          npm pack "openclaw@$OPENCLAW_VERSION" --ignore-scripts --silent --pack-destination "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/fixture"
+          tar -xzf "$RUNNER_TEMP/openclaw-$OPENCLAW_VERSION.tgz" -C "$RUNNER_TEMP/fixture"
+          npm run test:unsupported -- "$RUNNER_TEMP/fixture/package"
