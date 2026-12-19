@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.0-beta.1 — 2026-12-20
+
+- Add an opt-in, hash-pinned installer for the OpenClaw 2026.12.15 npm package.
+- Adapt guest ingress, session isolation, tool restrictions, queue ownership,
+  child follow-up, inline completion and local media delivery.
+- Keep the stable plan separate. Do not combine the December port with
+  Threaded Mode or Rich Media. No Ultrafast option in this beta.
+- Static review only. Not validated for live use.
+
 ## 1.5.5 — 2026-12-02
 
 - Guest hint v5: a file must be sent with `final:false`, followed by the final text.

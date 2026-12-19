@@ -1,0 +1,177 @@
+import "./src-0ci69Prg.mjs";
+import { t as expectDefined } from "./expect-DkJCbmLj.mjs";
+import { u as loadDeliveryQueueEntryInDatabase } from "./delivery-queue-sqlite.types-Bgtze9si.mjs";
+import { c as isProducedSessionDelivery, t as SESSION_DELIVERY_QUEUE_NAME } from "./session-delivery-queue.records-B_FJg6AL.mjs";
+import { a as resolveSubagentChildAuthority, i as resolveSubagentChildAgentId, n as matchesSubagentChildSessionOwner } from "./subagent-child-owner-match-Deb2u9Z4.mjs";
+import { A as compareSubagentRunGeneration, O as isSubagentPausedByYield, i as consumeSubagentPauseNotice, n as clearSubagentPendingDelivery, o as ensureDeliveryState, r as completeRequesterSettleWakeState, w as transitionRequesterSettleWakeState, y as recordRequesterDelivery } from "./subagent-delivery-state-plHHKBy8.mjs";
+import { u as SUBAGENT_ENDED_REASON_KILLED } from "./subagent-control-kill-intent-DQv33199.mjs";
+import { a as bindSubagentRunRecord, c as rowToSubagentRunRecord } from "./subagent-session-read-scope-C9E5UzKb.mjs";
+import { i as writeSubagentRunValuesInDatabase, n as readSubagentRun, r as readSubagentRunRow, t as loadSubagentRunsForChildSessionFromSqlite } from "./subagent-registry.store.sqlite--NhwROK-.mjs";
+import { m as sameRequesterSettleRunIdentity } from "./subagent-requester-settle-identity-CTi-2Jp7.mjs";
+import { isDeepStrictEqual } from "node:util";
+
+//#region src/agents/subagents/completion/subagent-completion-mutation.kernel.ts
+const SUSPENDED_RETENTION_MS = 6048e5;
+const noMutation = (applied) => ({
+	applied,
+	records: [],
+	retiredRunIds: []
+});
+function decodeSubagentCompletionRecord(row, cleanupHandled) {
+	return {
+		subagent: expectDefined(rowToSubagentRunRecord(row), "subagent completion acknowledged native record"),
+		cleanupHandled
+	};
+}
+function retiredCancellationEndedAt(subagent, now) {
+	const endedAt = subagent.execution.endedAt;
+	if (resolveSubagentChildAuthority(subagent).status === "mismatch" || subagent.execution.status !== "terminal" || subagent.execution.outcome?.status !== "error" || subagent.endedReason !== "subagent-killed" || typeof endedAt !== "number" || !Number.isFinite(endedAt) || typeof subagent.cleanupCompletedAt !== "number" || !Number.isFinite(subagent.cleanupCompletedAt) || subagent.cleanupCompletedAt < endedAt || subagent.pauseReason || subagent.killIntent || subagent.suppressAnnounceReason === "steer-restart" || subagent.expectsCompletionMessage !== true || subagent.completion?.required !== true || !subagent.requesterSettleWake || subagent.delivery?.status !== "pending" || subagent.delivery.queueId || endedAt + SUSPENDED_RETENTION_MS > now) return;
+	return endedAt;
+}
+function ownsRetiredCancellation(database, subagent, expected) {
+	const newerSibling = (candidate) => matchesSubagentChildSessionOwner(candidate, subagent.childSessionKey, resolveSubagentChildAgentId(subagent)) && compareSubagentRunGeneration(candidate, subagent) > 0;
+	return compareSubagentRunGeneration(subagent, expected) === 0 && !loadSubagentRunsForChildSessionFromSqlite(subagent.childSessionKey, database).some(newerSibling);
+}
+function markDelivered(subagent, deliveredAt) {
+	Object.assign(ensureDeliveryState(subagent), {
+		status: "delivered",
+		disposition: "delivered",
+		deliveredAt,
+		announcedAt: deliveredAt,
+		lastDropReason: void 0
+	});
+	clearSubagentPendingDelivery(subagent);
+}
+function settleRequesterBatchMemberDelivery(subagent, at) {
+	if (!isSubagentPausedByYield(subagent) && subagent.expectsCompletionMessage !== false && [
+		"pending",
+		"in_progress",
+		"failed",
+		"suspended"
+	].includes(subagent.delivery?.status ?? "pending")) markDelivered(subagent, at);
+}
+function prepareHistorySettledCompletion(expected, now, subagent) {
+	if (!subagent || subagent.execution.status !== "terminal" || isSubagentPausedByYield(subagent) || subagent.expectsCompletionMessage === false || subagent.delivery?.status === "delivered" || (subagent.delivery?.generation ?? 1) !== (expected.delivery?.generation ?? 1)) return;
+	markDelivered(subagent, now);
+	Object.assign(ensureDeliveryState(subagent), { queueId: void 0 });
+	subagent.wakeOnDescendantSettle = void 0;
+	return { subagent };
+}
+function commitCompletionMutations(database, mutations) {
+	const rows = mutations.filter((mutation) => !mutation.retire).map(({ subagent }) => ({
+		row: bindSubagentRunRecord(subagent),
+		cleanupHandled: subagent.cleanupHandled
+	}));
+	const retired = mutations.filter((mutation) => mutation.retire);
+	const retiredRunIds = retired.map(({ subagent }) => subagent.runId);
+	writeSubagentRunValuesInDatabase(database, rows.map(({ row }) => row), retiredRunIds, retiredRunIds.length ? {
+		reason: "requester_settled",
+		terminalRows: new Map(retired.map(({ subagent }) => [subagent.runId, subagent]))
+	} : void 0);
+	return {
+		applied: true,
+		records: rows.map(({ row, cleanupHandled }) => decodeSubagentCompletionRecord(row, cleanupHandled)),
+		retiredRunIds
+	};
+}
+function prepareRequesterBatch(params) {
+	const entries = params.entries;
+	const first = entries[0]?.subagent;
+	const cohort = first?.requesterSettleWake?.batchRunIds?.toSorted().join("\0");
+	return entries.map(({ subagent: expected }) => {
+		const changedOwner = () => /* @__PURE__ */ new Error("subagent completion owner changed before settlement: " + expected.runId);
+		const subagent = structuredClone(expected);
+		if (!subagent.requesterSettleWake || subagent.requesterSessionKey !== first?.requesterSessionKey || subagent.requesterAgentId !== first?.requesterAgentId || subagent.requesterSettleWake.rearmGeneration !== first?.requesterSettleWake?.rearmGeneration || subagent.requesterSettleWake.batchRunIds?.toSorted().join("\0") !== cohort) throw changedOwner();
+		return {
+			expected,
+			subagent
+		};
+	});
+}
+function mutateRequesterBatch(database, params) {
+	if (params.committed) return reconcileRequesterWake(database, params);
+	return commitCompletionMutations(database, prepareRequesterBatch(params).map(({ subagent }) => {
+		if (params.kind === "requesterWake") {
+			if (params.operation.kind === "requesterDelivery") {
+				recordRequesterDelivery(subagent, params.operation.fact);
+				return { subagent };
+			}
+			if (params.operation.kind === "complete") return {
+				subagent,
+				retire: completeRequesterSettleWakeState(subagent)
+			};
+			if (isSubagentPausedByYield(subagent) && Boolean(subagent.requesterSettleWake?.pauseNotice) !== Boolean(params.operation.state.pauseNotice)) throw new Error("Requester pause notice changed before transition");
+			if (subagent.requesterSettleWake?.yieldedFinalDeliverable === true !== (params.operation.state.yieldedFinalDeliverable === true)) throw new Error("Requester wake reply policy changed before transition");
+			transitionRequesterSettleWakeState(subagent, params.operation.state);
+			if (params.operation.requesterDelivery) recordRequesterDelivery(subagent, params.operation.requesterDelivery);
+			return { subagent };
+		}
+		const now = params.now;
+		if (consumeSubagentPauseNotice(subagent)) return { subagent };
+		settleRequesterBatchMemberDelivery(subagent, (params.outcome.delivered ? params.outcome.deliveredAt : void 0) ?? now);
+		return {
+			subagent,
+			retire: completeRequesterSettleWakeState(subagent)
+		};
+	}));
+}
+function reconcileRequesterWake(database, params) {
+	const committed = params.committed;
+	if (!committed || committed.result.applied !== true) throw new Error("Requester wake reconciliation requires its committed native receipt");
+	const result = noMutation(true);
+	for (const { subagent: expected } of params.entries) {
+		const original = committed.entries.find(({ subagent }) => subagent.runId === expected.runId)?.subagent;
+		if (!original || !sameRequesterSettleRunIdentity(original, expected)) throw new Error("Requester wake reconciliation lost its original generation");
+		const row = readSubagentRunRow(database, expected.runId);
+		if (loadSubagentRunsForChildSessionFromSqlite(original.childSessionKey, database).some((candidate) => matchesSubagentChildSessionOwner(candidate, original.childSessionKey, resolveSubagentChildAgentId(original)) && compareSubagentRunGeneration(candidate, original) > 0)) throw new Error("Requester wake reconciliation was superseded");
+		if (committed.result.retiredRunIds.includes(expected.runId)) {
+			if (row) throw new Error("Requester wake retirement has another native owner");
+			result.retiredRunIds.push(expected.runId);
+			continue;
+		}
+		const intended = committed.result.records.find(({ subagent }) => subagent.runId === expected.runId)?.subagent;
+		const current = row && decodeSubagentCompletionRecord(row).subagent;
+		if (!row || !current || !intended || !sameRequesterSettleRunIdentity(current, original) || !sameRequesterSettleRunIdentity(intended, original) || current.pauseReason !== intended.pauseReason || current.completionTarget !== intended.completionTarget || current.expectsCompletionMessage !== intended.expectsCompletionMessage || current.delivery?.generation !== intended.delivery?.generation || !isDeepStrictEqual(current.execution, intended.execution) || !isDeepStrictEqual(current.killIntent, intended.killIntent) || !isDeepStrictEqual(current.killReconciliation, intended.killReconciliation) || !isDeepStrictEqual(current.requesterSettleWake, intended.requesterSettleWake) || current.retireAfterSettle !== intended.retireAfterSettle || params.kind === "requesterBatch" && (!isDeepStrictEqual(current.delivery, intended.delivery) || current.suppressCompletionDelivery !== intended.suppressCompletionDelivery || current.wakeOnDescendantSettle !== intended.wakeOnDescendantSettle)) throw new Error("Requester wake committed state no longer owns reconciliation");
+		result.records.push(decodeSubagentCompletionRecord(row, expected.cleanupHandled));
+	}
+	return result;
+}
+function mutateSubagentCompletionInDatabase(database, mutation) {
+	switch (mutation.kind) {
+		case "settle": {
+			const queued = loadDeliveryQueueEntryInDatabase(database, SESSION_DELIVERY_QUEUE_NAME, mutation.queueId, "pending");
+			const owner = queued?.kind === "agentTurn" ? queued.owner : void 0;
+			const row = readSubagentRunRow(database, mutation.expected.runId);
+			const current = row && decodeSubagentCompletionRecord(row).subagent;
+			const delivery = current?.delivery;
+			if (!current || !delivery || !queued || !isProducedSessionDelivery(queued) || !owner || owner.kind !== "subagent_completion" || owner.runId !== current.runId || owner.generation !== delivery.generation || owner.deadlineAt !== delivery.deadlineAt || (queued.settlementOutcome ?? (queued.acknowledgedAt !== void 0 ? "recovered" : void 0)) !== "recovered" || compareSubagentRunGeneration(current, mutation.expected) !== 0 || current.childSessionKey !== mutation.expected.childSessionKey || current.requesterSessionKey !== mutation.expected.requesterSessionKey || current.requesterStorePath !== mutation.expected.requesterStorePath) throw new Error("Subagent completion settlement lost its produced delivery or native owner");
+			if (delivery.status === "delivered" && delivery.queueId === void 0) return {
+				applied: true,
+				records: [decodeSubagentCompletionRecord(row, mutation.expected.cleanupHandled)],
+				retiredRunIds: []
+			};
+			if (delivery.queueId !== mutation.queueId) throw new Error("Subagent completion owner changed before settlement");
+			return commitCompletionMutations(database, [{ subagent: mutation.subagent }]);
+		}
+		case "settleInHistory": {
+			const prepared = prepareHistorySettledCompletion(mutation.subagent, mutation.now, readSubagentRun(database, mutation.subagent.runId));
+			return prepared ? commitCompletionMutations(database, [prepared]) : noMutation(false);
+		}
+		case "reconcileCancelled": {
+			const { expected, now } = mutation;
+			const endedAt = retiredCancellationEndedAt(expected, now);
+			const marker = expected.killReconciliation;
+			if (endedAt === void 0 || !marker) return noMutation(null);
+			if (!Number.isFinite(marker.killedAt)) return noMutation(false);
+			const current = readSubagentRun(database, expected.runId);
+			if (!current || retiredCancellationEndedAt(current, now) !== endedAt || !ownsRetiredCancellation(database, current, expected)) return noMutation(false);
+			current.killReconciliation = void 0;
+			return commitCompletionMutations(database, [{ subagent: current }]);
+		}
+		case "requesterBatch":
+		case "requesterWake": return mutateRequesterBatch(database, mutation);
+	}
+	throw new Error("Unknown subagent completion mutation");
+}
+
+export { settleRequesterBatchMemberDelivery as i, mutateSubagentCompletionInDatabase as n, retiredCancellationEndedAt as r, decodeSubagentCompletionRecord as t };

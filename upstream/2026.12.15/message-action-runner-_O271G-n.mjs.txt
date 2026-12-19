@@ -1,0 +1,1961 @@
+import { a as asOptionalRecord } from "./record-coerce-BTbqdJ3-.mjs";
+import { p as toErrorObject } from "./error-coercion-DlKnt6w-.mjs";
+import { c as normalizeOptionalLowercaseString, l as normalizeOptionalString } from "./string-coerce-CpTFcSwY.mjs";
+import "./reply-payload-rGITJFIi.mjs";
+import "./agent-scope-CSkFKJAN.mjs";
+import { d as readToolStringParam, l as readStringArrayParam, s as readPositiveIntegerParam } from "./common-cFVFjGWJ.mjs";
+import { c as getReplyPayloadMetadata, j as setReplyPayloadMetadata, o as copyReplyPayloadMetadata, r as appendReplyMediaFailures } from "./reply-payload-C2fWyIgC.mjs";
+import { a as shouldDeferExternalMessageActionTargetResolution, i as prepareExternalMessageActionTargetForResolution, n as isFencedProviderReadAction, t as dispatchChannelMessageAction } from "./message-action-dispatch-AkdJpf2G.mjs";
+import { S as resolveSessionAgentId, p as resolveAgentWorkspaceDir } from "./agent-scope-config-DfKcTXHF.mjs";
+import { d as resolveSessionStorePathCore } from "./paths-CI_y6XoC.mjs";
+import { y as withSessionTranscriptWriteAssertion } from "./transcript-write-context-BUcTa4Aq.mjs";
+import { n as resolveAgentScopedOutboundMediaAccess } from "./read-capability-CNgol7aD.mjs";
+import { t as readBooleanParam } from "./boolean-param-CZHZUBmW.mjs";
+import { t as INTERNAL_MESSAGE_CHANNEL } from "./message-channel-constants-BbP_hczw.mjs";
+import { r as hasPollCreationParams } from "./poll-params-D16FKyO9.mjs";
+import { n as normalizeMessageChannel } from "./message-channel-core-VKEeJ2wM.mjs";
+import { n as normalizeAccountId, r as normalizeOptionalAccountId } from "./account-id-gRsaw9Ww.mjs";
+import { i as withChannelReadAuthority } from "./channel-read-authority-Dsl-AzIe.mjs";
+import { n as jsonResult, o as textResult } from "./tool-results-WgHvdF4o.mjs";
+import { n as readClawHubRecommendations, t as CLAWHUB_RECOMMENDATIONS_CHANNEL_DATA_KEY } from "./clawhub-recommendations-B7jJrHbQ.mjs";
+import { r as createLazyRuntimeModule } from "./lazy-runtime-Ds6M7vp4.mjs";
+import "./message-channel-BEGqjmZ5.mjs";
+import { t as formatErrorMessage } from "./errors-CiWc75T5.mjs";
+import { r as isInsideCode } from "./code-ranges-Cx1wO9Ml.mjs";
+import { n as parseInlineDirectives } from "./directive-tags-batch-D4yl3wbd.mjs";
+import { r as throwIfAborted } from "./deliver-prepare-BxL7XBZu.mjs";
+import { n as findMarkdownCodeRegions } from "./reasoning-tags-DmFg5D1G.mjs";
+import { n as listConfiguredMessageChannels, r as resolveMessageChannelSelection } from "./channel-selection-Dp3Einjs.mjs";
+import { C as OutboundHandoffRejectedError, w as assertOutboundHandoffCurrent } from "./delivery-queue-reconciliation-BsFACcyq.mjs";
+import { a as stripPlainTextToolCallBlocks } from "./payload-BmEB31Xt.mjs";
+import { r as shouldUseInternalSourceReplySink, t as stripFormattedReasoningMessage } from "./formatted-reasoning-message-CLDqD1Xw.mjs";
+import { r as validateExplicitMessageAccountSelection } from "./message-account-selection-D5fgTF3h.mjs";
+import { i as resolveMessageActionOutcome, n as messageActionRequesterMediaContext, t as createChannelActionContext } from "./message-action-contracts-BiCcV6Ay.mjs";
+import { t as MessageActionDeniedError } from "./message-action-denial-Ce14s7W0.mjs";
+import { n as GatewayErrorDetailCodes } from "./gateway-error-details-C9MS8S2x.mjs";
+import "./src-Db9pX25M.mjs";
+import { t as normalizeConversationReadInvocationOrigin } from "./conversation-read-origin-ByHFzN6I.mjs";
+import { a as resolveSendableOutboundReplyParts } from "./reply-payload-parts-DNFJGo29.mjs";
+import { f as isChannelPartialDeliveryError } from "./live-hzMAQcry.mjs";
+import { c as composeSessionSourceAssertion, m as runWithSessionSourceScope } from "./session-source-authority-CmRIFlfv.mjs";
+import { _ as renderMessagePresentationFallbackText, d as normalizeLegacyInteractiveReply, f as normalizeMessagePresentation, n as hasLegacyInteractiveReplyBlocks, o as hasReplyPayloadContent, r as hasMessagePresentationBlocks } from "./payload-BFqc-72Q.mjs";
+import { t as extractToolPayload } from "./tool-payload-DmDHcvv9.mjs";
+import { r as resolvePollMaxSelections } from "./polls-D0zVXMnV.mjs";
+import { f as stripUnsupportedCitationControlMarkers } from "./payloads-DV3mXaYC.mjs";
+import { a as pluginEnvelopeHas, o as projectEmbeddedMessageDeliveryFact, s as projectPluginMessageDeliveryFact } from "./embedded-agent-message-delivery-C1EdyfsZ.mjs";
+import { c as buildCrossContextDecoration, f as resolveEffectiveMessageToolsConfig, l as enforceCrossContextPolicy, p as shouldApplyCrossContextMarker, r as isMessagingToolDeliveryAction, s as applyCrossContextDecoration, u as enforceMessageActionAllowlist } from "./embedded-agent-messaging-Dm-gZ56G.mjs";
+import { n as isDeliveredCurrentSourceReplyAsync, r as mirrorDeliveredSourceReplyToTranscript } from "./source-reply-mirror-BV0D3XtR.mjs";
+import { a as loadMessageGatewayRuntime, i as isUnsettledGatewayRequestTimeout, n as sendPoll, o as resolveGatewayIdempotencyKey, r as GATEWAY_SEND_RECONCILIATION_TIMEOUT_MS, s as resolveOutboundMessageGatewayOptions, t as sendMessage } from "./message-tIC_v2su.mjs";
+import { i as stampAgentControls } from "./agent-control-2lAVc6gT.mjs";
+import { t as createSubsystemLogger } from "./subsystem-CSuaRnst.mjs";
+import { b as pluginActionSendRecorded, x as runPluginActionHistoryScope, y as commitConfirmedVisibleMessage } from "./delivery-queue-recovery-CXwRvn1o.mjs";
+import { a as normalizeSandboxMediaParams, c as rejectExecLooseningControls, d as resolveExtraActionMediaSourceParamKeysAsync, f as waitForLocalMessageMedia, i as isLocalMessageMediaSource, l as requirePresentationTableCaptions, n as collectAttachmentSources, o as normalizeSandboxMediaSource, r as hydrateAttachmentParamsForAction, s as parseJsonMessageParam, t as collectActionMediaSourceHints, u as resolveAttachmentMediaPolicy } from "./message-action-params-C2veJRIz.mjs";
+import { t as buildOutboundSessionContext } from "./session-context-B8PVZqI0.mjs";
+import { i as resolveChannelDefaultAccountId } from "./helpers-Cd4fe_ER.mjs";
+import { r as readTrimmedStringAlias } from "./string-readers-CdTvPGel.mjs";
+import { i as actionRequiresTarget, n as resolveImplicitMessageActionTarget, o as hasPotentialPluginActionParam, t as normalizeMessageActionInput } from "./message-action-normalization-CICg7XZN.mjs";
+import { n as resolveMessageAgentBinding, t as addTargetCandidates } from "./message-agent-binding-ByuxYSnF.mjs";
+import { i as missingMessageActionTargetError, n as invalidMessageActionTargetError } from "./target-errors-CihWlpA7.mjs";
+import { i as resolveChannelTarget } from "./target-resolver-BvRg_PTr.mjs";
+import { c as resolveResponsePrefix, i as resolveAgentIdentity } from "./identity-rTbwEhd5.mjs";
+import { l as resolveManagedMediaRoot } from "./sandbox-paths-CWYwpdEo.mjs";
+import { a as resolveResponsePrefixTemplate } from "./normalize-reply-cfzCBCeH.mjs";
+import { n as normalizeOutboundLocation } from "./location-CLRIvK_g.mjs";
+import "./sessions-DmY1062v.mjs";
+import { i as readSessionEntryReadOnlyInWorker } from "./session-entry-read-runtime-DfNH54_S.mjs";
+import { s as resolveOutboundMediaMaxBytes } from "./configured-max-bytes-DmoYHITW.mjs";
+import { t as resolveLocalMediaPath } from "./local-media-path-BE_G1VtV.mjs";
+import { r as stageOutboundAttachmentFromUrl } from "./outbound-attachment-f0fX-EJN.mjs";
+import { t as dedupeByKey } from "./dedupe-by-key-Bdyq9B5M.mjs";
+import "./code-regions-CDjUL4KF.mjs";
+import { c as shouldAttemptTtsPayload } from "./tts-config-CAhe0xIa.mjs";
+import { n as prepareTtsPreferences } from "./tts-preferences-DudjRiQK.mjs";
+import "./directive-tags-CGUrnE3r.mjs";
+import { r as isPathInside } from "./path-guards-DGttsOJI.mjs";
+import { a as resolveOutboundSessionRoute, r as ensureOutboundSessionEntry } from "./outbound-session-BEK2W9i-.mjs";
+import { n as getRuntimeVisibleChannelPlugin } from "./runtime-visible-channels-CACLIcba.mjs";
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+
+//#region src/infra/outbound/message-action-result-acceptance.ts
+function hasAcceptedMessageActionResult(result, acceptOwnerConfirmedMutation = false) {
+	if (result.kind === "broadcast" || result.dryRun || !isMessagingToolDeliveryAction("message", { action: result.action })) return false;
+	const values = [result.payload, result.toolResult];
+	const envelopes = values.map(projectPluginMessageDeliveryFact);
+	const delivery = projectEmbeddedMessageDeliveryFact(result, true);
+	if (delivery?.status === "dryRun" || envelopes.some((envelope) => envelope?.status === "dryRun")) return false;
+	if (!resolveMessageActionOutcome(result).ok) return delivery?.partialDelivery || envelopes.some((envelope) => envelope?.partialDelivery);
+	if (values.some((value) => pluginEnvelopeHas(value, "failure")) || envelopes.some((envelope) => envelope && (envelope.status !== "settled" || envelope.partialDelivery)) || result.handledBy === "plugin" && !pluginEnvelopeHas(result.payload, "ok")) return false;
+	const ownerConfirmedMutation = acceptOwnerConfirmedMutation && result.kind === "action" && result.handledBy === "plugin" && pluginEnvelopeHas(result.payload, "ok");
+	return delivery?.status === "settled" && !delivery.partialDelivery && (result.kind === "send" && result.handledBy === "core" && result.sendResult?.deliveryStatus === "sent" || delivery.primaryPlatformMessageId && delivery.primaryPlatformMessageId.toLowerCase() !== "unknown" || ownerConfirmedMutation);
+}
+async function annotateSourceDelivery(result, ctx, replyToIsExplicit) {
+	const authorization = ctx.input.messageActionAuthorization;
+	if (result.kind === "broadcast" || !authorization?.toolContext) return result;
+	const mirrorParams = {
+		action: result.action,
+		channel: ctx.channel,
+		actionParams: ctx.params,
+		cfg: ctx.cfg,
+		accountId: ctx.accountId,
+		currentAccountId: authorization.requesterAccountId ?? ctx.input.defaultAccountId,
+		sessionKey: ctx.input.sourceReplySessionKey,
+		sessionId: ctx.input.sessionId,
+		agentId: ctx.agentId,
+		toolContext: authorization.toolContext,
+		deliveredPayload: result.payload,
+		replyToIsExplicit
+	};
+	let matches;
+	try {
+		throwIfAborted(ctx.abortSignal);
+		ctx.input.assertDirectAdapterHandoff?.();
+		matches = await isDeliveredCurrentSourceReplyAsync(mirrorParams);
+		throwIfAborted(ctx.abortSignal);
+		ctx.input.assertDirectAdapterHandoff?.();
+	} catch (error) {
+		if (hasAcceptedMessageActionResult(result, authorization.scheduled !== void 0)) return result;
+		throw error;
+	}
+	if (!matches) return result;
+	const payload = asOptionalRecord(result.payload);
+	const details = asOptionalRecord(result.toolResult?.details);
+	return {
+		...result,
+		payload: payload ? {
+			...payload,
+			sourceReplyRoute: "current-source"
+		} : result.payload,
+		...result.toolResult ? { toolResult: {
+			...result.toolResult,
+			details: {
+				...details,
+				sourceReplyRoute: "current-source"
+			}
+		} } : {}
+	};
+}
+
+//#region src/infra/outbound/message-action-threading.ts
+function suppressesImplicitThreading(actionParams) {
+	return actionParams.topLevel === true || actionParams.threadId === null;
+}
+function resolveAndApplyOutboundThreadId(actionParams, context) {
+	const threadId = readToolStringParam(actionParams, "threadId");
+	if (!threadId && suppressesImplicitThreading(actionParams)) return;
+	const replyToId = readToolStringParam(actionParams, "replyTo");
+	const autoResolvedThreadId = threadId ? void 0 : context.resolveAutoThreadId?.({
+		cfg: context.cfg,
+		accountId: context.accountId,
+		to: context.to,
+		toolContext: context.toolContext,
+		replyToId: context.replyToIsExplicit === false ? void 0 : replyToId
+	});
+	const resolvedThreadId = threadId ?? autoResolvedThreadId;
+	if (autoResolvedThreadId && !actionParams.threadId) actionParams.threadId = autoResolvedThreadId;
+	if (replyToId && resolvedThreadId) {
+		const canonicalReplyToId = context.resolveReplyTransport?.({
+			cfg: context.cfg,
+			accountId: context.accountId,
+			threadId: resolvedThreadId,
+			replyToId,
+			replyToIsExplicit: context.replyToIsExplicit
+		})?.replyToId;
+		if (canonicalReplyToId && replyToId !== canonicalReplyToId) actionParams.replyTo = canonicalReplyToId;
+	}
+	return resolvedThreadId ?? void 0;
+}
+function resolveAndApplyOutboundReplyToId(actionParams, context) {
+	const explicitReplyToId = readToolStringParam(actionParams, "replyTo");
+	const configuredMode = context.toolContext?.replyToMode ?? "off";
+	const mode = configuredMode === "batched" ? "first" : configuredMode;
+	if (explicitReplyToId) {
+		if (mode === "first") {
+			const hasRepliedRef = context.toolContext?.hasRepliedRef;
+			if (hasRepliedRef) hasRepliedRef.value = true;
+		}
+		return {
+			replyToId: explicitReplyToId,
+			source: "explicit"
+		};
+	}
+	if (suppressesImplicitThreading(actionParams)) return;
+	const { channel, toolContext, matchesToolContextTarget } = context;
+	const currentChannelId = toolContext?.currentChannelId?.trim();
+	const currentMessagingTarget = toolContext?.currentMessagingTarget?.trim();
+	if (!currentChannelId && !currentMessagingTarget) return;
+	const currentChannelProvider = toolContext?.currentChannelProvider?.trim();
+	if (currentChannelProvider && currentChannelProvider !== channel) return;
+	const explicitTarget = readToolStringParam(actionParams, "target") ?? readToolStringParam(actionParams, "to") ?? readToolStringParam(actionParams, "channelId");
+	if (explicitTarget) {
+		const target = explicitTarget.trim();
+		if (!(toolContext && matchesToolContextTarget?.({
+			target,
+			toolContext
+		})) && target !== currentMessagingTarget && target !== currentChannelId) return;
+	}
+	const currentMessageId = context.toolContext?.currentMessageId;
+	if (currentMessageId == null || mode === "off") return;
+	if (mode === "first") {
+		const hasRepliedRef = context.toolContext?.hasRepliedRef;
+		if (hasRepliedRef?.value) return;
+		if (hasRepliedRef) hasRepliedRef.value = true;
+	}
+	const resolvedReplyToId = typeof currentMessageId === "number" ? String(currentMessageId) : currentMessageId.trim();
+	if (!resolvedReplyToId) return;
+	actionParams.replyTo = resolvedReplyToId;
+	return {
+		replyToId: resolvedReplyToId,
+		source: "implicit",
+		mode
+	};
+}
+
+//#region src/infra/outbound/outbound-send-service.ts
+const log$1 = createSubsystemLogger("outbound/send-service");
+function materializeMessagePresentationFallback(params) {
+	const presentation = normalizeMessagePresentation(params.payload.presentation);
+	const text = (params.text ?? params.payload.text ?? "").trim();
+	const fallback = presentation ? renderMessagePresentationFallbackText({ presentation }) : "";
+	return !fallback || text.includes(fallback) ? text : [text, fallback].filter(Boolean).join("\n\n");
+}
+function hasCorePresentationDelivery(outbound) {
+	return Boolean(outbound?.sendPayload || outbound?.sendText || outbound?.sendFormattedText);
+}
+function markAgentControls(payload) {
+	if (!payload.presentation && !payload.interactive) return payload;
+	const marked = stampAgentControls(payload);
+	return copyReplyPayloadMetadata(payload, {
+		...payload,
+		presentation: normalizeMessagePresentation(marked.presentation),
+		interactive: normalizeLegacyInteractiveReply(marked.interactive)
+	});
+}
+async function tryHandleWithPluginAction(params) {
+	if (params.ctx.dryRun) return null;
+	const mediaAccess = resolveAgentScopedOutboundMediaAccess({
+		cfg: params.ctx.cfg,
+		agentId: params.ctx.agentId,
+		mediaSources: collectActionMediaSourceHints(params.ctx.params, void 0, { structuredAttachments: params.action === "send" ? "all" : void 0 }),
+		...messageActionRequesterMediaContext(params.ctx.input),
+		messageProvider: params.ctx.input.sessionKey ? void 0 : params.ctx.channel,
+		accountId: (params.ctx.input.sessionKey ? params.ctx.input.requesterAccountId ?? params.ctx.accountId : params.ctx.accountId) ?? void 0,
+		mediaAccess: params.ctx.mediaAccess
+	});
+	const handled = await dispatchChannelMessageAction(createChannelActionContext({
+		ctx: params.ctx,
+		action: params.action,
+		mediaAccess,
+		reply: params.reply
+	}));
+	if (!handled) return null;
+	const deliveryFact = projectPluginMessageDeliveryFact(handled);
+	if (!deliveryFact || deliveryFact.status === "settled") await params.onHandled?.(deliveryFact);
+	return {
+		handledBy: "plugin",
+		payload: extractToolPayload(handled),
+		toolResult: handled
+	};
+}
+async function executeSendAction(params) {
+	throwIfAborted(params.ctx.abortSignal);
+	const defaultPayload = params.payload ?? {
+		text: params.message,
+		mediaUrl: params.mediaUrl,
+		mediaUrls: params.mediaUrls,
+		audioAsVoice: params.asVoice === true
+	};
+	const queuePolicy = params.bestEffort === false || params.ctx.input.requireQueuePersistence ? "required" : "best_effort";
+	const requiresCoreDelivery = params.ctx.input.forceCoreDelivery === true || params.ctx.input.requireQueuePersistence === true;
+	const channelPlugin = params.ctx.channelPlugin;
+	const prepareSendPayload = !requiresCoreDelivery && channelPlugin.outbound ? channelPlugin.actions?.prepareSendPayload : void 0;
+	const preparedPayload = prepareSendPayload ? await prepareSendPayload({
+		ctx: createChannelActionContext({
+			ctx: params.ctx,
+			action: "send",
+			reply: params.reply
+		}),
+		to: params.to,
+		payload: defaultPayload,
+		replyToId: params.reply?.replyToId,
+		replyToIdSource: params.reply?.source,
+		threadId: params.threadId
+	}) : void 0;
+	const presentation = normalizeMessagePresentation(defaultPayload.presentation);
+	const unmarkedCorePayload = requiresCoreDelivery ? defaultPayload : preparedPayload || (!prepareSendPayload && presentation && hasCorePresentationDelivery(channelPlugin.outbound) ? defaultPayload : null);
+	const corePayload = unmarkedCorePayload && markAgentControls(unmarkedCorePayload);
+	const producerSession = buildOutboundSessionContext({
+		cfg: params.ctx.cfg,
+		agentId: params.ctx.agentId,
+		sessionKey: params.ctx.input.sourceReplySessionKey,
+		policySessionKey: params.ctx.input.sessionKey,
+		conversationType: params.ctx.conversationType,
+		requesterAccountId: params.ctx.input.requesterAccountId ?? params.ctx.accountId,
+		requesterSenderId: params.ctx.input.requesterSenderId,
+		requesterSenderName: params.ctx.input.requesterSenderName,
+		requesterSenderUsername: params.ctx.input.requesterSenderUsername,
+		requesterSenderE164: params.ctx.input.requesterSenderE164
+	});
+	if (!corePayload) {
+		const pluginMessage = presentation ? materializeMessagePresentationFallback({
+			payload: defaultPayload,
+			text: params.message
+		}) : params.message;
+		const pluginCtx = pluginMessage === params.message ? params.ctx : {
+			...params.ctx,
+			params: {
+				...params.ctx.params,
+				message: pluginMessage
+			}
+		};
+		let pluginHandled;
+		try {
+			pluginHandled = await runPluginActionHistoryScope(producerSession, () => tryHandleWithPluginAction({
+				ctx: pluginCtx,
+				action: "send",
+				reply: params.reply,
+				onHandled: async (deliveryFact) => {
+					try {
+						await params.ctx.onSendAccepted?.();
+						if (!deliveryFact || deliveryFact.partialDelivery || pluginActionSendRecorded()) return;
+						if (deliveryFact.createdThreadIds.length > 1) {
+							log$1.warn("Confirmed plugin outbound transcript skipped: multiple delivery threads");
+							return;
+						}
+						const threadId = deliveryFact.createdThreadIds[0] ?? params.threadId;
+						const threadChanged = threadId != null && String(threadId) !== String(params.ctx.transcriptRoute?.threadId ?? params.threadId);
+						const result = await commitConfirmedVisibleMessage({
+							config: params.ctx.cfg,
+							channel: params.ctx.channel,
+							to: params.to,
+							accountId: params.ctx.accountId ?? void 0,
+							threadId,
+							route: threadChanged ? void 0 : params.ctx.transcriptRoute,
+							producer: producerSession,
+							payload: {
+								...defaultPayload,
+								text: pluginMessage
+							},
+							deliveryId: params.ctx.input.deliveryIntentId ?? params.ctx.idempotencyKey ?? randomUUID(),
+							payloadIndex: 0,
+							signal: params.ctx.abortSignal,
+							assertDirectAdapterHandoff: params.ctx.input.assertDirectAdapterHandoff
+						});
+						const diagnostic = result.ok ? result.diagnostics : result.reason;
+						if (diagnostic) log$1.warn(`Confirmed plugin outbound transcript: ${diagnostic}`);
+					} catch (error) {
+						log$1.warn(`Confirmed plugin outbound transcript commit failed: ${formatErrorMessage(error)}`);
+					}
+				}
+			}));
+		} catch (error) {
+			if (isChannelPartialDeliveryError(error)) await params.ctx.onSendAccepted?.();
+			throw error;
+		}
+		if (pluginHandled) return {
+			...pluginHandled,
+			deliveredPayloads: [{
+				...defaultPayload,
+				text: pluginMessage
+			}]
+		};
+	}
+	throwIfAborted(params.ctx.abortSignal);
+	const message = corePayload && normalizeMessagePresentation(corePayload.presentation) && channelPlugin.outbound?.deliveryMode === "gateway" ? materializeMessagePresentationFallback({
+		payload: corePayload,
+		text: params.message
+	}) : params.message;
+	const deliveredPayloads = [];
+	const result = await sendMessage({
+		cfg: params.ctx.cfg,
+		to: params.to,
+		content: message,
+		...corePayload ? { payloads: [corePayload] } : {},
+		agentId: params.ctx.agentId,
+		requesterSessionKey: params.ctx.input.sessionKey,
+		session: producerSession,
+		mediaUrl: params.mediaUrl || void 0,
+		mediaUrls: params.mediaUrls,
+		buffer: params.buffer,
+		filename: params.filename,
+		contentType: params.contentType,
+		asVoice: params.asVoice,
+		channel: params.ctx.channel || void 0,
+		accountId: params.ctx.accountId ?? void 0,
+		conversationReadOrigin: normalizeConversationReadInvocationOrigin(params.ctx.input.conversationReadOrigin),
+		reply: params.reply,
+		threadId: params.threadId,
+		gifPlayback: params.gifPlayback,
+		forceDocument: params.forceDocument,
+		dryRun: params.ctx.dryRun,
+		bestEffort: params.bestEffort ?? void 0,
+		queuePolicy,
+		deps: params.ctx.input.deps,
+		gateway: params.ctx.gateway,
+		gatewayClientScopes: params.ctx.input.gatewayClientScopes,
+		idempotencyKey: params.ctx.idempotencyKey,
+		runId: params.ctx.input.runId,
+		executionIdentityToken: params.ctx.input.executionIdentityToken,
+		abortSignal: params.ctx.abortSignal,
+		silent: params.ctx.silent,
+		mediaAccess: params.ctx.mediaAccess,
+		preparedMessageId: params.ctx.input.preparedMessageId,
+		preparedPlugin: params.ctx.channelPlugin,
+		gatewayOwnedDelivery: params.ctx.input.gatewayOwnedDelivery,
+		deliveryIntentId: params.ctx.input.deliveryIntentId,
+		deliveryCompletion: params.ctx.input.deliveryCompletion,
+		transcriptRoute: params.ctx.transcriptRoute,
+		conversationDeliveryTarget: params.ctx.input.conversationDeliveryTarget,
+		deliveryRetryOwner: params.ctx.deliveryRetryOwner,
+		requireUnknownSendReconciliation: params.ctx.input.requireQueuePersistence ? false : void 0,
+		onDeliveryIntent: params.ctx.input.onDeliveryIntent,
+		onDeliveryAttempt: params.ctx.input.onDeliveryAttempt,
+		withDirectAdapterHandoff: params.ctx.input.withDirectAdapterHandoff,
+		onDeliveryResult: async (evidence) => {
+			await params.ctx.onSendAccepted?.();
+			await params.ctx.input.onDeliveryResult?.(evidence);
+		},
+		onPlatformSendDispatch: params.ctx.input.onPlatformSendDispatch,
+		assertDirectAdapterHandoff: params.ctx.input.assertDirectAdapterHandoff,
+		skipQueue: params.ctx.input.skipQueue,
+		onDeliveredPayload: (payload) => deliveredPayloads.push(payload)
+	});
+	const deliveredText = result.deliveryStatus === "sent" && deliveredPayloads.every((payload) => payload.mediaUrls.length === 0 && payload.audioAsVoice !== true) ? deliveredPayloads.map((payload) => payload.text).filter((text) => text.trim()).join("\n") : "";
+	return {
+		handledBy: "core",
+		payload: result,
+		...deliveredText ? { deliveredText } : {},
+		deliveredPayloads,
+		sendResult: result
+	};
+}
+async function executePollAction(params) {
+	const pluginHandled = await tryHandleWithPluginAction({
+		ctx: params.ctx,
+		action: "poll"
+	});
+	if (pluginHandled) return pluginHandled;
+	const corePoll = params.resolveCorePoll();
+	const result = await sendPoll({
+		...corePoll,
+		cfg: params.ctx.cfg,
+		channel: params.ctx.channel,
+		accountId: params.ctx.accountId ?? void 0,
+		silent: params.ctx.silent ?? void 0,
+		dryRun: params.ctx.dryRun,
+		gateway: params.ctx.gateway,
+		idempotencyKey: params.ctx.idempotencyKey,
+		preparedPlugin: params.ctx.channelPlugin,
+		gatewayOwnedDelivery: params.ctx.input.gatewayOwnedDelivery,
+		sessionKey: params.ctx.input.sourceReplySessionKey,
+		inboundEventKind: params.ctx.input.inboundEventKind,
+		onPlatformSendDispatch: params.ctx.input.onPlatformSendDispatch,
+		assertDirectAdapterHandoff: params.ctx.input.assertDirectAdapterHandoff
+	});
+	return {
+		handledBy: "core",
+		payload: result,
+		pollResult: result
+	};
+}
+
+//#region src/infra/outbound/message-action-execution.ts
+const MESSAGE_ACTION_RECONCILIATION_MAX_MS = 54e4;
+const MESSAGE_ACTION_INITIAL_SEND_TIMEOUT_MAX_MS = 3e4;
+function assertMessageDeliveryCurrent(input) {
+	throwIfAborted(input.abortSignal);
+	input.assertDirectAdapterHandoff?.();
+	input.messageActionAuthorization?.scheduled?.assertCurrent();
+	input.messageActionAuthorization?.deliveryAttempt?.assertCurrent();
+}
+function captureMessageDeliveryAuthority(input) {
+	return composeSessionSourceAssertion([
+		input.assertDirectAdapterHandoff,
+		input.messageActionAuthorization?.scheduled?.assertCurrent,
+		input.messageActionAuthorization?.deliveryAttempt?.assertCurrent
+	], (assertSources) => {
+		throwIfAborted(input.abortSignal);
+		assertSources();
+	});
+}
+async function beforeMessageDeliveryAttempt(input) {
+	const deliveryAttempt = input.messageActionAuthorization?.deliveryAttempt;
+	if (!deliveryAttempt) return;
+	assertMessageDeliveryCurrent(input);
+	await deliveryAttempt.beforeAttempt();
+	assertMessageDeliveryCurrent(input);
+}
+function projectMessageActionPartialDelivery(error) {
+	const directDelivery = isChannelPartialDeliveryError(error) ? error.deliveryResult : void 0;
+	const gatewayDelivery = error instanceof Error && error.name === "GatewayClientRequestError" ? asOptionalRecord(asOptionalRecord(error)?.details)?.partialDelivery : void 0;
+	const deliveryResult = directDelivery ?? gatewayDelivery;
+	return deliveryResult === void 0 ? void 0 : {
+		ok: false,
+		deliveryStatus: "partial_failed",
+		sentBeforeError: true,
+		error: formatErrorMessage(error),
+		result: deliveryResult
+	};
+}
+function projectGatewayQueuedDeliveryResult(error) {
+	if (!(error instanceof Error) || error.name !== "GatewayClientRequestError") return;
+	if (asOptionalRecord(asOptionalRecord(error)?.details)?.code !== GatewayErrorDetailCodes.OUTBOUND_DELIVERY_QUEUED) return;
+	return {
+		status: "delivery_queued",
+		delivered: false,
+		message: `Delivery is pending: ${error.message}. The gateway owns retry or reconciliation; delivery is not yet confirmed. Do not resend it.`
+	};
+}
+async function applyMessageCrossContextMarker(params) {
+	if (!shouldApplyCrossContextMarker(params.action) || !params.toolContext) return params.message;
+	const decoration = await buildCrossContextDecoration({
+		cfg: params.cfg,
+		channel: params.channel,
+		target: params.target,
+		toolContext: params.toolContext,
+		accountId: params.accountId ?? void 0,
+		agentId: params.agentId ?? void 0
+	});
+	if (!decoration) return params.message;
+	const applied = applyCrossContextDecoration({
+		message: params.message,
+		decoration,
+		preferPresentation: params.preferPresentation
+	});
+	params.args.message = applied.message;
+	if (applied.presentation) {
+		const existing = normalizeMessagePresentation(params.args.presentation);
+		params.args.presentation = existing ? {
+			...existing,
+			blocks: [...applied.presentation.blocks, ...existing.blocks]
+		} : applied.presentation;
+	}
+	return applied.message;
+}
+async function executeGatewayAction(ctx, params) {
+	if (ctx.dryRun || !ctx.gateway) return null;
+	const channelPlugin = ctx.channelPlugin;
+	const executionMode = channelPlugin.actions?.resolveExecutionMode?.({
+		action: params.action,
+		args: ctx.params
+	}) ?? "local";
+	const sourceSend = params.action === "send" && ctx.input.actionOrigin === "message-tool" && ctx.input.messageActionAuthorization?.toolContext?.currentChannelProvider === ctx.channel;
+	const supportsCanonicalGatewayDelivery = (executionMode === "gateway" || (sourceSend || Boolean(ctx.input.messageActionAuthorization?.scheduled && ctx.gateway.request)) && channelPlugin.outbound?.deliveryMode === "gateway") && (params.action === "send" && Boolean(channelPlugin.message?.send?.text || channelPlugin.outbound?.sendText || channelPlugin.outbound?.sendPayload) || params.action === "poll" && Boolean(channelPlugin.outbound?.sendPoll)) && (!channelPlugin.actions?.handleAction || channelPlugin.actions.supportsAction?.({ action: params.action }) === false);
+	if (!channelPlugin.actions?.handleAction && !supportsCanonicalGatewayDelivery) return null;
+	if (executionMode !== "gateway" && !supportsCanonicalGatewayDelivery) return null;
+	const conversationReadOrigin = normalizeConversationReadInvocationOrigin(ctx.input.conversationReadOrigin);
+	const idempotencyKey = await resolveGatewayIdempotencyKey(normalizeOptionalString(ctx.params.idempotencyKey));
+	const requestContext = {
+		sourceReplyFinal: ctx.input.sourceReplyFinal,
+		sourceReplyToolCallId: ctx.input.sourceReplyToolCallId
+	};
+	const agentRuntimeIdentityToken = ctx.gateway.request ? void 0 : await ctx.gateway.resolveAgentRuntimeIdentityToken?.(requestContext);
+	let payload;
+	try {
+		const messageGateway = ctx.gateway;
+		const abortSignal = ctx.input.abortSignal;
+		const assertDirectAdapterHandoff = ctx.input.assertDirectAdapterHandoff;
+		const actionParams = {
+			channel: ctx.channel,
+			action: params.action,
+			params: ctx.params,
+			...params.reply ? { reply: params.reply } : {},
+			accountId: ctx.accountId ?? void 0,
+			senderIsOwner: ctx.input.senderIsOwner,
+			sessionKey: ctx.input.sessionKey,
+			sessionId: ctx.input.sessionId,
+			inboundTurnKind: ctx.input.inboundEventKind,
+			agentId: ctx.agentId,
+			...conversationReadOrigin === "direct-operator" ? { conversationReadOrigin } : {},
+			idempotencyKey
+		};
+		const { callGatewayLeastPrivilege } = await loadMessageGatewayRuntime();
+		const gateway = resolveOutboundMessageGatewayOptions(messageGateway);
+		const timeoutMs = actionParams.action === "send" ? Math.min(gateway.timeoutMs, MESSAGE_ACTION_INITIAL_SEND_TIMEOUT_MAX_MS) : gateway.timeoutMs;
+		const call = {
+			...gateway,
+			method: "message.action",
+			params: actionParams,
+			timeoutMs,
+			signal: abortSignal,
+			agentRuntimeIdentityToken
+		};
+		const request = (options) => messageGateway?.request ? messageGateway.request(options, requestContext) : callGatewayLeastPrivilege(options);
+		try {
+			payload = await runWithSessionSourceScope(assertDirectAdapterHandoff, async () => {
+				assertOutboundHandoffCurrent(assertDirectAdapterHandoff);
+				return request(call);
+			}, { checkAfter: false });
+		} catch (error) {
+			if (actionParams.action !== "send" || !await isUnsettledGatewayRequestTimeout(error)) throw error;
+			throwIfAborted(abortSignal);
+			const reconciliationSignal = abortSignal ? AbortSignal.any([abortSignal, AbortSignal.timeout(MESSAGE_ACTION_RECONCILIATION_MAX_MS)]) : void 0;
+			payload = await request({
+				...call,
+				timeoutMs: abortSignal ? null : Math.max(call.timeoutMs, GATEWAY_SEND_RECONCILIATION_TIMEOUT_MS),
+				signal: reconciliationSignal
+			});
+		}
+	} catch (error) {
+		const partialDelivery = ctx.input.messageActionAuthorization?.scheduled ? projectMessageActionPartialDelivery(error) : void 0;
+		if (partialDelivery !== void 0) payload = partialDelivery;
+		else throw error;
+	}
+	const result = params.result(payload);
+	if (!supportsCanonicalGatewayDelivery) return result;
+	const partialDelivery = asOptionalRecord(payload)?.deliveryStatus === "partial_failed";
+	if (result.kind === "send" || result.kind === "poll") return {
+		...result,
+		handledBy: "core",
+		...partialDelivery ? {} : result.kind === "send" ? { sendResult: payload } : { pollResult: payload }
+	};
+	return result;
+}
+async function executeMessagePoll(ctx) {
+	const { cfg, params, channel, channelPlugin, accountId, dryRun, input, agentId, abortSignal } = ctx;
+	throwIfAborted(abortSignal);
+	const action = "poll";
+	const to = readToolStringParam(params, "to", { required: true });
+	const silent = readBooleanParam(params, "silent");
+	const resolvedThreadId = resolveAndApplyOutboundThreadId(params, {
+		cfg,
+		to,
+		accountId,
+		toolContext: input.toolContext,
+		resolveAutoThreadId: channelPlugin.threading?.resolveAutoThreadId
+	});
+	const base = typeof params.message === "string" ? params.message : "";
+	await applyMessageCrossContextMarker({
+		cfg,
+		channel,
+		action,
+		target: to,
+		toolContext: input.toolContext,
+		accountId,
+		agentId,
+		args: params,
+		message: base,
+		preferPresentation: false
+	});
+	const gatewayPluginAction = await executeGatewayAction(ctx, {
+		action,
+		result: (payload) => ({
+			kind: "poll",
+			channel,
+			action,
+			to,
+			handledBy: "plugin",
+			payload,
+			dryRun
+		})
+	});
+	const pollReplyToIsExplicit = Boolean(readToolStringParam(params, "replyTo"));
+	if (gatewayPluginAction) return await annotateSourceDelivery(gatewayPluginAction, ctx, pollReplyToIsExplicit);
+	const poll = await executePollAction({
+		ctx: {
+			...ctx,
+			mediaAccess: void 0,
+			input: {
+				cfg,
+				action,
+				params,
+				requesterAccountId: input.requesterAccountId,
+				requesterSenderId: input.requesterSenderId,
+				conversationReadOrigin: input.conversationReadOrigin,
+				sessionKey: input.sessionKey,
+				sourceReplySessionKey: input.sourceReplySessionKey,
+				sessionId: input.sessionId,
+				inboundEventKind: input.inboundEventKind,
+				toolContext: input.toolContext,
+				messageActionAuthorization: input.messageActionAuthorization,
+				gatewayOwnedDelivery: input.gatewayOwnedDelivery,
+				onPlatformSendDispatch: input.onPlatformSendDispatch,
+				assertDirectAdapterHandoff: input.assertDirectAdapterHandoff
+			},
+			silent: silent ?? void 0
+		},
+		resolveCorePoll: () => {
+			const question = readToolStringParam(params, "pollQuestion", { required: true });
+			const options = readStringArrayParam(params, "pollOption", { required: true });
+			if (options.length < 2) throw new Error("pollOption requires at least two values");
+			let content = readToolStringParam(params, "message", {
+				allowEmpty: true,
+				trim: false
+			});
+			if (content !== void 0 && !content.trim()) content = "";
+			const allowMultiselect = readBooleanParam(params, "pollMulti") ?? false;
+			const durationHours = readPositiveIntegerParam(params, "pollDurationHours", { message: "pollDurationHours must be a positive integer" });
+			return {
+				to,
+				question,
+				content,
+				options,
+				maxSelections: resolvePollMaxSelections(options.length, allowMultiselect),
+				durationHours: durationHours ?? void 0,
+				threadId: resolvedThreadId ?? void 0
+			};
+		}
+	});
+	return await annotateSourceDelivery({
+		kind: "poll",
+		channel,
+		action,
+		to,
+		handledBy: poll.handledBy,
+		payload: poll.payload,
+		toolResult: poll.toolResult,
+		pollResult: poll.pollResult,
+		dryRun
+	}, ctx, pollReplyToIsExplicit);
+}
+async function executeMessagePlugin(ctx) {
+	const { cfg, params, channel, channelPlugin, mediaAccess, accountId, dryRun, input, abortSignal } = ctx;
+	throwIfAborted(abortSignal);
+	const action = input.action;
+	const actionResult = {
+		kind: "action",
+		channel,
+		action,
+		...accountId ? { accountId } : {},
+		...ctx.resolvedTarget ? { to: ctx.resolvedTarget.to } : {},
+		dryRun
+	};
+	if (dryRun) return {
+		...actionResult,
+		handledBy: "dry-run",
+		payload: {
+			ok: true,
+			dryRun: true,
+			channel,
+			action
+		}
+	};
+	if (!channelPlugin.actions?.handleAction) throw new Error(`Message action ${action} not supported for channel ${channel}.`);
+	const rawActionMessage = params.message;
+	if (typeof rawActionMessage === "string" && rawActionMessage) params.message = stripPlainTextToolCallBlocks(stripUnsupportedCitationControlMarkers(rawActionMessage));
+	const targetForThreading = normalizeOptionalString(params.to) ?? normalizeOptionalString(params.channelId) ?? "";
+	if (targetForThreading && action !== "download-file") resolveAndApplyOutboundThreadId(params, {
+		cfg,
+		to: targetForThreading,
+		accountId,
+		toolContext: input.toolContext,
+		resolveAutoThreadId: channelPlugin.threading?.resolveAutoThreadId,
+		resolveReplyTransport: channelPlugin.threading?.resolveReplyTransport,
+		replyToIsExplicit: Boolean(readToolStringParam(params, "replyTo"))
+	});
+	const gatewayPluginAction = await executeGatewayAction(ctx, {
+		action,
+		result: (payload) => ({
+			...actionResult,
+			handledBy: "plugin",
+			payload
+		})
+	});
+	const replyToIsExplicit = Boolean(readToolStringParam(params, "replyTo"));
+	if (gatewayPluginAction) return await annotateSourceDelivery(gatewayPluginAction, ctx, replyToIsExplicit);
+	const finishPluginAction = (payload, toolResult) => annotateSourceDelivery({
+		...actionResult,
+		handledBy: "plugin",
+		payload,
+		...toolResult ? { toolResult } : {}
+	}, ctx, replyToIsExplicit);
+	const authorization = input.messageActionAuthorization;
+	let handled;
+	try {
+		handled = await dispatchChannelMessageAction({
+			...createChannelActionContext({
+				ctx,
+				action,
+				mediaAccess
+			}),
+			progressSnapshot: input.progressSnapshot,
+			requesterAccountId: authorization !== void 0 ? authorization.requesterAccountId : input.requesterAccountId ?? void 0,
+			requesterSenderId: authorization !== void 0 ? authorization.requesterSenderId : input.requesterSenderId ?? void 0,
+			toolContext: authorization !== void 0 ? authorization.toolContext : input.toolContext,
+			messageActionAuthorization: authorization,
+			deliveryRetryOwner: input.actionOrigin === "message-tool" ? "caller" : void 0,
+			skipQueue: input.skipQueue
+		});
+	} catch (error) {
+		const partialDelivery = input.messageActionAuthorization?.scheduled ? projectMessageActionPartialDelivery(error) : void 0;
+		if (partialDelivery) return await finishPluginAction(partialDelivery);
+		throw error;
+	}
+	if (!handled) throw new Error(`Message action ${action} not supported for channel ${channel}.`);
+	return await finishPluginAction(extractToolPayload(handled), handled);
+}
+
+//#region src/infra/outbound/message-action-routing.ts
+function hasExplicitSingularTargetParam(params) {
+	return readTrimmedStringAlias(params, [
+		"target",
+		"to",
+		"channelId"
+	]) !== void 0;
+}
+function hasExplicitTargetParam(params) {
+	return hasExplicitSingularTargetParam(params) || Array.isArray(params.targets) && params.targets.some((value) => normalizeOptionalString(value));
+}
+function hasPotentialActionTargetInput(input, params) {
+	return Boolean(hasExplicitSingularTargetParam(params) || resolveImplicitMessageActionTarget(input.toolContext) || hasPotentialPluginActionParam(params));
+}
+function isCurrentSourceTargetParam(input, params) {
+	const currentChannelId = normalizeOptionalString(input.toolContext?.currentChannelId);
+	const currentMessagingTarget = normalizeOptionalString(input.toolContext?.currentMessagingTarget);
+	if (!currentChannelId && !currentMessagingTarget) return false;
+	const currentChannelProvider = normalizeOptionalLowercaseString(input.toolContext?.currentChannelProvider);
+	const explicitChannel = normalizeOptionalLowercaseString(params.channel);
+	if (explicitChannel && currentChannelProvider && explicitChannel !== currentChannelProvider) return false;
+	const explicitTarget = readTrimmedStringAlias(params, [
+		"target",
+		"to",
+		"channelId"
+	]);
+	if (!explicitTarget) return false;
+	const provider = explicitChannel ?? currentChannelProvider;
+	const currentCandidates = /* @__PURE__ */ new Set();
+	for (const currentTarget of [currentMessagingTarget, currentChannelId]) {
+		if (!currentTarget) continue;
+		addTargetCandidates(currentCandidates, currentTarget, provider);
+	}
+	const explicitCandidates = /* @__PURE__ */ new Set();
+	addTargetCandidates(explicitCandidates, explicitTarget, provider);
+	return Array.from(explicitCandidates).some((candidate) => currentCandidates.has(candidate));
+}
+function hasExplicitNonCurrentChannelParam(input, params) {
+	const explicitChannel = normalizeOptionalLowercaseString(params.channel);
+	if (!explicitChannel) return false;
+	const currentChannelProvider = normalizeOptionalLowercaseString(input.toolContext?.currentChannelProvider);
+	return !currentChannelProvider || explicitChannel !== currentChannelProvider;
+}
+function applyImplicitSourceReplySendPolicy(input, params) {
+	if (input.action !== "send" || input.sourceReplyDeliveryMode !== "message_tool_only") return;
+	if (hasExplicitNonCurrentChannelParam(input, params)) return;
+	if (hasExplicitTargetParam(params) && !isCurrentSourceTargetParam(input, params)) return;
+	params.bestEffort = true;
+}
+async function prepareMessageRoute(params) {
+	const { input, agentId } = params;
+	const cfg = input.cfg;
+	const action = input.action;
+	let actionParams = params.actionParams;
+	applyImplicitSourceReplySendPolicy(input, actionParams);
+	if (actionRequiresTarget(action) && !hasPotentialActionTargetInput(input, actionParams)) throw missingMessageActionTargetError(action, { hasCurrentSourceConversation: Boolean(resolveImplicitMessageActionTarget(input.toolContext, "send")) });
+	const requestedChannel = readToolStringParam(actionParams, "channel");
+	const { channel, plugin: channelPlugin } = await resolveMessageChannelSelection({
+		cfg,
+		channel: requestedChannel,
+		fallbackChannel: action === "read" && requestedChannel ? void 0 : input.toolContext?.currentChannelProvider,
+		agentId
+	});
+	actionParams.channel = channel;
+	const explicitAccountId = await validateExplicitMessageAccountSelection({
+		cfg,
+		channel,
+		accountId: readToolStringParam(actionParams, "accountId"),
+		plugin: channelPlugin
+	});
+	if (action !== "send" && action !== "poll" && channelPlugin.actions?.supportsAction && !channelPlugin.actions.supportsAction({ action })) throw new Error(`Message action ${action} not supported for channel ${channel}.`);
+	actionParams = normalizeMessageActionInput({
+		action,
+		args: actionParams,
+		toolContext: input.toolContext,
+		targetAliasSpec: channelPlugin.actions?.messageActionTargetAliases?.[action] ?? null,
+		allowResourceOnly: input.conversationReadOrigin === "direct-operator"
+	});
+	let accountId = explicitAccountId ?? input.defaultAccountId;
+	if (!accountId && agentId) accountId = resolveMessageAgentBinding(cfg, agentId, channel, channelPlugin, readTrimmedStringAlias(actionParams, ["to", "channelId"]));
+	const delegatesActionToGateway = Boolean(input.gateway) && channelPlugin.actions?.resolveExecutionMode?.({
+		action,
+		args: actionParams
+	}) === "gateway";
+	if (!accountId && action === "send" && !delegatesActionToGateway && (channelPlugin.outbound?.deliveryMode !== "gateway" || input.gatewayOwnedDelivery === true)) accountId = resolveChannelDefaultAccountId({
+		plugin: channelPlugin,
+		cfg
+	});
+	let telegramPostingRestrictions;
+	if (channel === "telegram" && input.telegramPostingRestrictions?.length && (action === "send" || action === "poll" || action === "sticker")) {
+		accountId ??= resolveChannelDefaultAccountId({
+			plugin: channelPlugin,
+			cfg
+		});
+		const sender = normalizeAccountId(accountId);
+		telegramPostingRestrictions = input.telegramPostingRestrictions.filter((rule) => rule.accountId === sender);
+	}
+	if (accountId) actionParams.accountId = accountId;
+	const dryRun = Boolean(input.dryRun ?? readBooleanParam(actionParams, "dryRun"));
+	const currentProvider = input.toolContext?.currentChannelProvider;
+	if (currentProvider && currentProvider !== channel) enforceCrossContextPolicy({
+		channel,
+		action,
+		args: actionParams,
+		toolContext: input.toolContext,
+		cfg,
+		agentId
+	});
+	const defersExternalTargetResolution = delegatesActionToGateway && !dryRun && shouldDeferExternalMessageActionTargetResolution({
+		channel,
+		action,
+		cfg,
+		params: actionParams,
+		accountId: accountId ?? void 0,
+		conversationReadOrigin: normalizeConversationReadInvocationOrigin(input.conversationReadOrigin),
+		messageActionAuthorization: input.messageActionAuthorization
+	});
+	let assertReadAuthorityCurrent;
+	let assertTargetAuthorityCurrent;
+	if (!delegatesActionToGateway || dryRun) {
+		const authorization = input.messageActionAuthorization;
+		const preparedRead = await prepareExternalMessageActionTargetForResolution({
+			channel,
+			action,
+			cfg,
+			params: actionParams,
+			accountId: accountId ?? void 0,
+			agentId,
+			sessionKey: input.sessionKey,
+			sessionId: input.sessionId,
+			requesterAccountId: authorization !== void 0 ? authorization.requesterAccountId : input.requesterAccountId ?? void 0,
+			requesterSenderId: authorization !== void 0 ? authorization.requesterSenderId : input.requesterSenderId ?? void 0,
+			senderIsOwner: input.senderIsOwner,
+			conversationReadOrigin: normalizeConversationReadInvocationOrigin(input.conversationReadOrigin),
+			toolContext: authorization !== void 0 ? authorization.toolContext : input.toolContext,
+			messageActionAuthorization: authorization,
+			assertDirectAdapterHandoff: input.assertDirectAdapterHandoff
+		});
+		actionParams = preparedRead.params;
+		accountId = preparedRead.accountId ?? accountId;
+		assertReadAuthorityCurrent = preparedRead.assertReadAuthorityCurrent;
+		assertTargetAuthorityCurrent = preparedRead.assertTargetAuthorityCurrent;
+	}
+	return {
+		params: actionParams,
+		channel,
+		channelPlugin,
+		telegramPostingRestrictions,
+		accountId,
+		dryRun,
+		defersExternalTargetResolution,
+		assertReadAuthorityCurrent,
+		assertTargetAuthorityCurrent
+	};
+}
+async function resolveMessageTarget(params) {
+	let resolvedTarget;
+	const restrictions = params.telegramPostingRestrictions;
+	if (!params.deferExternalTargetResolution && !restrictions?.some((rule) => !rule.conversations)) for (const key of ["to", "channelId"]) {
+		const input = normalizeOptionalString(params.args[key]);
+		if (!input) continue;
+		const resolved = await resolveChannelTarget({
+			cfg: params.cfg,
+			channel: params.channel,
+			input,
+			accountId: params.accountId ?? void 0,
+			plugin: params.plugin,
+			...key === "channelId" ? { preferredKind: "group" } : {}
+		});
+		if (!resolved.ok) throw resolved.error;
+		const target = resolved.target;
+		if (key === "channelId" && target.kind === "user") throw invalidMessageActionTargetError(`Channel id "${input}" resolved to a user target.`);
+		if (key === "to") resolvedTarget = target;
+		params.args[key] = key === "to" ? target.to : target.to.replace(/^(channel|group):/i, "");
+	}
+	if (restrictions?.length) {
+		const keys = resolvedTarget && params.plugin?.messaging?.prepareOutboundConversationPermissionKeys?.({
+			to: resolvedTarget.to,
+			params: params.args,
+			toolContext: params.toolContext
+		});
+		if (!resolvedTarget || !keys || !restrictions.every(({ conversations }) => {
+			const key = keys.find((id) => conversations && Object.hasOwn(conversations, id));
+			return key !== void 0 && conversations?.[key] === true;
+		})) throw new MessageActionDeniedError(`This scheduled run cannot post to this destination through Telegram account "${params.accountId}". Choose a chat or topic bound to this agent, its own bot, or a shared bot.`, "message_account_mismatch", "message-account:scheduled-telegram");
+		params.args.target = resolvedTarget.to;
+	}
+	enforceCrossContextPolicy({
+		channel: params.channel,
+		action: params.action,
+		args: params.args,
+		toolContext: params.toolContext,
+		cfg: params.cfg,
+		agentId: params.agentId
+	});
+	return resolvedTarget;
+}
+
+//#region src/infra/outbound/message-action-send-payload.ts
+function resolveReplyMediaAttachmentType(value) {
+	return value === "image" || value === "audio" || value === "video" || value === "file" ? value : void 0;
+}
+const LEGACY_SEND_MEDIA_SOURCE_KEYS = [
+	"path",
+	"filePath",
+	"fileUrl",
+	"image"
+];
+function updateSendPayloadPartsFromReplyPayload(parts, payload) {
+	const sendable = resolveSendableOutboundReplyParts(payload);
+	const mediaUrls = sendable.mediaUrls.length > 0 ? sendable.mediaUrls : void 0;
+	return {
+		...parts,
+		message: payload.text ?? "",
+		payload,
+		mediaUrl: mediaUrls?.[0],
+		mediaUrls,
+		asVoice: payload.audioAsVoice === true
+	};
+}
+function applySendLocationToActionParams(actionParams, location) {
+	if (location) actionParams.location = location;
+	else delete actionParams.location;
+}
+function applySendPayloadPartsToActionParams(actionParams, parts) {
+	if (parts.message || !parts.payload.presentation) actionParams.message = parts.message;
+	else delete actionParams.message;
+	actionParams.media = parts.mediaUrl;
+	actionParams.mediaUrl = parts.mediaUrl;
+	actionParams.mediaUrls = parts.mediaUrls;
+	actionParams.attachments = parts.payload.attachments?.map((attachment) => ({ ...attachment }));
+	for (const key of LEGACY_SEND_MEDIA_SOURCE_KEYS) delete actionParams[key];
+	actionParams.asVoice = parts.asVoice || void 0;
+	actionParams.audioAsVoice = parts.asVoice || void 0;
+	actionParams.asVideoNote = parts.payload.videoAsNote || void 0;
+	applySendLocationToActionParams(actionParams, parts.payload.location);
+}
+function withSendNormalization(result, normalization) {
+	return normalization && result.kind === "send" ? {
+		...result,
+		normalization
+	} : result;
+}
+
+//#region src/infra/outbound/message-action-send.ts
+const log = createSubsystemLogger("outbound/message-action");
+const loadMessageActionTtsRuntime = createLazyRuntimeModule(() => import("./tts.runtime-i4EMowB4.mjs"));
+function appendDistinctReplyText(message, addition) {
+	const text = addition.trim();
+	if (!text || message.includes(text)) return message;
+	return message.trim() ? `${message}\n\n${addition}` : addition;
+}
+async function buildMessagePayload(params) {
+	const { actionParams, input } = params;
+	if (actionParams.pin === true && actionParams.delivery == null) actionParams.delivery = { pin: { enabled: true } };
+	if (typeof actionParams.message !== "string" || !actionParams.message.trim()) for (const alias of [
+		"SendMessage",
+		"content",
+		"text"
+	]) {
+		const value = actionParams[alias];
+		if (typeof value === "string" && value.trim()) {
+			actionParams.message = stripFormattedReasoningMessage(value);
+			console.warn(`[message-tool] normalized alias "${alias}" to "message" for send action`);
+			break;
+		}
+	}
+	const mediaHint = readToolStringParam(actionParams, "media", { trim: false }) ?? readToolStringParam(actionParams, "mediaUrl", { trim: false }) ?? readToolStringParam(actionParams, "path", { trim: false }) ?? readToolStringParam(actionParams, "filePath", { trim: false }) ?? readToolStringParam(actionParams, "fileUrl", { trim: false }) ?? readToolStringParam(actionParams, "image", { trim: false });
+	const mediaUrlHints = readStringArrayParam(actionParams, "mediaUrls") ?? [];
+	const attachmentSources = collectAttachmentSources(actionParams);
+	const hasBuffer = Boolean(readToolStringParam(actionParams, "buffer", { trim: false }));
+	const hasMediaHint = hasBuffer || Boolean(mediaHint) || mediaUrlHints.length > 0 || attachmentSources.length > 0;
+	const hasPresentation = hasMessagePresentationBlocks(actionParams.presentation);
+	const hasInteractive = hasLegacyInteractiveReplyBlocks(actionParams.interactive);
+	const rawLocation = actionParams.location;
+	let location = typeof rawLocation === "string" && normalizeOptionalString(rawLocation) === void 0 ? void 0 : normalizeOutboundLocation(rawLocation);
+	const caption = readToolStringParam(actionParams, "caption", { trim: false }) ?? "";
+	const voiceText = readToolStringParam(actionParams, "voiceText");
+	const voiceProvider = readToolStringParam(actionParams, "voiceProvider");
+	const voiceId = readToolStringParam(actionParams, "voiceId");
+	let message = readToolStringParam(actionParams, "message", {
+		required: !(hasMediaHint || hasPresentation || hasInteractive || location || voiceText) && !params.resolvedChannelData && !params.appendedReplyText,
+		allowEmpty: true,
+		trim: false
+	}) ?? "";
+	if (params.appendedReplyText) message = appendDistinctReplyText(message, caption);
+	let codeRegions;
+	message = message.replace(/\\n/g, (match, offset) => isInsideCode(offset, codeRegions ??= findMarkdownCodeRegions(message)) ? match : "\n");
+	if (!message.trim()) message = caption.trim() ? caption : "";
+	const parsed = parseInlineDirectives(message, {
+		stripAudioTag: true,
+		stripReplyTags: true
+	});
+	const topLevelFilename = readToolStringParam(actionParams, "filename");
+	const topLevelMimeType = readToolStringParam(actionParams, "contentType");
+	const attachmentEntries = attachmentSources.map((source) => ({
+		url: source.value,
+		filename: source.filename,
+		mimeType: source.contentType,
+		type: resolveReplyMediaAttachmentType(source.attachment.type)
+	}));
+	const attachmentByUrl = new Map(attachmentEntries.map(({ url, ...metadata }) => [normalizeOptionalString(url), metadata]));
+	const primaryAttachment = attachmentByUrl.get(normalizeOptionalString(mediaHint));
+	const mediaEntries = [
+		{
+			url: mediaHint,
+			...primaryAttachment,
+			filename: topLevelFilename ?? primaryAttachment?.filename,
+			mimeType: topLevelMimeType ?? primaryAttachment?.mimeType
+		},
+		...mediaUrlHints.map((url) => Object.assign({ url }, attachmentByUrl.get(normalizeOptionalString(url)))),
+		...attachmentEntries
+	].flatMap((entry) => {
+		const url = normalizeOptionalString(entry.url);
+		return url ? [{
+			...entry,
+			url
+		}] : [];
+	});
+	const normalizedMedia = await Promise.all(mediaEntries.map(async (entry) => {
+		entry.url = await normalizeSandboxMediaSource({
+			value: entry.url,
+			sandboxRoot: input.sandboxRoot,
+			sandboxContainerWorkdir: input.sandboxContainerWorkdir
+		});
+		return entry;
+	}));
+	const preparedMedia = dedupeByKey(normalizedMedia, (entry) => entry.url);
+	const mergedMediaUrls = preparedMedia.map((entry) => entry.url);
+	const mediaAttachments = preparedMedia.map((entry) => Object.assign({ path: entry.url }, entry.type ? { type: entry.type } : {}, entry.filename ? { name: entry.filename } : {}, entry.mimeType ? { mimeType: entry.mimeType } : {}));
+	message = stripPlainTextToolCallBlocks(stripUnsupportedCitationControlMarkers(parsed.text), { resolveProtectedRanges: findMarkdownCodeRegions });
+	if (params.appendedReplyText) message = appendDistinctReplyText(message, params.appendedReplyText);
+	const updateActionMessage = () => {
+		if (message || !hasPresentation) actionParams.message = message;
+		else delete actionParams.message;
+	};
+	updateActionMessage();
+	if (!actionParams.replyTo && parsed.replyToId) actionParams.replyTo = parsed.replyToId;
+	if (!actionParams.media) actionParams.media = mergedMediaUrls[0] || void 0;
+	actionParams.mediaUrls = mergedMediaUrls.length > 0 ? [...mergedMediaUrls] : void 0;
+	const hasLocationConflict = Boolean(location && (message.trim() || voiceText || hasBuffer || mergedMediaUrls.length > 0 || hasPresentation || hasInteractive || readClawHubRecommendations(params.resolvedChannelData).length > 0));
+	const normalization = hasLocationConflict && input.actionOrigin === "message-tool" ? {
+		locationOmitted: true,
+		notice: "Content sent; location omitted because locations must be sent separately. Do not retry this send. Send a standalone location only if the user explicitly requested it."
+	} : void 0;
+	if (hasLocationConflict && !normalization) throw new Error("Location sends cannot be combined with message text or media.");
+	if (normalization) location = void 0;
+	applySendLocationToActionParams(actionParams, location);
+	if (params.channel && params.target) {
+		const { channel, target } = params;
+		message = await withChannelReadAuthority(input.messageActionAuthorization?.scheduled ? input.assertDirectAdapterHandoff : void 0, () => applyMessageCrossContextMarker({
+			cfg: input.cfg,
+			channel,
+			action: "send",
+			target,
+			toolContext: input.toolContext,
+			accountId: params.accountId,
+			agentId: params.agentId,
+			args: actionParams,
+			message,
+			preferPresentation: true
+		}));
+	}
+	const mediaUrl = readToolStringParam(actionParams, "media", { trim: false });
+	if (!voiceText && !hasReplyPayloadContent({
+		text: message,
+		mediaUrl,
+		mediaUrls: mergedMediaUrls,
+		presentation: actionParams.presentation,
+		interactive: actionParams.interactive,
+		location,
+		channelData: params.resolvedChannelData
+	})) throw new Error("send requires text or media or location");
+	updateActionMessage();
+	const gifPlayback = readBooleanParam(actionParams, "gifPlayback") ?? false;
+	const forceDocument = readBooleanParam(actionParams, "forceDocument") ?? readBooleanParam(actionParams, "asDocument") ?? false;
+	const asVoice = readBooleanParam(actionParams, "asVoice") ?? readBooleanParam(actionParams, "audioAsVoice") ?? parsed.audioAsVoice;
+	const asVideoNote = readBooleanParam(actionParams, "asVideoNote") ?? false;
+	const bestEffort = readBooleanParam(actionParams, "bestEffort");
+	const silent = readBooleanParam(actionParams, "silent");
+	const mirrorMediaUrls = mergedMediaUrls.length > 0 ? mergedMediaUrls : mediaUrl ? [mediaUrl] : void 0;
+	const rawDelivery = actionParams.delivery;
+	const delivery = rawDelivery && typeof rawDelivery === "object" && !Array.isArray(rawDelivery) ? rawDelivery : void 0;
+	const channelData = params.resolvedChannelData ?? asOptionalRecord(actionParams.channelData);
+	const presentation = normalizeMessagePresentation(actionParams.presentation);
+	const interactive = normalizeLegacyInteractiveReply(actionParams.interactive);
+	const payload = {
+		text: message,
+		...mediaUrl ? { mediaUrl } : {},
+		...mergedMediaUrls.length ? { mediaUrls: mergedMediaUrls } : {},
+		...mediaAttachments.some((attachment) => Object.keys(attachment).length > 1) ? { attachments: mediaAttachments } : {},
+		...asVoice ? { audioAsVoice: true } : {},
+		...asVideoNote ? { videoAsNote: true } : {},
+		...location ? { location } : {},
+		...presentation ? { presentation } : {},
+		...interactive ? { interactive } : {},
+		...delivery ? { delivery } : {},
+		...channelData ? { channelData } : {}
+	};
+	const ttsFacts = voiceText || voiceProvider || voiceId ? {
+		tagged: true,
+		...voiceText ? { text: voiceText } : {},
+		...voiceProvider || voiceId ? { directives: [{
+			...voiceProvider ? { provider: voiceProvider.toLowerCase() } : {},
+			values: voiceId ? { voiceid: voiceId } : {}
+		}] } : {}
+	} : void 0;
+	return {
+		message,
+		payload: ttsFacts ? setReplyPayloadMetadata(payload, {
+			tts: ttsFacts,
+			ttsExplicit: true
+		}) : payload,
+		...mediaUrl ? { mediaUrl } : {},
+		...mirrorMediaUrls ? { mediaUrls: mirrorMediaUrls } : {},
+		asVoice,
+		gifPlayback,
+		forceDocument,
+		...bestEffort !== void 0 ? { bestEffort } : {},
+		...silent !== void 0 ? { silent } : {},
+		...normalization ? { normalization } : {}
+	};
+}
+const UNRESOLVED_PREFIX_VAR_PATTERN = /\{[a-zA-Z][a-zA-Z0-9.]*\}/;
+async function executeMessageSend(ctx) {
+	const { cfg, params, channel, channelPlugin, accountId, dryRun, gateway, input, agentId, resolvedTarget, abortSignal } = ctx;
+	throwIfAborted(abortSignal);
+	const action = "send";
+	const to = readToolStringParam(params, "to", { required: true });
+	let sendPayload = await buildMessagePayload({
+		actionParams: params,
+		input,
+		channel,
+		target: to,
+		accountId,
+		agentId
+	});
+	const responsePrefix = resolveResponsePrefixTemplate(resolveResponsePrefix(cfg, agentId ?? "", {
+		channel,
+		accountId: accountId ?? void 0
+	}), {
+		...input.responsePrefixContext,
+		identityName: normalizeOptionalString(resolveAgentIdentity(cfg, agentId ?? "")?.name)
+	});
+	const prefixHasUnresolvedVar = responsePrefix !== void 0 && UNRESOLVED_PREFIX_VAR_PATTERN.test(responsePrefix);
+	if (responsePrefix && !prefixHasUnresolvedVar && sendPayload.message && !sendPayload.message.startsWith(responsePrefix)) {
+		const prefixedMessage = `${responsePrefix} ${sendPayload.message}`;
+		sendPayload = {
+			...sendPayload,
+			message: prefixedMessage,
+			payload: copyReplyPayloadMetadata(sendPayload.payload, {
+				...sendPayload.payload,
+				text: prefixedMessage
+			})
+		};
+		applySendPayloadPartsToActionParams(params, sendPayload);
+	}
+	const initialReply = resolveAndApplyOutboundReplyToId(params, {
+		channel,
+		toolContext: input.toolContext,
+		matchesToolContextTarget: channelPlugin.threading?.matchesToolContextTarget
+	});
+	const resolvedThreadId = resolveAndApplyOutboundThreadId(params, {
+		cfg,
+		to,
+		accountId,
+		toolContext: input.toolContext,
+		resolveAutoThreadId: channelPlugin.threading?.resolveAutoThreadId,
+		resolveReplyTransport: channelPlugin.threading?.resolveReplyTransport,
+		replyToIsExplicit: initialReply?.source === "explicit"
+	});
+	const outboundRoute = agentId && !dryRun ? await resolveOutboundSessionRoute({
+		cfg,
+		channel,
+		agentId,
+		accountId,
+		target: to,
+		currentSessionKey: input.sourceReplySessionKey,
+		resolvedTarget,
+		replyToId: readToolStringParam(params, "replyTo"),
+		threadId: resolvedThreadId,
+		assertDirectAdapterHandoff: input.assertDirectAdapterHandoff
+	}) : null;
+	if (outboundRoute) params["__sessionKey"] = outboundRoute.sessionKey;
+	if (agentId) params["__agentId"] = agentId;
+	const canonicalReplyToId = readToolStringParam(params, "replyTo");
+	const reply = initialReply && canonicalReplyToId && canonicalReplyToId !== initialReply.replyToId ? {
+		...initialReply,
+		replyToId: canonicalReplyToId
+	} : initialReply;
+	let outboundRoutePersisted = false;
+	const commitOutboundSessionRoute = async () => {
+		if (outboundRoutePersisted || !outboundRoute) return;
+		outboundRoutePersisted = true;
+		await ensureOutboundSessionEntry({
+			cfg,
+			channel,
+			accountId,
+			route: outboundRoute,
+			sourceSessionKey: input.sourceReplySessionKey
+		});
+	};
+	throwIfAborted(abortSignal);
+	let ttsPayload = sendPayload.payload;
+	if (!dryRun) {
+		const sessionKey = input.sourceReplySessionKey?.trim();
+		let ttsAuto;
+		if (sessionKey) try {
+			const storePath = resolveSessionStorePathCore(cfg.session?.store, { agentId });
+			ttsAuto = (await readSessionEntryReadOnlyInWorker({
+				agentId,
+				sessionKey,
+				storePath
+			}))?.ttsAuto;
+		} catch {}
+		const explicitTts = getReplyPayloadMetadata(ttsPayload)?.ttsExplicit === true;
+		const preparedTtsPreferences = await prepareTtsPreferences();
+		if (explicitTts || await shouldAttemptTtsPayload({
+			cfg,
+			preparedTtsPreferences,
+			ttsAuto,
+			agentId,
+			channelId: channel,
+			accountId: accountId ?? void 0
+		})) {
+			const { maybeApplyTtsToPayload } = await loadMessageActionTtsRuntime();
+			ttsPayload = await maybeApplyTtsToPayload({
+				payload: ttsPayload,
+				preparedTtsPreferences,
+				cfg,
+				channel,
+				kind: "final",
+				inboundAudio: input.inboundAudio,
+				ttsAuto,
+				agentId,
+				accountId: accountId ?? void 0
+			});
+		}
+	}
+	if (ttsPayload !== sendPayload.payload) {
+		sendPayload = updateSendPayloadPartsFromReplyPayload(sendPayload, ttsPayload);
+		applySendPayloadPartsToActionParams(params, sendPayload);
+	}
+	delete params.voiceText;
+	delete params.voiceProvider;
+	delete params.voiceId;
+	throwIfAborted(abortSignal);
+	const mediaAccess = input.mediaAccess ?? resolveAgentScopedOutboundMediaAccess({
+		cfg,
+		agentId,
+		mediaSources: sendPayload.mediaUrls,
+		...messageActionRequesterMediaContext(input),
+		messageProvider: input.sessionKey ? void 0 : channel,
+		accountId: input.sessionKey ? input.requesterAccountId ?? accountId : accountId
+	});
+	const requiresCoreDelivery = input.forceCoreDelivery === true || input.requireQueuePersistence === true;
+	if (!requiresCoreDelivery && Boolean(gateway) && (channelPlugin.actions?.resolveExecutionMode?.({
+		action,
+		args: params
+	}) === "gateway" || channelPlugin.outbound?.deliveryMode === "gateway") && !dryRun) {
+		let stagedPayload = sendPayload.payload;
+		const mediaUrls = sendPayload.mediaUrls;
+		const workspaceRoots = input.workspaceMediaAccess?.localRoots ?? [];
+		if (mediaUrls?.length && (workspaceRoots.length > 0 || input.requesterOrigin)) {
+			const maxBytes = resolveOutboundMediaMaxBytes({
+				cfg,
+				channel,
+				accountId
+			});
+			const stagedMediaUrls = await Promise.all(mediaUrls.map(async (mediaUrl) => {
+				const localPath = resolveLocalMediaPath(mediaUrl);
+				const workspaceRead = localPath && workspaceRoots.some((root) => isPathInside(path.resolve(root), path.resolve(localPath)));
+				const turnRead = input.requesterOrigin && (localPath ? !resolveManagedMediaRoot(localPath) : isLocalMessageMediaSource(mediaUrl));
+				if (!workspaceRead && !turnRead) return mediaUrl;
+				return (await stageOutboundAttachmentFromUrl(mediaUrl, maxBytes, { mediaAccess }, sendPayload.forceDocument)).path;
+			}));
+			if (!stagedMediaUrls.every((mediaUrl, index) => mediaUrl === mediaUrls[index])) {
+				const stagedAttachments = stagedPayload.attachments?.map((attachment, index) => {
+					const { url: _url, mediaUrl: _mediaUrl, filePath: _filePath, ...metadata } = attachment;
+					return {
+						...metadata,
+						path: stagedMediaUrls[index]
+					};
+				});
+				stagedPayload = {
+					...stagedPayload,
+					mediaUrl: stagedMediaUrls[0],
+					mediaUrls: stagedMediaUrls,
+					...stagedAttachments ? { attachments: stagedAttachments } : {}
+				};
+			}
+		}
+		sendPayload = updateSendPayloadPartsFromReplyPayload(sendPayload, stagedPayload);
+		applySendPayloadPartsToActionParams(params, sendPayload);
+	}
+	const gatewayPluginAction = requiresCoreDelivery ? null : await executeGatewayAction(ctx, {
+		action,
+		reply,
+		result: (payload) => ({
+			kind: "send",
+			channel,
+			action,
+			to,
+			accountId: accountId ?? void 0,
+			handledBy: "plugin",
+			payload,
+			dryRun
+		})
+	});
+	if (gatewayPluginAction) return await annotateSourceDelivery(withSendNormalization(gatewayPluginAction, sendPayload.normalization), ctx, reply?.source === "explicit");
+	const useCorePresentationDelivery = Boolean(sendPayload.payload.presentation && hasCorePresentationDelivery(channelPlugin.outbound));
+	if (sendPayload.payload.presentation && !useCorePresentationDelivery) {
+		const fallbackMessage = materializeMessagePresentationFallback({
+			payload: sendPayload.payload,
+			text: sendPayload.message
+		});
+		sendPayload = {
+			...sendPayload,
+			message: fallbackMessage,
+			payload: {
+				...sendPayload.payload,
+				text: fallbackMessage
+			}
+		};
+		applySendPayloadPartsToActionParams(params, sendPayload);
+	}
+	const send = await executeSendAction({
+		ctx: {
+			...ctx,
+			mediaAccess,
+			conversationType: outboundRoute?.chatType,
+			deliveryRetryOwner: input.actionOrigin === "message-tool" ? "caller" : void 0,
+			onSendAccepted: commitOutboundSessionRoute,
+			transcriptRoute: outboundRoute ?? void 0,
+			silent: sendPayload.silent ?? void 0
+		},
+		to,
+		message: sendPayload.message,
+		payload: sendPayload.payload,
+		mediaUrl: sendPayload.mediaUrl,
+		mediaUrls: sendPayload.mediaUrls,
+		buffer: readToolStringParam(params, "buffer", { trim: false }) ?? void 0,
+		filename: readToolStringParam(params, "filename") ?? void 0,
+		contentType: readToolStringParam(params, "contentType") ?? void 0,
+		asVoice: sendPayload.asVoice,
+		gifPlayback: sendPayload.gifPlayback,
+		forceDocument: sendPayload.forceDocument,
+		bestEffort: sendPayload.bestEffort,
+		reply,
+		threadId: resolvedThreadId ?? void 0
+	});
+	if (send.handledBy === "core") {
+		const coreDeliveryStatus = send.sendResult?.deliveryStatus;
+		const deliveryFact = projectPluginMessageDeliveryFact(send.payload);
+		if (coreDeliveryStatus !== "failed" && coreDeliveryStatus !== "suppressed" && (!deliveryFact || deliveryFact.status === "settled")) await commitOutboundSessionRoute();
+	}
+	const result = {
+		kind: "send",
+		channel,
+		action,
+		to,
+		accountId: accountId ?? void 0,
+		handledBy: send.handledBy,
+		payload: send.payload,
+		...send.deliveredText ? { deliveredText: send.deliveredText } : {},
+		...send.deliveredPayloads?.length ? { deliveredPayloads: send.deliveredPayloads } : {},
+		toolResult: send.toolResult,
+		sendResult: send.sendResult,
+		dryRun
+	};
+	const delivery = projectPluginMessageDeliveryFact(send.payload);
+	if (!dryRun && !input.gatewayOwnedDelivery && send.deliveredPayloads?.length && delivery?.status === "settled" && !delivery.partialDelivery) try {
+		await mirrorDeliveredSourceReplyToTranscript({
+			action,
+			channel,
+			actionParams: params,
+			cfg,
+			accountId,
+			agentId,
+			currentAccountId: input.messageActionAuthorization?.requesterAccountId,
+			sessionKey: input.sourceReplySessionKey,
+			sessionId: input.sessionId,
+			toolContext: input.messageActionAuthorization?.toolContext,
+			idempotencyKey: ctx.idempotencyKey,
+			sourceReplyFinal: input.sourceReplyFinal,
+			toolCallId: input.sourceReplyToolCallId,
+			deliveredPayload: send.payload,
+			deliveredPayloads: send.deliveredPayloads,
+			mediaAccess,
+			abortSignal: ctx.abortSignal,
+			replyToIsExplicit: reply?.source === "explicit",
+			runId: input.runId
+		});
+	} catch (error) {
+		log.warn(`Source reply transcript commit failed: ${formatErrorMessage(error)}`);
+	}
+	return await annotateSourceDelivery(withSendNormalization(result, sendPayload.normalization), ctx, reply?.source === "explicit");
+}
+
+//#region src/infra/outbound/message-action-runner.ts
+const loadInternalSourceReplyPersistence = createLazyRuntimeModule(() => import("./internal-source-reply-persistence-DT2wuFge.mjs"));
+const loadClawHubRecommendations = createLazyRuntimeModule(() => import("./clawhub-recommendations-DEbN8u4z.mjs"));
+function getToolResult(result) {
+	const toolResult = "toolResult" in result ? result.toolResult : void 0;
+	if (result.kind !== "send" || !result.accountId) return toolResult;
+	const response = toolResult ?? jsonResult(result.payload);
+	return {
+		...response,
+		details: {
+			...asOptionalRecord(response.details),
+			accountId: result.accountId
+		}
+	};
+}
+function withMessageTargetPreparation(assertCallerCurrent, prepare, signal) {
+	const assertCurrent = signal ? () => {
+		throwIfAborted(signal);
+		assertCallerCurrent?.();
+	} : assertCallerCurrent;
+	return withChannelReadAuthority(assertCurrent, prepare, signal).catch((error) => {
+		assertOutboundHandoffCurrent(assertCurrent);
+		throw error;
+	});
+}
+async function handleBroadcastAction(input, params) {
+	if (!(resolveEffectiveMessageToolsConfig({
+		cfg: input.cfg,
+		agentId: input.agentId
+	})?.broadcast?.enabled !== false)) throw new MessageActionDeniedError("Broadcast is disabled. Set tools.message.broadcast.enabled to true.", "message_broadcast_disabled", "message-broadcast:enabled");
+	const rawTargets = readStringArrayParam(params, "targets", { required: true });
+	const channelHint = readToolStringParam(params, "channel");
+	const explicitAccountId = await validateExplicitMessageAccountSelection({
+		cfg: input.cfg,
+		accountId: readToolStringParam(params, "accountId"),
+		checkResolvedAccount: false
+	});
+	if (input.broadcastAccountPlan && input.broadcastAccountPlan.accountId !== explicitAccountId) throw new Error("Broadcast account plan does not match the requested account.");
+	let targetChannels;
+	if (channelHint && normalizeOptionalLowercaseString(channelHint) !== "all") targetChannels = [await resolveMessageChannelSelection({
+		cfg: input.cfg,
+		channel: channelHint,
+		fallbackChannel: input.toolContext?.currentChannelProvider,
+		agentId: input.agentId
+	})];
+	else targetChannels = (input.broadcastAccountPlan ? input.broadcastAccountPlan.candidateChannels : await listConfiguredMessageChannels(input.cfg)).map((channel) => ({
+		channel,
+		plugin: getRuntimeVisibleChannelPlugin(channel)
+	}));
+	if (targetChannels.length === 0) throw new Error("Broadcast requires at least one configured channel.");
+	const results = [];
+	const parentIdempotencyKey = input.messageActionAuthorization?.scheduled ? normalizeOptionalString(params.idempotencyKey) : void 0;
+	const hasAcceptedResult = () => !input.dryRun && results.some((result) => result.ok || result.sentBeforeError);
+	const errorSentBefore = (error) => error !== null && typeof error === "object" && error.sentBeforeError === true;
+	const captureInterruption = () => {
+		try {
+			throwIfAborted(input.abortSignal);
+			input.assertDirectAdapterHandoff?.();
+		} catch (interruption) {
+			return toErrorObject(interruption, "Message action interrupted");
+		}
+	};
+	let interrupted = false;
+	for (const { channel: targetChannel, plugin: targetChannelPlugin } of targetChannels) for (const target of rawTargets) {
+		const receiptDiscriminator = `broadcast:${results.length}`;
+		const hadAcceptedResult = !interrupted && hasAcceptedResult();
+		if (!interrupted) try {
+			throwIfAborted(input.abortSignal);
+			input.assertDirectAdapterHandoff?.();
+		} catch (err) {
+			if (!hadAcceptedResult) throw err;
+			interrupted = true;
+		}
+		if (interrupted) {
+			results.push({
+				channel: targetChannel,
+				to: target,
+				ok: false,
+				attempted: false,
+				error: "Broadcast canceled before this target was attempted."
+			});
+			continue;
+		}
+		try {
+			const targetAccountId = await validateExplicitMessageAccountSelection({
+				cfg: input.cfg,
+				channel: targetChannel,
+				accountId: explicitAccountId
+			});
+			const targetArgs = { to: target };
+			const resolved = await withMessageTargetPreparation(input.assertDirectAdapterHandoff, () => resolveMessageTarget({
+				cfg: input.cfg,
+				channel: targetChannel,
+				action: "send",
+				args: targetArgs,
+				accountId: targetAccountId,
+				plugin: targetChannelPlugin
+			}), input.abortSignal);
+			if (!resolved) throw new Error("Broadcast target resolution unexpectedly deferred.");
+			const sendResult = await runMessageAction({
+				...input,
+				action: "send",
+				params: {
+					...params,
+					channel: targetChannel,
+					target: resolved.to,
+					...parentIdempotencyKey ? { idempotencyKey: `${parentIdempotencyKey}:${receiptDiscriminator}` } : {}
+				}
+			});
+			const outcome = resolveMessageActionOutcome(sendResult, "Broadcast");
+			const entry = {
+				channel: targetChannel,
+				to: resolved.to,
+				...outcome,
+				payload: sendResult.kind === "send" ? sendResult.payload : void 0,
+				result: sendResult.kind === "send" ? sendResult.sendResult : void 0
+			};
+			const interruption = outcome.ok ? void 0 : captureInterruption();
+			if (interruption) {
+				if (!hadAcceptedResult && !outcome.ok && !outcome.sentBeforeError) throw interruption;
+				interrupted = true;
+			}
+			results.push(entry);
+		} catch (err) {
+			if (err instanceof MessageActionDeniedError) input.onActionDenied?.(err, targetChannel, receiptDiscriminator);
+			const interruption = err instanceof OutboundHandoffRejectedError ? err : captureInterruption();
+			let sentBeforeError;
+			if (interruption) {
+				sentBeforeError = errorSentBefore(err);
+				if (!hadAcceptedResult && !sentBeforeError) throw err;
+				interrupted = true;
+			}
+			results.push({
+				channel: targetChannel,
+				to: target,
+				ok: false,
+				...interruption && !sentBeforeError && err instanceof OutboundHandoffRejectedError ? {
+					attempted: false,
+					error: "Broadcast canceled before this target was attempted."
+				} : {
+					error: formatErrorMessage(err),
+					...sentBeforeError ?? errorSentBefore(err) ? { sentBeforeError: true } : {}
+				}
+			});
+		}
+	}
+	return {
+		kind: "broadcast",
+		channel: targetChannels[0]?.channel ?? normalizeOptionalLowercaseString(channelHint) ?? "unknown",
+		action: "broadcast",
+		handledBy: input.dryRun ? "dry-run" : "core",
+		payload: { results },
+		dryRun: Boolean(input.dryRun)
+	};
+}
+async function handleInternalSourceReplySendAction(input, params) {
+	throwIfAborted(input.abortSignal);
+	const dryRun = Boolean(input.dryRun ?? readBooleanParam(params, "dryRun"));
+	const agentId = input.agentId;
+	let recommendations;
+	if (params.clawhub !== void 0) {
+		if (normalizeMessageChannel(input.toolContext?.currentChannelProvider) !== "webchat") throw new Error("ClawHub recommendation cards require the current Control UI conversation.");
+		const { resolveClawHubRecommendations } = await loadClawHubRecommendations();
+		recommendations = await resolveClawHubRecommendations({
+			request: params.clawhub,
+			config: input.cfg,
+			agentId,
+			workspaceDir: input.workspaceDir ?? (agentId ? resolveAgentWorkspaceDir(input.cfg, agentId) : void 0)
+		});
+		throwIfAborted(input.abortSignal);
+		if (!recommendations.appReplyText && recommendations.cards.length === 0 && !normalizeOptionalString(params.message) && !normalizeOptionalString(params.caption)) params.message = recommendations.text;
+	}
+	const mediaSources = collectActionMediaSourceHints(params, [], { structuredAttachments: "all" });
+	await waitForLocalMessageMedia({
+		...input,
+		sources: mediaSources,
+		assertCurrent: input.assertDirectAdapterHandoff
+	});
+	const mediaAccess = input.mediaAccess ?? resolveAgentScopedOutboundMediaAccess({
+		cfg: input.cfg,
+		agentId,
+		workspaceDir: input.workspaceDir,
+		mediaSources,
+		...messageActionRequesterMediaContext(input),
+		messageProvider: input.sessionKey ? void 0 : "webchat",
+		accountId: input.sessionKey ? input.requesterAccountId : void 0
+	});
+	const sandboxMediaReadFile = input.workspaceMediaAccess?.readFile ? mediaAccess.readFile : void 0;
+	await hydrateAttachmentParamsForAction({
+		cfg: input.cfg,
+		channel: INTERNAL_MESSAGE_CHANNEL,
+		args: params,
+		action: "send",
+		dryRun,
+		mediaPolicy: resolveAttachmentMediaPolicy({
+			sandboxRoot: input.sandboxRoot,
+			sandboxContainerWorkdir: input.sandboxContainerWorkdir,
+			mediaAccess,
+			mediaReadFile: sandboxMediaReadFile
+		})
+	});
+	const sourceReply = await buildMessagePayload({
+		actionParams: params,
+		input,
+		agentId,
+		appendedReplyText: recommendations?.appReplyText,
+		resolvedChannelData: recommendations?.cards.length ? {
+			...asOptionalRecord(params.channelData),
+			[CLAWHUB_RECOMMENDATIONS_CHANNEL_DATA_KEY]: recommendations.cards
+		} : void 0
+	});
+	let sourceReplyPayload = sourceReply.payload;
+	const requestedMediaCount = resolveSendableOutboundReplyParts(sourceReplyPayload).mediaUrls.length;
+	if (!dryRun && requestedMediaCount > 0) {
+		const workspaceDir = input.workspaceDir ?? mediaAccess.workspaceDir ?? (agentId ? resolveAgentWorkspaceDir(input.cfg, agentId) : void 0);
+		if (!workspaceDir) throw new Error("Current-source media requires an agent workspace.");
+		const { createReplyMediaPathNormalizer } = await import("./reply-media-paths-DOJY5cMH.mjs");
+		sourceReplyPayload = await createReplyMediaPathNormalizer({
+			cfg: input.cfg,
+			sessionKey: input.sessionKey,
+			agentId,
+			workspaceDir,
+			messageProvider: INTERNAL_MESSAGE_CHANNEL,
+			requesterSenderId: input.requesterSenderId ?? void 0,
+			requesterSenderName: input.requesterSenderName ?? void 0,
+			requesterSenderUsername: input.requesterSenderUsername ?? void 0,
+			requesterSenderE164: input.requesterSenderE164 ?? void 0,
+			mediaAccess,
+			workspaceMediaAccess: input.workspaceMediaAccess,
+			htmlPublication: "explicit",
+			sandboxRoot: input.sandboxRoot,
+			sandboxContainerWorkdir: input.sandboxContainerWorkdir
+		})(sourceReplyPayload);
+		if (resolveSendableOutboundReplyParts(sourceReplyPayload).mediaUrls.length !== requestedMediaCount) {
+			const failureMessage = appendReplyMediaFailures(void 0, getReplyPayloadMetadata(sourceReplyPayload)?.assistantMediaFailures ?? []);
+			throw new Error(failureMessage ? `Current-source media could not be staged.\n${failureMessage}` : "Current-source media could not be staged. Use an accessible URL, a file inside the agent workspace, or the buffer field.");
+		}
+	}
+	const sourceReplyMediaUrls = resolveSendableOutboundReplyParts(sourceReplyPayload).mediaUrls;
+	const sourceReplyMessage = sourceReplyPayload.text ?? sourceReply.message;
+	const idempotencyKey = normalizeOptionalString(params.idempotencyKey);
+	let persistedTranscriptOwner = false;
+	if (!dryRun) await beforeMessageDeliveryAttempt(input);
+	if (!dryRun && input.sessionId) {
+		const sessionKey = input.sourceReplySessionKey;
+		if (!sessionKey) throw new Error("Internal source reply requires a session key");
+		const { persistInternalSourceReply } = await loadInternalSourceReplyPersistence();
+		const persist = () => persistInternalSourceReply({
+			cfg: input.cfg,
+			sessionKey,
+			expectedSessionId: input.sessionId,
+			agentId: input.agentId ?? resolveSessionAgentId({
+				sessionKey,
+				config: input.cfg
+			}),
+			payload: sourceReplyPayload,
+			idempotencyKey,
+			runId: input.runId,
+			sourceReplyFinal: input.sourceReplyFinal,
+			toolCallId: input.sourceReplyToolCallId,
+			sourceTurnId: input.messageActionAuthorization?.toolContext?.currentSourceTurnId
+		});
+		if (input.messageActionAuthorization?.scheduled || input.messageActionAuthorization?.deliveryAttempt) await withSessionTranscriptWriteAssertion({
+			agentId: input.agentId ?? resolveSessionAgentId({
+				sessionKey,
+				config: input.cfg
+			}),
+			sessionKey,
+			sessionId: input.sessionId,
+			storePath: resolveSessionStorePathCore(input.cfg.session?.store, { agentId })
+		}, captureMessageDeliveryAuthority(input), persist);
+		else await persist();
+		persistedTranscriptOwner = true;
+	}
+	const payload = {
+		status: "ok",
+		deliveryStatus: dryRun ? "dry_run" : "sent",
+		channel: INTERNAL_MESSAGE_CHANNEL,
+		target: "current-run",
+		sourceReplyDeliveryMode: input.sourceReplyDeliveryMode,
+		...persistedTranscriptOwner && idempotencyKey ? { idempotencyKey } : {},
+		...persistedTranscriptOwner ? { sourceReplyTranscriptOwner: true } : {},
+		...dryRun ? {} : { sourceReplySink: "internal-ui" },
+		sourceReply: sourceReplyPayload,
+		...sourceReplyMessage ? { message: sourceReplyMessage } : {},
+		...sourceReplyMediaUrls[0] ? { mediaUrl: sourceReplyMediaUrls[0] } : {},
+		...sourceReplyMediaUrls.length ? { mediaUrls: sourceReplyMediaUrls } : {},
+		dryRun
+	};
+	const sink = payload.sourceReplySink ? ` via ${payload.sourceReplySink}` : "";
+	const receipt = input.sourceReplyTranscriptOnly ? payload.dryRun ? "Prepared reply for the current chat history." : `Recorded reply in the current chat history${sink}. This send did not deliver it to an external channel.` : `${payload.dryRun ? "Prepared" : "Sent"} visible reply to the current source conversation${sink}.`;
+	const recommendationSummary = recommendations?.text;
+	const { sourceReplyDeliveryMode, ...details } = payload;
+	const toolResult = textResult(`${receipt}${recommendationSummary ? `\n${recommendationSummary}` : ""}`, {
+		...details,
+		...sourceReplyDeliveryMode ? { sourceReplyDeliveryMode } : {}
+	});
+	return withSendNormalization({
+		kind: "send",
+		channel: INTERNAL_MESSAGE_CHANNEL,
+		action: "send",
+		to: "current-run",
+		handledBy: "internal-source",
+		payload,
+		toolResult,
+		dryRun
+	}, sourceReply.normalization);
+}
+async function runMessageAction(actionInput) {
+	const input = {
+		...actionInput,
+		sourceReplySessionKey: actionInput.sourceReplySessionKey ?? actionInput.sessionKey
+	};
+	throwIfAborted(input.abortSignal);
+	const cfg = input.cfg;
+	let params = { ...input.params };
+	const resolvedAgentId = input.agentId ?? (input.sourceReplySessionKey ? resolveSessionAgentId({
+		sessionKey: input.sourceReplySessionKey,
+		config: cfg
+	}) : void 0);
+	parseJsonMessageParam(params, "presentation");
+	requirePresentationTableCaptions(params);
+	rejectExecLooseningControls(params);
+	parseJsonMessageParam(params, "delivery");
+	parseJsonMessageParam(params, "interactive");
+	const action = input.action;
+	enforceMessageActionAllowlist({
+		cfg,
+		agentId: resolvedAgentId,
+		action
+	});
+	if (params.clawhub !== void 0 && action !== "send") throw new Error("ClawHub recommendations require action=\"send\".");
+	if (action === "broadcast") return handleBroadcastAction({
+		...input,
+		agentId: resolvedAgentId
+	}, params);
+	if (action === "send" && hasPollCreationParams(params)) throw new Error("Poll fields require action \"poll\"; use action \"poll\" instead of \"send\".");
+	if (await shouldUseInternalSourceReplySink({
+		...input,
+		sessionKey: input.sourceReplySessionKey
+	}, params)) return handleInternalSourceReplySendAction({
+		...input,
+		agentId: resolvedAgentId
+	}, params);
+	if (params.clawhub !== void 0) throw new Error("ClawHub recommendation cards require action=\"send\" to the current Control UI conversation; omit channel and target.");
+	const source = input.messageActionAuthorization?.channelReadSource;
+	const requestedChannel = normalizeOptionalLowercaseString(params.channel);
+	if (source && isFencedProviderReadAction(action) && (!requestedChannel || requestedChannel === source.toolContext.currentChannelProvider)) {
+		const account = readToolStringParam(params, "accountId") ?? input.defaultAccountId;
+		if (account && normalizeOptionalAccountId(account) !== normalizeOptionalAccountId(source.requesterAccountId)) throw new Error("Explicit account does not match the trusted current account.");
+		params.accountId = source.requesterAccountId;
+		input.toolContext = { ...source.toolContext };
+		input.messageActionAuthorization = {
+			...input.messageActionAuthorization,
+			...source,
+			toolContext: input.toolContext
+		};
+	}
+	const route = await prepareMessageRoute({
+		input,
+		actionParams: params,
+		agentId: resolvedAgentId
+	});
+	return await withChannelReadAuthority(route.assertReadAuthorityCurrent, async () => {
+		const context = await withMessageTargetPreparation(route.assertTargetAuthorityCurrent ?? input.assertDirectAdapterHandoff, async () => {
+			params = route.params;
+			const { channel, channelPlugin, accountId, dryRun, defersExternalTargetResolution } = route;
+			const extraActionMediaSourceParamKeys = await resolveExtraActionMediaSourceParamKeysAsync({
+				cfg,
+				action,
+				args: params,
+				channel,
+				accountId,
+				sessionKey: input.sessionKey,
+				sessionId: input.sessionId,
+				agentId: resolvedAgentId,
+				requesterSenderId: input.requesterSenderId,
+				senderIsOwner: input.senderIsOwner
+			});
+			(route.assertTargetAuthorityCurrent ?? input.assertDirectAdapterHandoff)?.();
+			const structuredAttachmentMode = action === "send" ? "all" : "selected";
+			const mediaSources = collectActionMediaSourceHints(params, extraActionMediaSourceParamKeys, { structuredAttachments: structuredAttachmentMode });
+			await waitForLocalMessageMedia({
+				...input,
+				sources: mediaSources,
+				assertCurrent: route.assertTargetAuthorityCurrent ?? input.assertDirectAdapterHandoff
+			});
+			const mediaAccess = input.mediaAccess ?? resolveAgentScopedOutboundMediaAccess({
+				cfg,
+				agentId: resolvedAgentId,
+				mediaSources,
+				...messageActionRequesterMediaContext(input),
+				messageProvider: input.sessionKey ? void 0 : channel,
+				accountId: input.sessionKey ? input.requesterAccountId ?? accountId : accountId
+			});
+			const sandboxMediaReadFile = input.workspaceMediaAccess?.readFile ? mediaAccess.readFile : void 0;
+			const mediaPolicy = resolveAttachmentMediaPolicy({
+				sandboxRoot: input.sandboxRoot,
+				sandboxContainerWorkdir: input.sandboxContainerWorkdir,
+				mediaAccess,
+				mediaReadFile: sandboxMediaReadFile
+			});
+			await normalizeSandboxMediaParams({
+				args: params,
+				mediaPolicy,
+				extraParamKeys: extraActionMediaSourceParamKeys,
+				structuredAttachments: structuredAttachmentMode
+			});
+			const gateway = input.gateway;
+			const preserveSendBuffer = action === "send" && Boolean(gateway) && (channelPlugin.actions?.resolveExecutionMode?.({
+				action: "send",
+				args: params
+			}) === "gateway" || channelPlugin.outbound?.deliveryMode === "gateway");
+			const hydrateActionAttachmentParams = () => hydrateAttachmentParamsForAction({
+				cfg,
+				channel,
+				accountId,
+				args: params,
+				action,
+				dryRun,
+				preserveSendBuffer,
+				mediaPolicy,
+				extraParamKeys: extraActionMediaSourceParamKeys
+			});
+			const stagesBuffer = action === "send" || action === "thread-reply";
+			if (!stagesBuffer) await hydrateActionAttachmentParams();
+			const resolvedTarget = await resolveMessageTarget({
+				cfg,
+				channel,
+				action,
+				args: params,
+				accountId,
+				toolContext: input.toolContext,
+				agentId: resolvedAgentId,
+				deferExternalTargetResolution: defersExternalTargetResolution,
+				telegramPostingRestrictions: route.telegramPostingRestrictions,
+				plugin: channelPlugin
+			});
+			if (stagesBuffer) await hydrateActionAttachmentParams();
+			return {
+				cfg,
+				params,
+				idempotencyKey: normalizeOptionalString(params.idempotencyKey),
+				channel,
+				channelPlugin,
+				mediaAccess,
+				accountId,
+				dryRun,
+				gateway,
+				input: route.assertTargetAuthorityCurrent ? {
+					...input,
+					assertDirectAdapterHandoff: route.assertTargetAuthorityCurrent
+				} : input,
+				agentId: resolvedAgentId,
+				resolvedTarget,
+				abortSignal: input.abortSignal
+			};
+		}, input.abortSignal);
+		if (!context.dryRun && !isFencedProviderReadAction(action)) {
+			await beforeMessageDeliveryAttempt(context.input);
+			if (context.input.messageActionAuthorization?.scheduled || context.input.messageActionAuthorization?.deliveryAttempt) {
+				const deliveryInput = context.input;
+				context.input = {
+					...deliveryInput,
+					assertDirectAdapterHandoff: captureMessageDeliveryAuthority(deliveryInput)
+				};
+			}
+		}
+		if (action === "send") return executeMessageSend(context);
+		if (action === "poll") return executeMessagePoll(context);
+		return executeMessagePlugin(context);
+	}, input.abortSignal);
+}
+
+export { hasAcceptedMessageActionResult as a, projectMessageActionPartialDelivery as i, runMessageAction as n, projectGatewayQueuedDeliveryResult as r, getToolResult as t };

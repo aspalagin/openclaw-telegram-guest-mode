@@ -1,0 +1,982 @@
+import { a as resolveExplicitSessionStorePathForScope, d as resolveSessionStorePathCore } from "./paths-CI_y6XoC.mjs";
+import { n as runWithoutOwnedSessionTranscriptWrites } from "./transcript-write-context-store-bmRa65AY.mjs";
+import { t as notifyGatewayWorkMetricsChanged } from "./gateway-work-metrics-events-C4cU5Mcl.mjs";
+import { p as toErrorObject } from "./error-coercion-DlKnt6w-.mjs";
+import { t as expectDefined } from "./expect-DkJCbmLj.mjs";
+import { c as withPluginRuntimeGatewayContextResolver, o as getPluginRuntimeGatewayRequestScope } from "./gateway-request-scope-BJNG8XkF.mjs";
+import { t as createDeferredCore } from "./deferred-QsZCoVH-.mjs";
+import { Ct as getSessionControllerEntryForOperation, Et as isCurrentSessionControllerOperation, K as ownerContext, Q as waitForReplyOperationSourceRelease, Vt as sessionControllers, _t as inputCancellation, ct as isMutationOwnedTurn, et as captureSessionTarget, f as getSessionControllerEntry, k as pruneSessionControllerEntry, o as findSessionControllerEntries, s as findSessionControllerEntry, st as evaluateTurnAdmission } from "./session-controller.state-jzOaTEyU.mjs";
+import { C as retireSessionControllerInput, O as captureGatewayScopeMatcher, T as settleSessionControllerSourceInjectionOrder, W as isCurrentSessionControllerTurnInput, Z as logSessionControllerSourceClaim, f as abortSessionControllerInput, m as bindSessionControllerSource, x as markSessionControllerInputRetiring } from "./session-controller.lifecycle-Cd9Q8e9V.mjs";
+import { d as FollowupRunDeferredError, i as prepareNextDeliveryGroup, m as isFollowupRunAborted, n as getFollowupOriginRouting, r as hasPreparedCurrentTurnImages, s as resolveFollowupDeliveryStorageKey } from "./delivery-context-CuVmGgtQ.mjs";
+import { t as runOutsideAdmittedTurnScopes } from "./drain-admission-scope-Cy3yQOFL.mjs";
+import { o as getGatewayContextResolver, t as bindGatewayContextResolver } from "./gateway-context-binding-C00ARCjE.mjs";
+import { l as normalizeOptionalString } from "./string-coerce-CpTFcSwY.mjs";
+import { n as runAgentHarnessBeforeMessageWriteHook } from "./hook-helpers-CT7MlgvF.mjs";
+import "./sessions-DmY1062v.mjs";
+import { i as readSessionEntryReadOnlyInWorker } from "./session-entry-read-runtime-DfNH54_S.mjs";
+import { n as createUserTurnTranscriptRecorder } from "./user-turn-transcript-BEKimXR-.mjs";
+import { n as extractTextFromChatContent } from "./chat-content-DJBA36Fz.mjs";
+import "./src-0ci69Prg.mjs";
+import { o as isFastTestRuntimeEnv } from "./env-FXdC8xj4.mjs";
+import { t as sleep } from "./sleep-DJqTwB9e.mjs";
+import { d as isGatewayRestartDraining, u as isGatewayRestartDrainError, w as runWithGatewayDetachedWorkContinuation } from "./gateway-work-admission-DQWJRZB3.mjs";
+import { i as buildPersistedUserTurnMediaInputsFromFields } from "./user-turn-transcript.message-Cwk66o05.mjs";
+import { r as defaultRuntime } from "./runtime-Bqo3Lsc9.mjs";
+import { t as runInDetachedAsyncContext } from "./detached-async-context-DLLuWsxc.mjs";
+import { E as AgentDatabaseExecutionAdmissionClosedError } from "./openclaw-agent-db-resources-CSVkIUX6.mjs";
+import "./errors-CiWc75T5.mjs";
+import { r as emitSessionLifecycleEvent } from "./session-lifecycle-events-CZpDpnRi.mjs";
+import { createHash, randomUUID } from "node:crypto";
+
+//#region src/utils/queue-helpers.ts
+function countPendingQueueItems(items, inFlight) {
+	if (!inFlight || inFlight.size === 0) return items.length;
+	return items.reduce((count, item) => count + (inFlight.has(item) ? 0 : 1), 0);
+}
+function applyQueueDropPolicy(params) {
+	const cap = params.queue.cap;
+	const pendingCount = countPendingQueueItems(params.queue.items, params.inFlight);
+	if (cap <= 0 || pendingCount < cap) return true;
+	if (params.queue.dropPolicy === "new") return false;
+	const requiredDrops = pendingCount - cap + 1;
+	const dropIndices = [];
+	for (const [index, item] of params.queue.items.entries()) {
+		if (params.inFlight?.has(item) || params.isProtected?.(item) === true) continue;
+		dropIndices.push(index);
+		if (dropIndices.length === requiredDrops) break;
+	}
+	if (dropIndices.length < requiredDrops) return false;
+	const dropped = [];
+	for (let i = dropIndices.length - 1; i >= 0; i -= 1) dropped.unshift(...params.queue.items.splice(expectDefined(dropIndices[i], "victim indices entry at i"), 1));
+	params.onDrop?.(dropped);
+	return true;
+}
+async function waitForQueueDebounce(queue, abortSignal) {
+	if (isFastTestRuntimeEnv()) return;
+	const debounceMs = Math.max(0, queue.debounceMs);
+	if (debounceMs <= 0 || abortSignal?.aborted) return;
+	let observedEnqueuedAt;
+	let observedMonoMs = 0;
+	while (true) {
+		const monoNowMs = performance.now();
+		if (queue.lastEnqueuedAt !== observedEnqueuedAt) {
+			observedEnqueuedAt = queue.lastEnqueuedAt;
+			observedMonoMs = monoNowMs;
+		}
+		const quietMs = Math.max(Date.now() - queue.lastEnqueuedAt, monoNowMs - observedMonoMs);
+		if (abortSignal?.aborted || quietMs >= debounceMs) return;
+		await sleep(debounceMs - quietMs, abortSignal).catch(() => void 0);
+	}
+}
+function buildCollectPrompt(params) {
+	const blocks = [params.title];
+	params.items.forEach((item, idx) => {
+		blocks.push(params.renderItem(item, idx));
+	});
+	return blocks.join("\n\n");
+}
+
+//#region src/auto-reply/reply/queue/envelope.ts
+function resolveOriginRoutingMetadata(items) {
+	const source = items.find((item) => item.originatingChannel && item.originatingTo) ?? items.find((item) => item.originatingChannel || item.originatingTo || item.originatingAccountId || item.originatingThreadId != null || item.originatingChatId || item.originatingReplyToId || item.originatingReplyToMode || item.originatingReplyThreading || item.originatingChatType);
+	if (!source) return {};
+	return getFollowupOriginRouting(source);
+}
+function renderCollectItem(item, idx) {
+	return renderCollectItemPrompt(item, idx, resolveCollectedSourceText(item.userTurnTranscriptRecorder?.getPendingInputMessage?.(), item.prompt));
+}
+function resolveCollectedSourceText(message, fallback) {
+	return message ? extractTextFromChatContent(message.content, {
+		normalizeText: (text) => text,
+		joinWith: "\n"
+	}) ?? "" : fallback;
+}
+function buildCollectItemPrefix(item, idx) {
+	const senderLabel = item.run.senderName ?? item.run.senderUsername ?? item.run.senderId ?? item.run.senderE164;
+	const senderSuffix = senderLabel ? ` (from ${senderLabel})` : "";
+	return `---\nQueued #${idx + 1}${senderSuffix}\n`;
+}
+function renderCollectItemPrompt(item, idx, prompt) {
+	return `${buildCollectItemPrefix(item, idx)}${prompt}`.trim();
+}
+function collectQueuedPromptMedia(items) {
+	const images = [];
+	const imageOrder = [];
+	const media = [];
+	const mediaImageSlots = [];
+	const suppressedFactIndexes = [];
+	const currentTurnImagesPrepared = items.every(hasPreparedCurrentTurnImages);
+	for (const item of items) {
+		const mediaOffset = media.length;
+		const internalItem = item;
+		if (item.images) images.push(...item.images);
+		if (item.imageOrder) imageOrder.push(...item.imageOrder);
+		if (currentTurnImagesPrepared) {
+			const itemSlots = internalItem.mediaImageLayout?.slots ?? item.imageOrder?.map((kind) => ({ kind })) ?? [];
+			mediaImageSlots.push(...itemSlots.map((slot) => slot.factIndex === void 0 ? { kind: slot.kind } : {
+				kind: slot.kind,
+				factIndex: slot.factIndex + mediaOffset
+			}));
+			suppressedFactIndexes.push(...(internalItem.mediaImageLayout?.suppressedFactIndexes ?? []).map((factIndex) => factIndex + mediaOffset));
+		}
+		if (item.media) media.push(...item.media);
+	}
+	const mediaImageLayout = mediaImageSlots.length > 0 || suppressedFactIndexes.length > 0 ? {
+		slots: mediaImageSlots,
+		suppressedFactIndexes
+	} : void 0;
+	return {
+		...currentTurnImagesPrepared ? { currentTurnImagesPrepared: true } : {},
+		...currentTurnImagesPrepared || images.length > 0 ? { images } : {},
+		...currentTurnImagesPrepared || imageOrder.length > 0 ? { imageOrder } : {},
+		...mediaImageLayout ? { mediaImageLayout } : {},
+		...media.length > 0 ? { media } : {}
+	};
+}
+function buildCollectTranscriptInput(items, messages) {
+	const title = "[Queued messages while agent was busy]";
+	const mentions = [];
+	let offset = 38;
+	return {
+		text: buildCollectPrompt({
+			title,
+			items,
+			renderItem: (item, index) => {
+				const message = messages?.[index] ?? item.userTurnTranscriptRecorder?.message;
+				const sourceText = resolveCollectedSourceText(message, item.transcriptPrompt ?? item.prompt);
+				const block = renderCollectItemPrompt(item, index, sourceText);
+				const sourceOffset = offset + 2 + buildCollectItemPrefix(item, index).length;
+				const sourceEnd = sourceText.trimEnd().length;
+				for (const mention of message?.["__openclaw"]?.humanMentions ?? []) if (mention.end <= sourceEnd) mentions.push({
+					...mention,
+					start: sourceOffset + mention.start,
+					end: sourceOffset + mention.end
+				});
+				offset += 2 + block.length;
+				return block;
+			}
+		}),
+		mentions
+	};
+}
+async function resolveFollowupTranscriptTarget(source) {
+	const sessionKey = normalizeOptionalString(source.run.sessionKey) ?? source.run.sessionId;
+	const storePath = resolveSessionStorePathCore(source.run.config.session?.store, { agentId: source.run.agentId });
+	const sessionEntry = await readSessionEntryReadOnlyInWorker({
+		agentId: source.run.agentId,
+		storePath,
+		sessionKey
+	});
+	return {
+		sessionId: sessionEntry?.sessionId ?? source.run.sessionId,
+		sessionKey,
+		sessionEntry,
+		storePath,
+		agentId: source.run.agentId,
+		cwd: source.run.cwd ?? source.run.workspaceDir,
+		config: source.run.config
+	};
+}
+function createCollectUserTurnTranscriptRecorder(items) {
+	const transcriptSources = items.filter((item) => item.userTurnTranscriptRecorder);
+	const source = transcriptSources.at(-1);
+	if (!source) return;
+	const buildInput = async () => {
+		const messages = await Promise.all(transcriptSources.map(async (item) => await item.userTurnTranscriptRecorder?.resolveMessage()));
+		const media = messages.flatMap((message) => buildPersistedUserTurnMediaInputsFromFields(message));
+		const timestamp = messages.reduce((latest, message) => {
+			const candidate = message?.timestamp;
+			return typeof candidate === "number" && (latest === void 0 || candidate > latest) ? candidate : latest;
+		}, void 0);
+		const transcriptInput = buildCollectTranscriptInput(transcriptSources, messages);
+		const identityHash = createHash("sha256").update(JSON.stringify(transcriptSources.map((item) => [
+			item.messageId ?? "",
+			item.enqueuedAt,
+			item.transcriptPrompt
+		]))).digest("hex");
+		return {
+			...transcriptInput,
+			senderIsOwner: source.run.senderIsOwner,
+			requesterOrigin: source.run.requesterOrigin,
+			provenance: source.run.inputProvenance,
+			idempotencyKey: `followup-collect:${source.run.sessionId}:${identityHash}`,
+			...timestamp === void 0 ? {} : { timestamp },
+			...media.length === 0 ? {} : { media }
+		};
+	};
+	const initialTranscriptInput = buildCollectTranscriptInput(transcriptSources);
+	return createUserTurnTranscriptRecorder({
+		input: {
+			...initialTranscriptInput,
+			senderIsOwner: source.run.senderIsOwner,
+			requesterOrigin: source.run.requesterOrigin,
+			provenance: source.run.inputProvenance
+		},
+		resolveInput: buildInput,
+		pendingInputSources: transcriptSources.flatMap((item) => item.userTurnTranscriptRecorder ?? []),
+		target: () => resolveFollowupTranscriptTarget(source),
+		errorContext: "collected followup user turn transcript",
+		beforeMessageWrite: runAgentHarnessBeforeMessageWriteHook
+	});
+}
+function resolveAggregateOwner(items) {
+	return items.findLast((item) => item.abortSignal) ?? items.findLast((item) => item.turnAdoptionLifecycle) ?? items.at(-1);
+}
+function requiresIndividualCollectDrain(item) {
+	return item.userTurnTranscriptRecorder?.hasPersisted() === true || item.disableCollectBatching === true || item.operatorAuthority?.participationCeiling !== void 0 || item.run.skillLibraryAuthoring !== void 0 || item.currentInboundEventKind === "room_event" || item.currentInboundAudio === true;
+}
+function createAggregateCancellation(items) {
+	const owner = resolveAggregateOwner(items);
+	const sourceSignals = /* @__PURE__ */ new Map();
+	for (const item of items) {
+		if (!item.abortSignal || item.controllerInput?.custody.cancellationRetired) continue;
+		const owners = sourceSignals.get(item.abortSignal) ?? /* @__PURE__ */ new Set();
+		owners.add(item);
+		sourceSignals.set(item.abortSignal, owners);
+	}
+	const signals = new Set(sourceSignals.keys());
+	const onlySignal = signals.size === 1 ? signals.values().next().value : void 0;
+	if (signals.size === 0 || onlySignal && owner && sourceSignals.get(onlySignal)?.has(owner)) return {
+		signal: onlySignal,
+		admit: () => void 0,
+		dispose: () => void 0
+	};
+	const controller = new AbortController();
+	const listeners = /* @__PURE__ */ new Map();
+	for (const signal of signals) {
+		const abort = () => controller.abort();
+		listeners.set(signal, abort);
+		if (signal.aborted) abort();
+		else signal.addEventListener("abort", abort, { once: true });
+	}
+	const disposeSignal = (signal) => {
+		const listener = listeners.get(signal);
+		if (!listener) return;
+		signal.removeEventListener("abort", listener);
+		listeners.delete(signal);
+	};
+	return {
+		signal: controller.signal,
+		admit: () => {
+			for (const [signal, sourceOwners] of sourceSignals) if (!owner || !sourceOwners.has(owner)) disposeSignal(signal);
+		},
+		dispose: () => {
+			for (const signal of listeners.keys()) disposeSignal(signal);
+		}
+	};
+}
+
+//#region src/auto-reply/reply/queue/pre-adoption-heartbeat.ts
+function updateFollowupRetryHeartbeatsWithCustody(error, sources, resolveCustody) {
+	for (const source of sources) if (error instanceof FollowupRunDeferredError) startFollowupRunPreAdoptionHeartbeatWithCustody(source, () => resolveCustody(source));
+	else resolveCustody(source).stopHeartbeat?.();
+}
+function startFollowupRunPreAdoptionHeartbeatWithCustody(run, resolveCustody, abortSignal) {
+	const lifecycle = run.turnAdoptionLifecycle;
+	if (!lifecycle) return;
+	const intervalMs = lifecycle.deferredHeartbeatIntervalMs;
+	const heartbeat = lifecycle.onDeferredHeartbeat;
+	if (!heartbeat || !intervalMs || !Number.isFinite(intervalMs) || intervalMs <= 0 || lifecycle.abortSignal?.aborted || abortSignal?.aborted) return;
+	const state = resolveCustody();
+	if (state.adopted || state.completed) return;
+	state.stopHeartbeat?.();
+	const stop = () => {
+		clearInterval(timer);
+		lifecycle.abortSignal?.removeEventListener("abort", stop);
+		abortSignal?.removeEventListener("abort", stop);
+		if (state.stopHeartbeat === stop) state.stopHeartbeat = void 0;
+	};
+	const pulse = () => {
+		try {
+			heartbeat();
+		} catch {
+			stop();
+		}
+	};
+	const timer = setInterval(pulse, intervalMs).unref();
+	state.stopHeartbeat = stop;
+	lifecycle.abortSignal?.addEventListener("abort", stop, { once: true });
+	abortSignal?.addEventListener("abort", stop, { once: true });
+	pulse();
+	return stop;
+}
+
+//#region src/sessions/session-controller.mailbox-cleanup.ts
+function captureSessionControllerMailboxSummarySources(mailbox) {
+	return [...mailbox.summarySources];
+}
+function detachSessionControllerSummarySources(mailbox, selectedSource) {
+	const kept = mailbox.summarySources.filter((source) => !selectedSource(source));
+	const removed = mailbox.summarySources.length - kept.length;
+	mailbox.summarySources = kept;
+	mailbox.droppedCount = Math.max(0, mailbox.droppedCount - removed);
+	return removed;
+}
+function clearSessionControllerMailbox(mailbox, settleSource, cause, capturedInputs, assertCurrent = () => {}) {
+	const reason = Object.assign(/* @__PURE__ */ new Error("Session mailbox cleared"), { abortCause: cause });
+	const inputs = capturedInputs ? capturedInputs.filter((input) => input.mailbox === mailbox && mailbox.entries.includes(input) && !input.retirementRequested && input.phase !== "consumed" && !isCurrentSessionControllerTurnInput(input)) : mailbox.entries.filter((input) => !isCurrentSessionControllerTurnInput(input));
+	const selected = new Set(inputs);
+	const summarySources = captureSessionControllerMailboxSummarySources(mailbox);
+	const sources = new Map([.../* @__PURE__ */ new Set([...inputs.flatMap((input) => input.source ? [input.source] : []), ...summarySources.filter((source) => !capturedInputs || source.controllerInput && selected.has(source.controllerInput))])].map((source) => [source, source.controllerInput]));
+	const cleared = capturedInputs ? inputs.length : mailbox.items.length + mailbox.droppedCount;
+	const abort = mailbox.abortController;
+	const nextAbort = capturedInputs ? void 0 : new AbortController();
+	const timer = mailbox.timer;
+	const droppedCount = mailbox.droppedCount;
+	let removedSummaries = 0;
+	const wasClearing = mailbox.clearing;
+	mailbox.clearing = true;
+	const settle = (source, input) => {
+		if (source.controllerInput !== input || input?.claim && !input.claim.released || input?.phase === "injecting") return;
+		assertCurrent();
+		try {
+			settleSource(source);
+		} catch (error) {
+			defaultRuntime.error?.("mailbox clear custody failed: " + String(error));
+		}
+	};
+	try {
+		if (nextAbort) {
+			assertCurrent();
+			mailbox.abortController = nextAbort;
+		}
+		for (const input of inputs) {
+			assertCurrent();
+			removedSummaries += detachSessionControllerSummarySources(mailbox, (source) => source.controllerInput === input);
+			for (const [key, record] of mailbox.recentSources) if (record.inputInstance === input.instance && !input.custody.adopted && input.phase !== "consumed") mailbox.recentSources.delete(key);
+			if (mailbox.priority === input) mailbox.priority = void 0;
+			markSessionControllerInputRetiring(input);
+			try {
+				if (!input.withdrawalHolds) abortSessionControllerInput(input, reason, assertCurrent);
+				for (const [source, capturedInput] of sources) if (capturedInput === input) {
+					sources.delete(source);
+					settle(source, capturedInput);
+				}
+			} finally {
+				retireSessionControllerInput(input);
+			}
+		}
+		for (const [source, capturedInput] of sources) {
+			if (source.controllerInput !== capturedInput) continue;
+			assertCurrent();
+			removedSummaries += detachSessionControllerSummarySources(mailbox, (candidate) => candidate === source);
+			settle(source, capturedInput);
+		}
+		if (nextAbort && mailbox.abortController === nextAbort) {
+			assertCurrent();
+			mailbox.droppedCount = Math.max(0, mailbox.droppedCount - Math.max(0, droppedCount - removedSummaries));
+			if (!mailbox.entries.some((input) => !selected.has(input) && !isCurrentSessionControllerTurnInput(input))) {
+				mailbox.dispatch = void 0;
+				mailbox.dispatchEnabled = false;
+				mailbox.lastRun = void 0;
+				mailbox.lastEnqueuedAt = 0;
+			}
+			clearTimeout(timer);
+			if (mailbox.timer === timer) mailbox.timer = void 0;
+			abort.abort();
+		}
+	} finally {
+		mailbox.clearing = wasClearing;
+		mailbox.wake();
+	}
+	return cleared;
+}
+
+//#region src/sessions/session-controller.mailbox-dispatch.ts
+function readSelectionRefusal(mailbox, first, eligible, admission) {
+	if (!admission.admitted) return admission.reason;
+	if (first.retirementRequested) return "retirement-requested";
+	if (first.phase !== "waiting") return `input-${first.phase}`;
+	if (first.injection) return "injection-pending";
+	if (first.withdrawalHolds > 0) return "withdrawal-hold";
+	if (eligible.find((input) => !input.claim && !input.injectionOrder.resolved)?.injection) return "earlier-injection-pending";
+	if (eligible.some((input) => input.injection?.admitted || input.policy.mode === "interrupt" && input.injection)) return "injection-admitted";
+	if (first.ready || first.task) return;
+	if (first.payload === "unbound") return "unbound-payload";
+	if (!mailbox.dispatchEnabled) return "dispatch-disabled";
+	if (!mailbox.dispatch) return "no-dispatch";
+	return first.source ? void 0 : "no-source";
+}
+function selectSessionControllerMailbox(mailbox) {
+	const { owner, priority } = mailbox;
+	const summaries = captureSessionControllerMailboxSummarySources(mailbox);
+	const eligible = mailbox.entries.filter((input) => input.phase !== "consumed" && !input.claim?.operation?.admissionRetired);
+	const first = eligible.find((input) => isMutationOwnedTurn(owner, input)) ?? priority ?? eligible[0];
+	mailbox.selectionRefusal = void 0;
+	if (!first) return;
+	if (!first.ready && !first.task && isGatewayRestartDraining()) {
+		mailbox.dispatchEnabled = false;
+		mailbox.selectionRefusal = {
+			reason: "gateway-draining",
+			input: first
+		};
+		return;
+	}
+	const refusal = readSelectionRefusal(mailbox, first, eligible, evaluateTurnAdmission(owner, {
+		kind: first.taskTurnKind ?? (first.custody.enqueued ? "queued_followup" : "visible"),
+		sessionKey: owner.key,
+		registeredEntry: sessionControllers.get(owner.id),
+		selectedInput: first
+	}));
+	if (refusal) {
+		mailbox.selectionRefusal = {
+			reason: refusal,
+			input: first
+		};
+		return;
+	}
+	let sources = first.source ? [first.source] : [];
+	const isSummary = !priority && first.source !== void 0 && summaries.includes(first.source);
+	const prepareDelivery = Boolean(!priority && first.source && !first.ready && !first.task && !requiresIndividualCollectDrain(first.source) && (isSummary || first.policy.mode === "collect"));
+	if (prepareDelivery && first.source) {
+		const context = resolveFollowupDeliveryStorageKey(first.source);
+		const matchesGateway = captureGatewayScopeMatcher(getGatewayContextResolver(first));
+		const candidates = isSummary ? summaries : mailbox.items;
+		const start = candidates.indexOf(first.source);
+		let previousInput = first;
+		for (const candidate of candidates.slice(start + 1)) {
+			const input = candidate.controllerInput;
+			if (!input || mailbox.entries.indexOf(input) !== mailbox.entries.indexOf(previousInput) + 1 || input.retirementRequested || input.phase !== "waiting" || input.injection || input.ready || input.task || input.policy.mode !== first.policy.mode || input.withdrawalHolds || !matchesGateway(input) || requiresIndividualCollectDrain(candidate) || resolveFollowupDeliveryStorageKey(candidate) !== context) break;
+			sources.push(candidate);
+			previousInput = input;
+		}
+	}
+	sources = sources.filter((source) => !isFollowupRunAborted(source));
+	return {
+		first,
+		priority,
+		sources,
+		isSummary,
+		prepareDelivery
+	};
+}
+function pumpSessionControllerMailbox(mailbox) {
+	if (mailbox.preparing) return;
+	const selection = selectSessionControllerMailbox(mailbox);
+	if (!selection) {
+		disposeSessionControllerMailbox(mailbox);
+		return;
+	}
+	const { first, priority, sources } = selection;
+	const delay = first.ready || first.task || priority ? 0 : Math.max(0, mailbox.lastEnqueuedAt + mailbox.debounceMs - performance.now());
+	if (delay > 0) {
+		clearTimeout(mailbox.timer);
+		mailbox.timer = setTimeout(() => {
+			mailbox.timer = void 0;
+			mailbox.wake();
+		}, delay);
+		return;
+	}
+	if (first.source && sources.length === 0) {
+		first.payload = "unbound";
+		retireSessionControllerInput(first);
+		return;
+	}
+	if (selection.prepareDelivery) prepareSessionControllerMailboxSelection(mailbox, selection);
+	else claimSessionControllerMailboxSelection(mailbox, selection);
+}
+async function prepareSessionControllerMailboxSelection(mailbox, selection) {
+	mailbox.preparing = true;
+	const generation = mailbox.abortController;
+	const matchesGateway = captureGatewayScopeMatcher(getGatewayContextResolver(selection.first));
+	let currentSelection = selection;
+	const assertCurrent = () => {
+		const current = selectSessionControllerMailbox(mailbox);
+		if (generation !== mailbox.abortController || generation.signal.aborted || mailbox.owner.mailbox !== mailbox || !matchesGateway(selection.first) || !current || current.first !== selection.first || current.priority !== selection.priority || current.isSummary !== selection.isSummary || current.prepareDelivery !== selection.prepareDelivery || selection.sources.some((source, index) => current.sources[index] !== source)) throw new FollowupRunDeferredError("Mailbox selection changed during delivery preparation");
+		for (const source of selection.sources) {
+			source.controllerInput?.abortSignal.throwIfAborted();
+			source.controllerInput?.sourceAdapter?.authority?.assertCurrent?.();
+		}
+		currentSelection = current;
+	};
+	let retry = true;
+	let preparedSelection;
+	try {
+		const prepared = await withPluginRuntimeGatewayContextResolver(getGatewayContextResolver(selection.first), () => runWithGatewayDetachedWorkContinuation(() => runOutsideAdmittedTurnScopes(() => prepareNextDeliveryGroup(() => selection.sources, assertCurrent)), "session:mailbox-preparation"), { inheritRequestScope: false });
+		prepared.assertCurrent();
+		preparedSelection = {
+			...currentSelection,
+			sources: prepared.items
+		};
+	} catch (error) {
+		updateFollowupRetryHeartbeatsWithCustody(error, selection.sources, (source) => source.controllerClaim?.custody ?? source.controllerInput.custody);
+		mailbox.lastEnqueuedAt = performance.now();
+		retry = !(error instanceof AgentDatabaseExecutionAdmissionClosedError);
+		if (!(error instanceof FollowupRunDeferredError)) {
+			if (isGatewayRestartDrainError(error)) {
+				mailbox.dispatchEnabled = false;
+				retry = false;
+			} else defaultRuntime.error?.("mailbox delivery preparation failed for " + mailbox.key + ": " + String(error));
+		}
+	} finally {
+		mailbox.preparing = false;
+	}
+	if (preparedSelection) claimSessionControllerMailboxSelection(mailbox, preparedSelection);
+	else if (retry && mailbox.owner.mailbox === mailbox && !mailbox.claim) {
+		clearTimeout(mailbox.timer);
+		mailbox.timer = setTimeout(() => {
+			mailbox.timer = void 0;
+			mailbox.wake();
+		}, Math.max(1, mailbox.debounceMs));
+		mailbox.timer.unref?.();
+	}
+}
+function claimSessionControllerMailboxSelection(mailbox, { first, sources, isSummary }) {
+	const inputs = sources.length ? sources.map((source) => source.controllerInput) : [first];
+	const claim = {
+		mailbox,
+		inputs,
+		sources,
+		summary: isSummary,
+		custody: {},
+		released: false,
+		settlement: createDeferredCore(),
+		abortController: new AbortController()
+	};
+	bindGatewayContextResolver(claim, getGatewayContextResolver(first));
+	mailbox.claim = claim;
+	if (mailbox.priority === first) mailbox.priority = void 0;
+	for (const input of inputs) {
+		settleSessionControllerSourceInjectionOrder(input, false);
+		input.phase = "claimed";
+		input.claim = claim;
+		logSessionControllerSourceClaim(input, "selected");
+	}
+	notifyGatewayWorkMetricsChanged(first.mailbox.owner.aliases);
+	if (first.ready) first.ready(claim);
+	else if (first.task) first.task(claim);
+	else mailbox.dispatch(claim);
+}
+function disposeSessionControllerMailbox(mailbox) {
+	const now = Date.now();
+	for (const [key, value] of mailbox.recentSources) if (value.expires <= now) mailbox.recentSources.delete(key);
+	if (mailbox.entries.length || mailbox.claim || mailbox.priority || mailbox.droppedCount) return;
+	mailbox.dispatch = void 0;
+	mailbox.dispatchEnabled = false;
+	mailbox.lastRun = void 0;
+	clearTimeout(mailbox.timer);
+	if (mailbox.recentSources.size) {
+		const expires = Math.min(...[...mailbox.recentSources.values()].map((value) => value.expires));
+		mailbox.timer = runInDetachedAsyncContext(() => setTimeout(() => {
+			mailbox.timer = void 0;
+			disposeSessionControllerMailbox(mailbox);
+		}, Math.max(1, expires - now)));
+		mailbox.timer.unref?.();
+		return;
+	}
+	if (mailbox.owner.mailbox === mailbox) mailbox.owner.mailbox = void 0;
+	pruneSessionControllerEntry(mailbox.owner);
+}
+
+//#region src/sessions/session-controller.mailbox-claim.ts
+function bindSessionControllerInputOperation(source, operation) {
+	const input = source.controllerInput;
+	if (!input?.claim || input.mailbox.claim !== input.claim) throw new Error("Turn has no current mailbox claim");
+	if (!isCurrentSessionControllerOperation(operation) || getSessionControllerEntryForOperation(operation) !== input.mailbox.owner || input.claim.operation && input.claim.operation !== operation) throw new Error("Foreign operation cannot adopt source custody");
+	input.claim.operation = operation;
+}
+function attachSessionControllerInputOperation(source, operation) {
+	const input = source.controllerInput;
+	if (!input || input.injection || input.withdrawalHolds || input.retirementRequested || input.phase === "consumed" || !isCurrentSessionControllerOperation(operation) || input.mailbox.owner !== getSessionControllerEntryForOperation(operation)) throw new Error("Cannot attach source to a foreign turn");
+	let claim = input.mailbox.claim;
+	if (claim) {
+		if (claim.operation !== operation || claim.releaseRequested) throw new Error("Another source owns the selected turn");
+		if (!claim.inputs.includes(input)) claim.inputs = [...claim.inputs, input];
+		if (!claim.sources.includes(source)) claim.sources = [...claim.sources, source];
+	} else {
+		claim = {
+			mailbox: input.mailbox,
+			inputs: [input],
+			sources: [source],
+			summary: false,
+			operation,
+			custody: {},
+			released: false,
+			settlement: createDeferredCore(),
+			abortController: new AbortController()
+		};
+		bindGatewayContextResolver(claim, getGatewayContextResolver(operation));
+		input.mailbox.claim = claim;
+	}
+	settleSessionControllerSourceInjectionOrder(input, false);
+	input.claim = claim;
+	input.phase = "claimed";
+	if (input.custody.rpcAccepted) notifyGatewayWorkMetricsChanged(input.mailbox.owner.aliases);
+}
+function deferSessionControllerClaimBeforeExecution(claim) {
+	if (claim.released || claim.releaseRequested || claim.mailbox.claim !== claim || !claim.sources.length && claim.operation !== void 0 || claim.custody.completed || claim.inputs.some((input) => input.injection)) return false;
+	claim.retryBeforeExecution = true;
+	return true;
+}
+function releaseSessionControllerClaim(claim) {
+	if (claim.released || claim.releaseRequested) return;
+	claim.releaseRequested = true;
+	const pending = [
+		claim.operation ? waitForReplyOperationSourceRelease(claim.operation) : void 0,
+		claim.custody.adopting,
+		claim.custody.settling,
+		...claim.inputs.flatMap((input) => [
+			input.custody.adopting,
+			input.custody.settling,
+			input.injection?.settled
+		])
+	].filter((promise) => Boolean(promise));
+	const finish = () => {
+		claim.released = true;
+		const mailbox = claim.mailbox;
+		const wasClearing = mailbox.clearing;
+		mailbox.clearing = true;
+		try {
+			for (const input of claim.inputs) if ((!input.source || !isFollowupRunAborted(input.source)) && input.claim === claim && input.phase === "claimed" && claim.retryBeforeExecution && !input.retirementRequested && !input.abortSignal.aborted && !input.custody.completed) {
+				input.ready = void 0;
+				input.task = void 0;
+				input.taskTurnKind = void 0;
+				input.reject = void 0;
+				input.claim = void 0;
+				input.phase = "waiting";
+			} else retireSessionControllerInput(input);
+		} finally {
+			mailbox.clearing = wasClearing;
+			notifyGatewayWorkMetricsChanged(mailbox.owner.aliases);
+			Promise.allSettled(claim.inputs.filter((input) => input.claim === claim).map((input) => input.settlement.promise)).then((results) => {
+				const failures = results.flatMap((result) => result.status === "rejected" ? [result.reason] : []);
+				if (mailbox.claim === claim) mailbox.claim = void 0;
+				if (failures.length) claim.settlement.reject(new AggregateError(failures, "Source cleanup failed"));
+				else claim.settlement.resolve();
+				mailbox.wake();
+			});
+			claim.settlement.promise.catch(() => {});
+		}
+	};
+	if (pending.length) Promise.allSettled(pending).then(finish);
+	else finish();
+}
+
+//#region src/sessions/session-controller.mailbox-task.ts
+function claimSessionControllerTask(input, start, kind = "direct") {
+	if (input.phase === "consumed" || input.retirementRequested || input.abortSignal.aborted) return Promise.reject(toErrorObject(input.abortSignal.reason, "Source no longer available"));
+	if (input.injection) return Promise.reject(/* @__PURE__ */ new Error("Source injection outcome pending"));
+	if (input.claim && !input.claim.released) try {
+		start(input.claim);
+		return Promise.resolve(input.claim);
+	} catch (error) {
+		return Promise.reject(toErrorObject(error, "Source claim failed"));
+	}
+	if (input.task || input.ready) return Promise.reject(/* @__PURE__ */ new Error("Source already has a claim request"));
+	const pending = createDeferredCore();
+	input.reject = (error) => {
+		logSessionControllerSourceClaim(input, "failed");
+		pending.reject(error);
+	};
+	input.taskTurnKind = kind;
+	input.task = (claim) => {
+		input.reject = void 0;
+		try {
+			input.abortSignal.throwIfAborted();
+			start(claim);
+			pending.resolve(claim);
+		} catch (error) {
+			logSessionControllerSourceClaim(input, "failed");
+			releaseSessionControllerClaim(claim);
+			pending.reject(error);
+		}
+	};
+	input.phase = "waiting";
+	if (input.custody.rpcAccepted) notifyGatewayWorkMetricsChanged(input.mailbox.owner.aliases);
+	settleSessionControllerSourceInjectionOrder(input, false);
+	logSessionControllerSourceClaim(input, "waiting");
+	input.mailbox.wake();
+	if (!input.claim) emitSessionLifecycleEvent({
+		sessionKey: input.mailbox.key,
+		agentId: input.target?.agentId,
+		reason: "agent.input.queued",
+		scope: "runtime"
+	});
+	return pending.promise;
+}
+function tryClaimSessionControllerTask(input, kind = "direct") {
+	if (input.claim && !input.claim.released) return input.claim;
+	if (input.phase === "consumed" || input.retirementRequested || input.abortSignal.aborted || input.injection || input.withdrawalHolds) return;
+	if (input.task || input.ready) throw new Error("Source already has a claim request");
+	const phase = input.phase;
+	let selected;
+	input.taskTurnKind = kind;
+	input.task = (claim) => {
+		selected = claim;
+	};
+	input.phase = "waiting";
+	try {
+		input.mailbox.wake();
+		return selected;
+	} finally {
+		input.task = void 0;
+		if (!selected && !input.retirementRequested) {
+			input.taskTurnKind = void 0;
+			input.phase = phase;
+		}
+	}
+}
+
+//#region src/sessions/session-controller.mailbox.ts
+function getSessionControllerMailbox(key, target) {
+	const owner = getSessionControllerEntry(key, target);
+	if (owner.mailbox) return owner.mailbox;
+	const mailbox = {
+		key: owner.key,
+		owner,
+		nextSequence: 0,
+		entries: [],
+		wake: () => runWithoutOwnedSessionTranscriptWrites(() => pumpSessionControllerMailbox(mailbox)),
+		abortController: new AbortController(),
+		get items() {
+			return mailbox.entries.flatMap((input) => input.payload === "ready" && input.phase !== "consumed" && !input.retirementRequested && input.source ? [input.source] : []);
+		},
+		get draining() {
+			return Boolean(mailbox.claim);
+		},
+		get inFlight() {
+			return new Set(mailbox.claim?.sources ?? []);
+		},
+		lastEnqueuedAt: 0,
+		mode: "followup",
+		debounceMs: 500,
+		cap: 20,
+		dropPolicy: "summarize",
+		droppedCount: 0,
+		summarySources: [],
+		recentSources: /* @__PURE__ */ new Map()
+	};
+	owner.mailbox = mailbox;
+	return mailbox;
+}
+function getExistingSessionControllerMailbox(key, target) {
+	const matches = findSessionControllerEntries(key.trim(), target).flatMap((entry) => entry.mailbox ? [entry.mailbox] : []);
+	return matches.length === 1 ? matches[0] : void 0;
+}
+function* sessionControllerMailboxes() {
+	for (const owner of sessionControllers.values()) if (owner.mailbox) yield owner.mailbox;
+}
+const queueSettingKeys = [
+	"mode",
+	"debounceMs",
+	"cap",
+	"dropPolicy"
+];
+const sameQueueSettings = (a, b) => queueSettingKeys.every((key) => a[key] === b[key]);
+const isUnboundPreparingSource = (input) => input.phase === "preparing" && !input.claim && !input.injection && !input.source && !input.task && !input.ready && !input.retirementRequested && !input.withdrawalHolds && !input.custody.enqueued;
+function claimSessionControllerInput(source) {
+	const input = source.controllerInput ?? submitSessionControllerInput(source.run.sessionKey ?? source.run.sessionId, source, { mode: "followup" });
+	if (input.claim && !input.claim.released) return Promise.resolve(input.claim);
+	if (input.injection) return Promise.reject(/* @__PURE__ */ new Error("Source injection outcome pending"));
+	if (input.phase === "consumed" || input.retirementRequested) return Promise.reject(/* @__PURE__ */ new Error("Input already consumed"));
+	const pending = createDeferredCore();
+	const signals = [
+		input.abortSignal,
+		source.abortSignal,
+		source.queueAbortSignal,
+		source.operatorAuthority?.signal,
+		input.sourceAdapter?.signal,
+		input.sourceAdapter?.authority?.signal
+	].filter((signal) => Boolean(signal));
+	const signal = signals.length > 1 ? AbortSignal.any(signals) : signals[0];
+	const abort = () => retireSessionControllerInput(input);
+	input.ready = (claim) => {
+		signal?.removeEventListener("abort", abort);
+		pending.resolve(claim);
+	};
+	input.reject = (error) => {
+		signal?.removeEventListener("abort", abort);
+		logSessionControllerSourceClaim(input, "failed");
+		pending.reject(error);
+	};
+	if (signal?.aborted) {
+		abort();
+		return pending.promise;
+	}
+	signal?.addEventListener("abort", abort, { once: true });
+	input.phase = "waiting";
+	if (input.custody.rpcAccepted) notifyGatewayWorkMetricsChanged(input.mailbox.owner.aliases);
+	logSessionControllerSourceClaim(input, "waiting");
+	input.mailbox.wake();
+	return pending.promise;
+}
+function detachSessionControllerSources(sources) {
+	for (const source of sources) if (source.controllerInput) source.controllerInput.payload = "unbound";
+}
+function submitSessionControllerTask(key, params) {
+	const input = reserveSessionControllerSource(key, {
+		policy: { mode: "followup" },
+		target: params.target,
+		adapter: {
+			signal: params.signal,
+			requester: params.requester,
+			projectSessionActive: params.projectSessionActive,
+			cancel: params.onCancelled,
+			onSettled: params.onSettled
+		}
+	});
+	input.mutation = [...ownerContext.getStore()?.mutations ?? []].find((mutation) => mutation.phase === "active" && mutation.entries.includes(input.mailbox.owner));
+	return claimSessionControllerTask(input, (claim) => params.start(claim));
+}
+function reserveSessionControllerSource(key, params) {
+	return reserveOrJoinSessionControllerSource(key, params).input;
+}
+function reserveOrJoinSessionControllerSource(key, params) {
+	const target = params.target ?? (params.adapter?.scope ? captureSessionTarget({
+		storeScope: params.adapter.scope,
+		sessionKey: key
+	}) : void 0);
+	const reservationId = params.reservationId?.trim();
+	if (reservationId) {
+		const existing = Array.from(sessionControllerMailboxes()).flatMap((mailbox) => mailbox.entries).find((input) => input.sourceTurnId === reservationId && input.phase !== "consumed" && !input.retirementRequested);
+		if (existing) {
+			const targetChanged = target !== void 0 && existing.mailbox.owner !== findSessionControllerEntry(target.sessionKey, target);
+			if (existing.protocolRunId !== void 0 && params.protocolRunId !== void 0 && existing.protocolRunId !== params.protocolRunId || !sameQueueSettings(existing.policy, params.policy) || targetChanged && (!params.replaceInactiveTarget || !isUnboundPreparingSource(existing))) throw new Error("Reserved source identity belongs to a different delivery");
+			if (!targetChanged) return {
+				input: existing,
+				created: false
+			};
+			retireSessionControllerInput(existing);
+		}
+	}
+	const mailbox = getSessionControllerMailbox(key, target);
+	const cancellation = new AbortController();
+	const injectionOrder = createDeferredCore();
+	let injectionOrderResolved = false;
+	const signals = [
+		cancellation.signal,
+		params.adapter?.signal,
+		params.adapter?.authority?.signal
+	].filter((signal) => Boolean(signal));
+	const input = {
+		[inputCancellation]: cancellation,
+		abortSignal: signals.length > 1 ? AbortSignal.any(signals) : cancellation.signal,
+		instance: Object.freeze({ id: randomUUID() }),
+		sequence: ++mailbox.nextSequence,
+		sourceTurnId: reservationId ?? params.sourceTurnId,
+		protocolRunId: params.protocolRunId,
+		sourceSessionId: params.sourceSessionId,
+		policy: Object.freeze({ ...params.policy }),
+		mailbox,
+		sourceAdapter: params.adapter,
+		target: target ?? mailbox.owner.target,
+		continuationCaller: params.continuationCaller,
+		custody: {},
+		settlement: createDeferredCore(),
+		injectionOrder: {
+			get resolved() {
+				return injectionOrderResolved;
+			},
+			settled: injectionOrder.promise,
+			settle(consumed) {
+				injectionOrderResolved = true;
+				injectionOrder.resolve(consumed);
+			}
+		},
+		phase: "preparing",
+		withdrawalHolds: 0,
+		payload: "unbound"
+	};
+	bindGatewayContextResolver(input, getPluginRuntimeGatewayRequestScope()?.resolveGatewayContext);
+	mailbox.entries.push(input);
+	notifyGatewayWorkMetricsChanged(mailbox.owner.aliases);
+	if (params.policy.mode === "interrupt") mailbox.priority = input;
+	const signal = input.abortSignal;
+	const abort = () => {
+		if (input.custody.cancellationRetired) return;
+		if (input.claim && !input.claim.released) input.claim.abortController.abort(signal.reason);
+		retireSessionControllerInput(input);
+	};
+	input.custody.disposeSource = () => signal.removeEventListener("abort", abort);
+	if (signal.aborted) abort();
+	else signal.addEventListener("abort", abort, { once: true });
+	return {
+		input,
+		created: true
+	};
+}
+function adoptSessionControllerSource(input, params) {
+	const assertAdoptable = () => {
+		if (input.protocolRunId !== void 0 && input.protocolRunId !== params.protocolRunId || !sameQueueSettings(input.policy, params.policy) || input.mailbox.owner !== findSessionControllerEntry(params.target.sessionKey, params.target) || input.mailbox.owner.mailbox !== input.mailbox || !input.mailbox.entries.includes(input) || !isUnboundPreparingSource(input) || input.custody.rpcAdopted) throw new Error("Cannot adopt a foreign or claimed session controller source");
+		input.abortSignal.throwIfAborted();
+	};
+	assertAdoptable();
+	params.adapter.authority?.assertCurrent?.();
+	assertAdoptable();
+	input.target = params.target;
+	input.protocolRunId = params.protocolRunId;
+	input.sourceAdapter = params.adapter;
+	input.custody.rpcAdopted = true;
+	const signals = [params.adapter.signal, params.adapter.authority?.signal].filter((signal) => Boolean(signal));
+	const dispose = input.custody.disposeSource;
+	const listeners = signals.map((signal) => {
+		const abort = () => input[inputCancellation].abort(signal.reason);
+		signal.addEventListener("abort", abort, { once: true });
+		return {
+			signal,
+			abort
+		};
+	});
+	input.custody.disposeSource = () => {
+		dispose?.();
+		for (const { signal, abort } of listeners) signal.removeEventListener("abort", abort);
+	};
+	for (const { signal, abort } of listeners) if (signal.aborted) {
+		abort();
+		break;
+	}
+}
+function resolveSourceTarget(key, source, storePath) {
+	return captureSessionTarget({
+		storeScope: storePath ?? resolveExplicitSessionStorePathForScope({
+			agentId: source.run.agentId,
+			sessionKey: key
+		}) ?? resolveSessionStorePathCore(source.run.config.session?.store, { agentId: source.run.agentId }),
+		sessionKey: key,
+		agentId: source.run.agentId,
+		incarnation: source.run.sessionId
+	});
+}
+function findSessionControllerSourceMailbox(key, source, storePath) {
+	return source.controllerInput?.mailbox ?? getExistingSessionControllerMailbox(key, resolveSourceTarget(key, source, storePath));
+}
+function submitSessionControllerInput(key, source, policy, options) {
+	if (source.controllerInput) {
+		if (!source.controllerInput.mailbox.owner.aliases.has(key.trim())) throw new Error("Source belongs to a different controller");
+		if (source.controllerInput.injection) throw new Error("Source injection outcome pending");
+		return source.controllerInput;
+	}
+	const input = reserveSessionControllerSource(key, {
+		sourceTurnId: source.sourceTurnId,
+		protocolRunId: options?.protocolRunId,
+		policy,
+		target: resolveSourceTarget(key, source, options?.storePath)
+	});
+	bindSessionControllerSource(input, source);
+	return input;
+}
+function retargetSessionControllerSource(input, target, transfer = "same-store") {
+	const assertUnbound = () => {
+		if (!isUnboundPreparingSource(input)) throw new Error("Only unbound preparing sources may change execution target");
+		input.abortSignal.throwIfAborted();
+	};
+	assertUnbound();
+	input.sourceAdapter?.authority?.assertCurrent?.();
+	assertUnbound();
+	const previous = input.mailbox;
+	if (input.sourceAdapter?.scope && input.sourceAdapter.scope !== target.storeScope || transfer === "same-store" && previous.owner.target && previous.owner.target.storeScope !== target.storeScope) throw new Error("Source cannot leave its admitted physical store");
+	const next = getSessionControllerMailbox(target.sessionKey, target);
+	input.target = target;
+	if (previous === next) return;
+	const index = previous.entries.indexOf(input);
+	if (index < 0) throw new Error("Source no longer belongs to its captured mailbox");
+	previous.entries.splice(index, 1);
+	if (previous.priority === input) previous.priority = void 0;
+	input.mailbox = next;
+	input.sequence = ++next.nextSequence;
+	next.entries.push(input);
+	if (input.policy.mode === "interrupt") next.priority = input;
+	previous.wake();
+}
+
+export { buildCollectPrompt as A, collectQueuedPromptMedia as C, resolveAggregateOwner as D, renderCollectItem as E, waitForQueueDebounce as M, resolveOriginRoutingMetadata as O, buildCollectTranscriptInput as S, createCollectUserTurnTranscriptRecorder as T, releaseSessionControllerClaim as _, getExistingSessionControllerMailbox as a, startFollowupRunPreAdoptionHeartbeatWithCustody as b, retargetSessionControllerSource as c, submitSessionControllerTask as d, claimSessionControllerTask as f, deferSessionControllerClaimBeforeExecution as g, bindSessionControllerInputOperation as h, findSessionControllerSourceMailbox as i, countPendingQueueItems as j, applyQueueDropPolicy as k, sessionControllerMailboxes as l, attachSessionControllerInputOperation as m, claimSessionControllerInput as n, getSessionControllerMailbox as o, tryClaimSessionControllerTask as p, detachSessionControllerSources as r, reserveSessionControllerSource as s, adoptSessionControllerSource as t, submitSessionControllerInput as u, clearSessionControllerMailbox as v, createAggregateCancellation as w, updateFollowupRetryHeartbeatsWithCustody as x, detachSessionControllerSummarySources as y };

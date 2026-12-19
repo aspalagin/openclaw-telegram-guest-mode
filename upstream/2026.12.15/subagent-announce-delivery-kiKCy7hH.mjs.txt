@@ -1,0 +1,554 @@
+import { C as getSubagentRequesterSessionActivity, O as withSubagentRequesterDelivery, T as loadRequesterSessionEntry, _ as SourceOwnerChangedError, b as summarizeDeliveryError, c as resolveDirectAnnounceResponse, f as resolveCompletionDeliveryOrigins, l as resolveFailedAnnounceResponse, o as planDirectAnnounceDelivery, p as resolveGeneratedMediaSessionDeliveryRoute, v as hasAnnounceSendEvidence, x as completionRequiresMessageToolDelivery, y as resolveSubagentAnnounceTimeoutMs } from "./subagent-announce-obligation-Br1YiLt1.mjs";
+import "./config-RSVjZ9cd.mjs";
+import { n as scheduleSessionDelivery } from "./session-delivery-queue-runtime-CFikDOZ-.mjs";
+import { d as releaseSessionDeliveryClaim, r as enqueueClaimedSessionDelivery } from "./session-delivery-queue-storage-BxRf1ftA.mjs";
+import { i as SessionDeliveryDeadLetteredError } from "./session-delivery-queue.records-B_FJg6AL.mjs";
+import { t as createSubsystemLogger } from "./subsystem-CSuaRnst.mjs";
+import { h as readRuntimeConfig } from "./runtime-snapshot-DiEq4MFk.mjs";
+import { t as INTERNAL_MESSAGE_CHANNEL } from "./message-channel-constants-BbP_hczw.mjs";
+import { n as normalizeMessageChannel } from "./message-channel-core-VKEeJ2wM.mjs";
+import { n as isGatewayMessageChannel } from "./message-channel-normalize-DhNiAvNf.mjs";
+import { r as defaultRuntime } from "./runtime-Bqo3Lsc9.mjs";
+import { f as isAgentMediatedCompletionSourceTool, r as INTERNAL_PROVENANCE_SOURCE_CHANNEL } from "./input-provenance-BIqYY_sR.mjs";
+import { o as hasNetworkChildResult, s as markNetworkChildResult } from "./session-controller.operation-Crb6bZTQ.mjs";
+import { a as isCronSessionKey, i as isCronRunSessionKey } from "./session-key-utils-B0Lpfrg_.mjs";
+import { n as createUserTurnTranscriptRecorder } from "./user-turn-transcript-BEKimXR-.mjs";
+import { r as captureOpenClawStateWorkerContext } from "./openclaw-state-worker-context-OLt2XU1k.mjs";
+import "./message-channel-BEGqjmZ5.mjs";
+import { r as hasGeneratedMediaCompletionEvent } from "./internal-event-contract-BcLTtCRc.mjs";
+import { i as formatGeneratedMediaDeliveredForPrompt, n as collectAgentInternalEventMedia, t as buildAgentInternalEventContext } from "./internal-events-yM58Zix1.mjs";
+import { i as RUNTIME_EVENT_USER_PROMPT, p as projectRuntimeContextFragments } from "./internal-runtime-context-BFVRuLjA.mjs";
+import { t as admitCorrelatedSubagentSessionDelivery } from "./subagent-completion-delivery-DzMhGony.mjs";
+import { t as getSubagentDepthFromSessionStore } from "./subagent-depth-W11Ye6rw.mjs";
+import { c as normalizeOptionalLowercaseString, u as normalizeOptionalStringifiedId } from "./string-coerce-CpTFcSwY.mjs";
+import "./queue-D2wZWuA-.mjs";
+import { t as runOutsideAdmittedTurnScopes } from "./drain-admission-scope-Cy3yQOFL.mjs";
+import { u as bindInProcessSessionRun } from "./server-plugin-in-process-authority-Dg_Hxtb4.mjs";
+import { t as resolveQueueSettings } from "./settings-runtime-B2gts3Oj.mjs";
+import { t as resolveExternalBestEffortDeliveryTarget } from "./best-effort-delivery-Cy2LYyEa.mjs";
+import { o as getPluginRuntimeGatewayRequestScope } from "./gateway-request-scope-BJNG8XkF.mjs";
+import { z as waitForReplyOperationBackend } from "./session-controller.state-jzOaTEyU.mjs";
+import { s as submitSessionControllerSteer } from "./session-controller.steer-B1kLAWZR.mjs";
+import { n as sessionDeliveryChannel } from "./delivery-context.read-DWpauVKG.mjs";
+import { _ as resolveEmbeddedRunAbandonment, l as isEmbeddedAgentRunHandleActive } from "./runs-BLJs5Hok.mjs";
+import { d as resolveCompletionInputReplyExpectation, u as resolveCommandReplyExpectation } from "./reply-completion-kr2v4C4d.mjs";
+import { s as readRetainedRequesterToolCaller } from "./gateway-caller-context-DweTcw3g.mjs";
+import { a as readFollowupSuccessor } from "./session-followup-completion-BIbBX8wM.mjs";
+import { n as runAnnounceAgentCall, t as deliverCompletionDirect } from "./subagent-announce-completion-delivery-CByCfKxB.mjs";
+import { a as resolveRequesterStoreKey } from "./requester-tool-policy-4k0na7rc.mjs";
+
+//#region src/agents/subagents/announce/subagent-announce-direct-response.ts
+async function executeAnnounceResponseDecision(decision, sendText) {
+	let next = decision;
+	while ("action" in next) {
+		const delivery = await sendText(next.agentResult);
+		if (delivery) return delivery;
+		next = next.unavailable;
+	}
+	return next;
+}
+function createDirectAnnounceResponseClassifier(context) {
+	return (response) => executeAnnounceResponseDecision(resolveDirectAnnounceResponse(context, response), context.tryTextCompletionDirectDelivery);
+}
+
+//#region src/agents/subagents/announce/subagent-announce-direct-delivery.ts
+function completionHandoffPendingResult() {
+	return {
+		delivered: false,
+		path: "none",
+		reason: "completion_handoff_pending"
+	};
+}
+async function sendSubagentAnnounceDirectly(params) {
+	return runOutsideAdmittedTurnScopes(() => withSubagentRequesterDelivery(params.targetRequesterSessionKey, params, sendSubagentAnnounceDirectlyBound));
+}
+async function sendSubagentAnnounceDirectlyBound(params) {
+	if (params.signal?.aborted) return {
+		delivered: false,
+		path: "none",
+		error: summarizeDeliveryError(params.signal.reason)
+	};
+	const parentOnly = params.completionTarget === "parent";
+	const sourceToolId = normalizeOptionalLowercaseString(params.sourceTool) ?? (params.expectsCompletionMessage ? "subagent_announce" : "");
+	const cfg = readRuntimeConfig();
+	const announceTimeoutMs = resolveSubagentAnnounceTimeoutMs(cfg);
+	const runtimeContextFragments = buildAgentInternalEventContext(params.internalEvents);
+	const turnMessage = runtimeContextFragments.length ? RUNTIME_EVENT_USER_PROMPT : params.triggerMessage;
+	let dispatchPrepared = params.onBeforeDispatch === void 0;
+	const canonicalRequesterSessionKey = resolveRequesterStoreKey(cfg, params.targetRequesterSessionKey, params.requesterAgentId);
+	const requesterToolCaller = readRetainedRequesterToolCaller();
+	try {
+		const { requesterSessionOrigin, effectiveDirectOrigin } = resolveCompletionDeliveryOrigins(params);
+		const sessionOnlyOrigin = effectiveDirectOrigin?.channel ? effectiveDirectOrigin : requesterSessionOrigin;
+		const requester = await loadRequesterSessionEntry(params.targetRequesterSessionKey, params.requesterAgentId);
+		const requesterEntry = requester.entry;
+		const requesterAgentId = requester.agentId;
+		const operatorAuthority = getPluginRuntimeGatewayRequestScope()?.client?.internal?.operatorRunAuthority;
+		const participating = operatorAuthority?.participationCeiling !== void 0;
+		if (participating) operatorAuthority.signal?.throwIfAborted();
+		const requesterSessionId = requesterEntry?.sessionId;
+		const requesterLifecycleRevision = requesterEntry?.lifecycleRevision;
+		const retainedReplyMode = readFollowupSuccessor(params.directIdempotencyKey, canonicalRequesterSessionKey)?.owner.request.getSourceReplyDeliveryMode?.();
+		const deliveryTarget = !parentOnly && !retainedReplyMode && !params.requesterIsSubagent ? resolveExternalBestEffortDeliveryTarget(effectiveDirectOrigin ?? {}) : { deliver: false };
+		const normalizedSessionOnlyOriginChannel = !params.requesterIsSubagent ? normalizeMessageChannel(sessionOnlyOrigin?.channel) : void 0;
+		const sessionOnlyOriginChannel = normalizedSessionOnlyOriginChannel && isGatewayMessageChannel(normalizedSessionOnlyOriginChannel) ? normalizedSessionOnlyOriginChannel : void 0;
+		const { isSubagentCompletion, trustedCompletionEvent, hasRequiredSubagentNoOutputCompletion, hasSuccessfulTrustedSubagentNoOutputCompletion, subagentDirectMessageCompletionRequiresMessageTool, requiresMessageToolDelivery, completionSourceReplyDeliveryMode, shouldDeliverAgentFinal } = planDirectAnnounceDelivery(params, {
+			cfg,
+			sourceToolId,
+			canonicalRequesterSessionKey,
+			requesterEntry,
+			requesterSessionOrigin,
+			effectiveDirectOrigin,
+			deliveryTarget,
+			participating
+		});
+		const agentMediatedCompletion = params.expectsCompletionMessage && isAgentMediatedCompletionSourceTool(sourceToolId);
+		const ordinaryCronCompletion = params.expectsCompletionMessage && !agentMediatedCompletion && isCronRunSessionKey(canonicalRequesterSessionKey);
+		const requesterActivity = getSubagentRequesterSessionActivity(params.targetRequesterSessionKey, requester);
+		const requesterSessionBound = parentOnly || sourceToolId === "subagent_settle" || agentMediatedCompletion;
+		if (requesterSessionBound && !requesterActivity.sessionId) return {
+			delivered: false,
+			path: "none",
+			reason: "completion_handoff_unavailable",
+			error: "completion requester session is unavailable"
+		};
+		if ((params.expectsCompletionMessage ? resolveEmbeddedRunAbandonment({
+			sessionKey: canonicalRequesterSessionKey,
+			sessionId: requesterActivity.sessionId,
+			target: requesterActivity.target
+		}) : void 0) === "timeout") return {
+			delivered: false,
+			path: "none",
+			reason: "requester_abandoned",
+			error: "requester session abandoned after timeout"
+		};
+		const isCompletionDeliveryAllowed = () => params.isSourceSessionEffectsAllowed?.() !== false && !(params.expectsCompletionMessage && params.isCompletionOwnedByRequesterYield?.());
+		const isCompletionAdmissionAllowed = () => isCompletionDeliveryAllowed() && params.isSourceSessionAdmissionAllowed?.() !== false;
+		if (!isCompletionAdmissionAllowed()) return completionHandoffPendingResult();
+		const tryTextCompletionDirectDelivery = (agentResult) => {
+			return deliverCompletionDirect({
+				cfg,
+				requesterSessionKey: canonicalRequesterSessionKey,
+				runtimePolicySessionKey: requesterToolCaller?.sessionKey === canonicalRequesterSessionKey ? requesterToolCaller.runtimePolicySessionKey : void 0,
+				sourceSessionKey: params.sourceSessionKey,
+				sourceAgentId: params.sourceAgentId,
+				requesterSessionId,
+				requesterAgentId: params.requesterAgentId,
+				directIdempotencyKey: params.directIdempotencyKey,
+				deliveryTarget,
+				internalEvents: params.internalEvents,
+				agentResult,
+				signal: params.signal,
+				onDeliveryResult: params.onDeliveryResult,
+				onDeliveryError: params.onDeliveryError,
+				isSourceSessionEffectsAllowed: isCompletionDeliveryAllowed
+			});
+		};
+		const requesterQueueSettings = resolveQueueSettings({
+			cfg,
+			channel: sessionDeliveryChannel(requesterEntry) ?? requesterSessionOrigin?.channel ?? params.directOrigin?.channel,
+			sessionEntry: requesterEntry
+		});
+		if (!participating && !parentOnly && !params.requireDirectDelivery && params.expectsCompletionMessage && params.controllerInput) {
+			let steer;
+			try {
+				const requesterOperation = params.controllerInput.mailbox.owner.active;
+				const cronAwaitingCompletionHandoff = ordinaryCronCompletion && (!requesterActivity.sessionId || !isEmbeddedAgentRunHandleActive(requesterActivity.sessionId));
+				if (requesterOperation && !cronAwaitingCompletionHandoff) await waitForReplyOperationBackend(requesterOperation, params.signal ? AbortSignal.any([params.signal, params.controllerInput.abortSignal]) : params.controllerInput.abortSignal);
+				steer = await submitSessionControllerSteer({
+					input: params.controllerInput,
+					text: turnMessage,
+					abortOnUnconfirmedTranscript: false,
+					options: {
+						deliveryTimeoutMs: announceTimeoutMs,
+						steeringMode: "all",
+						...completionSourceReplyDeliveryMode ? { sourceReplyDeliveryMode: completionSourceReplyDeliveryMode } : {},
+						...requesterQueueSettings.debounceMs !== void 0 ? { debounceMs: requesterQueueSettings.debounceMs } : {},
+						waitForTranscriptCommit: true,
+						...runtimeContextFragments.length ? { currentInboundContext: {
+							text: projectRuntimeContextFragments(runtimeContextFragments),
+							fragments: runtimeContextFragments
+						} } : {},
+						...params.createUserTurnTranscriptRecorder && requesterActivity.sessionId ? { userTurnTranscriptRecorder: params.createUserTurnTranscriptRecorder(requesterActivity.sessionId) } : {},
+						assertCurrent: () => {
+							if (!isCompletionAdmissionAllowed()) throw new SourceOwnerChangedError();
+						}
+					}
+				});
+			} catch (error) {
+				if (error instanceof SourceOwnerChangedError) return {
+					delivered: false,
+					path: "none",
+					reason: "source_owner_changed"
+				};
+				throw error;
+			}
+			if (steer.status === "accepted") return {
+				delivered: true,
+				path: "steered"
+			};
+			if (!isCompletionDeliveryAllowed()) return {
+				delivered: false,
+				path: "none",
+				reason: "source_owner_changed"
+			};
+			if (steer.status === "indeterminate") return {
+				delivered: false,
+				path: "steered",
+				error: steer.errorMessage
+			};
+			if (!isCompletionAdmissionAllowed()) return {
+				delivered: false,
+				path: "none",
+				reason: "source_owner_changed"
+			};
+		}
+		if (ordinaryCronCompletion) {
+			const { sessionId } = getSubagentRequesterSessionActivity(params.targetRequesterSessionKey, await loadRequesterSessionEntry(params.targetRequesterSessionKey, params.requesterAgentId));
+			if (!sessionId || !isEmbeddedAgentRunHandleActive(sessionId)) return completionHandoffPendingResult();
+		}
+		if (params.signal?.aborted) return {
+			delivered: false,
+			path: "none",
+			error: summarizeDeliveryError(params.signal.reason)
+		};
+		const directAgentOrigin = shouldDeliverAgentFinal ? deliveryTarget : sessionOnlyOriginChannel ? sessionOnlyOrigin : void 0;
+		const inputReplyExpectation = resolveCompletionInputReplyExpectation(sourceToolId, params);
+		const replyExpectation = sourceToolId === "subagent_settle" ? inputReplyExpectation : resolveCommandReplyExpectation({
+			cfg,
+			sessionKey: canonicalRequesterSessionKey,
+			sessionEntry: requesterEntry,
+			messageChannel: shouldDeliverAgentFinal ? deliveryTarget.channel : sessionOnlyOriginChannel,
+			opts: {
+				...parentOnly ? { privateCompletion: true } : {},
+				inputProvenance: { kind: "inter_session" }
+			}
+		});
+		const directReplyMode = retainedReplyMode ?? completionSourceReplyDeliveryMode;
+		let directAgentParams = {
+			sessionKey: canonicalRequesterSessionKey,
+			...requesterAgentId ? { agentId: requesterAgentId } : {},
+			message: turnMessage,
+			deliver: shouldDeliverAgentFinal,
+			bestEffortDeliver: params.bestEffortDeliver,
+			internalEvents: params.internalEvents,
+			channel: shouldDeliverAgentFinal ? deliveryTarget.channel : sessionOnlyOriginChannel,
+			...params.inputAttachments?.length ? { attachments: params.inputAttachments } : {},
+			accountId: directAgentOrigin?.accountId,
+			to: directAgentOrigin?.to,
+			threadId: normalizeOptionalStringifiedId(directAgentOrigin?.threadId),
+			inputProvenance: {
+				kind: "inter_session",
+				sourceSessionKey: params.sourceSessionKey,
+				sourceChannel: INTERNAL_PROVENANCE_SOURCE_CHANNEL,
+				sourceTool: params.sourceTool ?? "subagent_announce"
+			},
+			...directReplyMode ? { sourceReplyDeliveryMode: directReplyMode } : {},
+			idempotencyKey: params.directIdempotencyKey
+		};
+		const boundRequesterSessionId = requesterSessionBound ? requesterActivity.sessionId : isSubagentCompletion ? requesterSessionId : void 0;
+		const requesterRun = boundRequesterSessionId ? {
+			sessionKey: canonicalRequesterSessionKey,
+			sessionId: boundRequesterSessionId,
+			lifecycleRevision: requesterLifecycleRevision ?? null,
+			runId: params.directIdempotencyKey
+		} : void 0;
+		if (requesterRun) directAgentParams = bindInProcessSessionRun(directAgentParams, requesterRun);
+		const classifyResponse = createDirectAnnounceResponseClassifier({
+			params,
+			boundReview: params.requesterIsSubagent && trustedCompletionEvent?.status === "ok" ? requesterRun : void 0,
+			parentOnly,
+			requesterSessionBound,
+			replyExpectation,
+			deliveryTarget,
+			shouldDeliverAgentFinal,
+			requiresMessageToolDelivery,
+			isSubagentCompletion,
+			hasSuccessfulTrustedSubagentNoOutputCompletion,
+			hasRequiredSubagentNoOutputCompletion,
+			subagentDirectMessageCompletionRequiresMessageTool,
+			effectiveDirectOrigin,
+			requesterSessionOrigin,
+			tryTextCompletionDirectDelivery
+		});
+		let directAnnounceResponse;
+		let directFailure;
+		try {
+			if (!isCompletionAdmissionAllowed()) throw new SourceOwnerChangedError();
+			directAnnounceResponse = await runAnnounceAgentCall({
+				agentToolCaller: requesterToolCaller,
+				agentParams: directAgentParams,
+				subagentCompletions: params.subagentCompletions,
+				controllerInput: params.controllerInput,
+				replyExpectation: inputReplyExpectation,
+				typing: sourceToolId === "subagent_settle" && shouldDeliverAgentFinal && deliveryTarget.channel && deliveryTarget.to ? {
+					agentId: requesterAgentId,
+					runId: params.directIdempotencyKey,
+					channel: deliveryTarget.channel,
+					to: deliveryTarget.to,
+					accountId: deliveryTarget.accountId,
+					threadId: deliveryTarget.threadId
+				} : void 0,
+				settleWakeSourceSessionKeys: params.settleWakeSourceSessionKeys,
+				...parentOnly ? { privateCompletion: true } : {},
+				delegatedToolPolicyHandoff: (isSubagentCompletion && trustedCompletionEvent || sourceToolId === "subagent_settle" && params.settleWakeSourceSessionKeys?.length && params.isSourceSessionEffectsAllowed) && params.sourceSessionKey && requesterActivity.sessionId ? {
+					sourceSessionKey: params.sourceSessionKey,
+					...trustedCompletionEvent?.childSessionId ? { sourceSessionId: trustedCompletionEvent.childSessionId } : {},
+					targetSessionKey: canonicalRequesterSessionKey,
+					targetSessionId: requesterActivity.sessionId,
+					oneShotSourceRevision: params.oneShotSourceRevision,
+					idempotencyKey: params.directIdempotencyKey,
+					...sourceToolId === "subagent_settle" && params.settleWakeSourceSessionKeys ? { settleBatch: {
+						sourceSessionKeys: params.settleWakeSourceSessionKeys,
+						requesterCwd: params.requesterCwd,
+						isCurrent: isCompletionDeliveryAllowed,
+						receiptAdmission: params.sourceReceiptAdmission
+					} } : {}
+				} : void 0,
+				expectFinal: true,
+				signal: params.signal,
+				onAccepted: params.onAccepted,
+				onExecutionStarted: params.onExecutionStarted,
+				onBeforeDispatch: params.onBeforeDispatch ? async () => {
+					await params.onBeforeDispatch();
+					dispatchPrepared = true;
+				} : void 0,
+				timeoutMs: parentOnly && isSubagentCompletion ? void 0 : announceTimeoutMs,
+				isExecutionAllowed: isCompletionDeliveryAllowed,
+				isSourceSessionAdmissionAllowed: params.isSourceSessionAdmissionAllowed && isCompletionAdmissionAllowed,
+				resolveGatewayContext: params.resolveGatewayContext
+			});
+			if (!isCompletionDeliveryAllowed()) return {
+				delivered: false,
+				path: "none",
+				reason: "source_owner_changed"
+			};
+		} catch (err) {
+			if (!dispatchPrepared) throw err;
+			if (err instanceof SourceOwnerChangedError) return {
+				delivered: false,
+				path: "none",
+				reason: "source_owner_changed"
+			};
+			if (hasAnnounceSendEvidence(err)) throw err;
+			const decision = resolveFailedAnnounceResponse({
+				params,
+				shouldDeliverAgentFinal,
+				subagentDirectMessageCompletionRequiresMessageTool,
+				isSubagentCompletion
+			}, err);
+			directFailure = await executeAnnounceResponseDecision(decision, tryTextCompletionDirectDelivery);
+			if (!("action" in decision) || directFailure === decision.unavailable) params.onDeliveryError?.(err);
+		}
+		return await (directFailure ?? classifyResponse(directAnnounceResponse));
+	} catch (err) {
+		if (!dispatchPrepared) throw err;
+		params.onDeliveryError?.(err);
+		return {
+			delivered: false,
+			path: "direct",
+			error: summarizeDeliveryError(err)
+		};
+	}
+}
+
+//#region src/agents/subagents/announce/subagent-announce-delivery.ts
+const log = createSubsystemLogger("agents/subagent-announce");
+function isInternalAnnounceRequesterSession(sessionKey) {
+	return getSubagentDepthFromSessionStore(sessionKey) >= 1 || isCronSessionKey(sessionKey);
+}
+function collectExpectedMediaFromInternalEvents(events) {
+	const { mediaUrls: expectedMediaUrls, attachments } = collectAgentInternalEventMedia(events);
+	const expectedMediaAttachments = Object.fromEntries(expectedMediaUrls.map((mediaUrl, index) => [mediaUrl, attachments[index] ?? {}]));
+	return {
+		expectedMediaUrls,
+		...expectedMediaUrls.length > 0 ? { expectedMediaAttachments } : {}
+	};
+}
+async function deliverSubagentAnnouncement(params) {
+	return withSubagentRequesterDelivery(params.targetRequesterSessionKey, params, deliverSubagentAnnouncementBound);
+}
+async function deliverSubagentAnnouncementBound(params) {
+	const sourceOwnerChanged = () => params.isSourceSessionEffectsAllowed?.() === false || params.isSourceSessionAdmissionAllowed?.() === false;
+	if (sourceOwnerChanged()) return {
+		delivered: false,
+		path: "none",
+		reason: "source_owner_changed"
+	};
+	const expectedMedia = collectExpectedMediaFromInternalEvents(params.internalEvents);
+	let internalEvents = params.internalEvents;
+	const durableGeneratedMediaHandoff = expectedMedia.expectedMediaUrls.length > 0 && params.expectsCompletionMessage && isAgentMediatedCompletionSourceTool(params.sourceTool) && hasGeneratedMediaCompletionEvent(params.internalEvents);
+	let durableQueue;
+	if (durableGeneratedMediaHandoff) try {
+		const cfg = readRuntimeConfig();
+		const canonicalSessionKey = params.preparedRequester?.binding.sessionKey ?? resolveRequesterStoreKey(cfg, params.targetRequesterSessionKey, params.requesterAgentId);
+		const queuedRoute = resolveGeneratedMediaSessionDeliveryRoute({
+			...params,
+			sessionKey: canonicalSessionKey
+		});
+		const { requesterSessionOrigin, effectiveDirectOrigin } = resolveCompletionDeliveryOrigins(params);
+		const requesterEntry = params.preparedRequester?.entry ?? (await loadRequesterSessionEntry(params.targetRequesterSessionKey, params.requesterAgentId)).entry;
+		const sourceReplyDeliveryMode = queuedRoute.route.channel === "webchat" ? "automatic" : completionRequiresMessageToolDelivery({
+			cfg,
+			requesterSessionKey: params.requesterSessionKey,
+			targetRequesterSessionKey: canonicalSessionKey,
+			requesterEntry,
+			directOrigin: effectiveDirectOrigin,
+			requesterSessionOrigin
+		}) ? "message_tool_only" : "automatic";
+		const queuePayload = {
+			kind: "agentTurn",
+			sessionKey: canonicalSessionKey,
+			messageId: `${params.directIdempotencyKey}:agent-loop`,
+			route: queuedRoute.route,
+			...queuedRoute.deliveryContext ? { deliveryContext: queuedRoute.deliveryContext } : {},
+			inputProvenance: {
+				kind: "inter_session",
+				...params.sourceSessionKey ? { sourceSessionKey: params.sourceSessionKey } : {},
+				sourceChannel: INTERNAL_PROVENANCE_SOURCE_CHANNEL,
+				sourceTool: params.sourceTool ?? "subagent_announce"
+			},
+			sourceReplyDeliveryMode,
+			...expectedMedia,
+			idempotencyKey: `${params.directIdempotencyKey}:agent-loop`,
+			...params.preparedRequester ? { requesterBinding: params.preparedRequester.binding } : {}
+		};
+		const queueContext = captureOpenClawStateWorkerContext();
+		const enqueueContext = {
+			...queueContext,
+			admission: {
+				...queueContext.admission,
+				assertCurrent: () => {
+					queueContext.admission.assertCurrent();
+					if (sourceOwnerChanged()) throw new SessionDeliveryDeadLetteredError("media completion source owner changed");
+				}
+			}
+		};
+		const queued = params.sourceRunId ? await admitCorrelatedSubagentSessionDelivery({
+			runId: params.sourceRunId,
+			payload: queuePayload,
+			queueContext: enqueueContext
+		}) : await enqueueClaimedSessionDelivery(queuePayload, resolveSubagentAnnounceTimeoutMs(cfg), enqueueContext);
+		if (queued.status === "failed") throw new SessionDeliveryDeadLetteredError("generated media session handoff was already dead-lettered");
+		if (queued.status !== "completed") durableQueue = {
+			id: queued.id,
+			claimed: queued.claimed,
+			context: queueContext
+		};
+		else {
+			const deliveredMediaContext = formatGeneratedMediaDeliveredForPrompt(expectedMedia.expectedMediaUrls);
+			internalEvents = params.internalEvents?.map((event) => ({
+				...event,
+				mediaUrls: void 0,
+				attachments: void 0,
+				replyInstruction: `${event.replyInstruction}\n\n${deliveredMediaContext}`
+			}));
+		}
+	} catch (error) {
+		if (!(error instanceof SessionDeliveryDeadLetteredError)) defaultRuntime.log(`[warn] Generated media session handoff could not be persisted; refusing ambiguous fallback: ${summarizeDeliveryError(error)}`);
+		return {
+			delivered: false,
+			path: "none",
+			reason: "completion_handoff_unavailable",
+			error: summarizeDeliveryError(error)
+		};
+	}
+	if (durableQueue) {
+		if (durableQueue.claimed) await releaseSessionDeliveryClaim(durableQueue.id, durableQueue.context).catch((error) => {
+			defaultRuntime.log(`[warn] Generated media session handoff lease release failed; durable recovery remains pending: ${summarizeDeliveryError(error)}`);
+		});
+		await scheduleSessionDelivery(durableQueue.id, durableQueue.context).catch((error) => {
+			defaultRuntime.log(`[warn] Generated media session handoff retry scheduling failed; durable recovery remains pending: ${summarizeDeliveryError(error)}`);
+		});
+		return {
+			delivered: false,
+			path: "queued"
+		};
+	}
+	const runtimeContextFragments = buildAgentInternalEventContext(internalEvents);
+	let createCompletionUserTurnTranscriptRecorder;
+	if (params.expectsCompletionMessage) {
+		const directIdempotencyKey = params.directIdempotencyKey;
+		const requesterAgentId = params.requesterAgentId;
+		const sourceSessionKey = params.sourceSessionKey;
+		const sourceTool = params.sourceTool;
+		const targetRequesterSessionKey = params.targetRequesterSessionKey;
+		const transcriptMessage = runtimeContextFragments.length ? RUNTIME_EVENT_USER_PROMPT : params.triggerMessage;
+		const provenance = {
+			kind: "inter_session",
+			...sourceSessionKey ? { sourceSessionKey } : {},
+			sourceChannel: INTERNAL_PROVENANCE_SOURCE_CHANNEL,
+			sourceTool: sourceTool ?? "subagent_announce"
+		};
+		createCompletionUserTurnTranscriptRecorder = (sessionId) => {
+			const receivingOperation = hasNetworkChildResult(params.controllerInput) ? params.controllerInput?.mailbox.owner.active : void 0;
+			return createUserTurnTranscriptRecorder({
+				input: {
+					text: transcriptMessage,
+					subagentCompletions: params.subagentCompletions,
+					idempotencyKey: `${directIdempotencyKey}:active-wake`,
+					provenance
+				},
+				target: async () => {
+					const loaded = await loadRequesterSessionEntry(targetRequesterSessionKey, requesterAgentId);
+					if (!loaded.entry || loaded.entry.sessionId?.trim() !== sessionId || !loaded.agentId) return;
+					return {
+						sessionId,
+						expectedSessionId: sessionId,
+						sessionKey: loaded.canonicalKey,
+						sessionEntry: loaded.entry,
+						...loaded.storePath ? { storePath: loaded.storePath } : {},
+						agentId: loaded.agentId,
+						config: loaded.cfg
+					};
+				},
+				onMessagePersisted: receivingOperation ? () => markNetworkChildResult(receivingOperation) : void 0,
+				errorContext: "active requester completion transcript"
+			});
+		};
+	}
+	if (sourceOwnerChanged()) return {
+		delivered: false,
+		path: "none",
+		reason: "source_owner_changed"
+	};
+	if (params.signal?.aborted) return {
+		delivered: false,
+		path: "none",
+		error: summarizeDeliveryError(params.signal.reason)
+	};
+	let directError;
+	const delivery = await sendSubagentAnnounceDirectly({
+		...params,
+		internalEvents,
+		createUserTurnTranscriptRecorder: createCompletionUserTurnTranscriptRecorder,
+		onDeliveryError: (error) => {
+			directError = error;
+			params.onDeliveryError?.(error);
+		}
+	});
+	if (delivery.error && !delivery.delivered && delivery.path === "direct" && (params.expectsCompletionMessage || params.sourceTool === "subagent_announce" || params.sourceTool === "subagent_settle")) {
+		const source = params.sourceRunId ? `run ${params.sourceRunId}` : `session ${params.sourceSessionKey ?? params.requesterSessionKey}`;
+		log.warn(`Subagent completion direct announce failed for ${source}`, {
+			err: directError ?? delivery.error,
+			runId: params.sourceRunId,
+			requesterSessionKey: params.targetRequesterSessionKey,
+			sourceTool: params.sourceTool,
+			directIdempotencyKey: params.directIdempotencyKey
+		});
+	}
+	return {
+		...delivery,
+		phases: [{
+			phase: "direct-primary",
+			delivered: delivery.delivered,
+			path: delivery.path,
+			deliveredAt: delivery.deliveredAt,
+			enqueuedAt: delivery.enqueuedAt,
+			...delivery.reason ? { reason: delivery.reason } : {},
+			error: delivery.error
+		}]
+	};
+}
+
+export { isInternalAnnounceRequesterSession as n, deliverSubagentAnnouncement as t };

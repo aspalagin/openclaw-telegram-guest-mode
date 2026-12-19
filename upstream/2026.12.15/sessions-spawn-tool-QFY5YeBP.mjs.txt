@@ -1,0 +1,3221 @@
+import { l as normalizeOptionalString, u as normalizeOptionalStringifiedId } from "./string-coerce-CpTFcSwY.mjs";
+import { _ as finiteSecondsToTimerSafeMilliseconds } from "./number-coercion-B3CfI447.mjs";
+import { s as formatErrorMessage } from "./error-coercion-DlKnt6w-.mjs";
+import { a as asOptionalRecord, l as isRecord } from "./record-coerce-BTbqdJ3-.mjs";
+import { t as createDeferredCore } from "./deferred-QsZCoVH-.mjs";
+import { s as raceWithTimeout } from "./src-D-eNndTL.mjs";
+import { i as normalizeChatChannelId } from "./ids-D7fTdZlh.mjs";
+import { t as formatErrorMessage$1 } from "./errors-CiWc75T5.mjs";
+import { n as createLazyPromise } from "./lazy-promise-CismJCQR.mjs";
+import { o as getPluginRuntimeGatewayRequestScope } from "./gateway-request-scope-BJNG8XkF.mjs";
+import { n as normalizeAgentId, r as normalizeAgentIdStrict } from "./agent-id-Cby_zQq2.mjs";
+import { n as buildAgentMainSessionKey, r as isIncognitoSessionKey } from "./session-key-CMUbHQhD.mjs";
+import { f as parseSessionDeliveryRoute, i as isCronRunSessionKey, l as isSubagentSessionKey, p as parseThreadSessionSuffix, v as parseAgentSessionKey } from "./session-key-utils-B0Lpfrg_.mjs";
+import { l as resolveAgentIdFromSessionKey, o as classifySessionKeyShape, s as isUnscopedSessionKeySentinel } from "./session-key-Br_jHJbo.mjs";
+import { i as listAgentIds } from "./agent-roster-Bm2RLiVb.mjs";
+import { B as resolvePersistedSessionStoreOwnerForKey, S as resolveSessionAgentId, i as resolveAgentConfig, j as tryResolveLegacyCompatibilityAgentId, p as resolveAgentWorkspaceDir } from "./agent-scope-config-DfKcTXHF.mjs";
+import { s as registerDiagnosticToolExecutionDeadline } from "./diagnostic-tool-execution-liveness-bp5MFHkS.mjs";
+import { t as createSubsystemLogger } from "./subsystem-CSuaRnst.mjs";
+import { w as runWithGatewayDetachedWorkContinuation } from "./gateway-work-admission-DQWJRZB3.mjs";
+import { Su as PortalSummarySchema, _a as validateQuestionRequestParams, _u as PortalCloseResultSchema, yu as PortalListResultSchema } from "./src-2wULuWMZ.mjs";
+import { a as sessionChangeScopeAffectsStoredRows, o as sessionChanges } from "./session-row-changes-CQkpF2IA.mjs";
+import { h as readRuntimeConfig, n as createRuntimeConfigReader } from "./runtime-snapshot-DiEq4MFk.mjs";
+import { M as describeSessionsSpawnTool, N as describeSubagentSpawnContext, d as SESSIONS_SEND_TOOL_DISPLAY_SUMMARY, j as describeSessionsSendTool, m as SESSIONS_SPAWN_TOOL_DISPLAY_SUMMARY, p as SESSIONS_SPAWN_SUBAGENT_TOOL_DISPLAY_SUMMARY, u as SESSIONS_SEND_RESULT_GUIDANCE } from "./tool-description-presets-CYmjERnR.mjs";
+import "./agent-scope-CSkFKJAN.mjs";
+import "./legacy.default-agent-owner-0KCVAqms.mjs";
+import { p as WRITE_SCOPE, t as ADMIN_SCOPE } from "./operator-scopes-DOnLI-Bf.mjs";
+import { n as ToolInputError } from "./tool-input-error-BCfbFipG.mjs";
+import { t as INTERNAL_MESSAGE_CHANNEL } from "./message-channel-constants-BbP_hczw.mjs";
+import { c as composeSessionSourceAssertion } from "./session-source-authority-CmRIFlfv.mjs";
+import { t as assertionSucceeds } from "./assertion-BDJqrEL5.mjs";
+import { t as normalizeAnyChannelId } from "./registry-normalize-BP0gv89S.mjs";
+import "./registry-BBnV6pS7.mjs";
+import { t as HEARTBEAT_TOKEN } from "./tokens-DD0Y_anD.mjs";
+import { r as operatorScopeSatisfied } from "./operator-scope-compat-B0q8XWNw.mjs";
+import { g as withExecRequestOwners, s as captureExecRequestOwners } from "./exec-request-context-DXS3vpCU.mjs";
+import { t as getChannelPlugin } from "./registry-BeN_zQjJ.mjs";
+import { a as isInternalMessageChannel } from "./message-channel-BEGqjmZ5.mjs";
+import { l as withSystemEventOwner } from "./system-event-ownership-D19b9ait.mjs";
+import { n as runWithoutOwnedSessionTranscriptWrites } from "./transcript-write-context-store-bmRa65AY.mjs";
+import { o as prepareUserProfileRoleAuthority } from "./user-channel-identity-operations-RZ5ZATy6.mjs";
+import { d as resolveGatewayOperatorRoleActor, n as authorizeCurrentOperatorRoleScopes } from "./operator-role-policy-B8pyXW38.mjs";
+import { l as withToolEffectBoundary } from "./tool-effect-receipt-DT5Vv7Ta.mjs";
+import { n as jsonResult } from "./tool-results-WgHvdF4o.mjs";
+import { t as chatRef } from "./chat-ref-DFIHpEiJ.mjs";
+import { s as annotateInterSessionPromptText } from "./input-provenance-BIqYY_sR.mjs";
+import { et as captureSessionTarget, p as getSessionControllerOperation } from "./session-controller.state-jzOaTEyU.mjs";
+import "./plugins-GWqXs8Th.mjs";
+import { l as normalizeDeliveryContext } from "./delivery-context.shared-GZ1jFSPQ.mjs";
+import { f as enqueueSystemEventEntry, t as SystemEventQueueFullError } from "./system-events-qFN1fI49.mjs";
+import "./config-RSVjZ9cd.mjs";
+import { a as readCapturedSessionActorEntry, t as captureSessionActorStorageOwner } from "./session-actor-storage-binding-B3Gv-Bqz.mjs";
+import { V as formatSessionsSendDeliveryFailureNotice } from "./chat-display-projection.canvas-DLrVmJGN.mjs";
+import { s as sanitizeAgentRunTerminalReply } from "./agent-run-terminal-reply-QXLFLbkp.mjs";
+import { n as communicationEntryBinding, r as planSessionCommunication, t as communicationEndpointBinding } from "./communication-admission-D_i6T8RD.mjs";
+import { i as resolveSessionFullAccessConsent } from "./permission-selection-D5DSMgGk.mjs";
+import { _ as wrapGatewayPersonalToolExecution, a as getGatewayToolCallerIdentity, d as resolveGatewayToolOperatorSelection, s as readRetainedRequesterToolCaller } from "./gateway-caller-context-DweTcw3g.mjs";
+import { _ as registerActiveEmbeddedRunHumanInputWait } from "./run-state-CMoeppBs.mjs";
+import { n as resolveSnakeCaseParamKey } from "./param-key-DiWYJErL.mjs";
+import { a as readNonNegativeIntegerParam, d as readToolStringParam, n as normalizeToolModelOverride, s as readPositiveIntegerParam } from "./common-cFVFjGWJ.mjs";
+import { o as supportsThreadBindingSpawn } from "./conversation-resolution-C1-F4vUR.mjs";
+import { a as resolveSessionThreadInfo, r as resolveSessionConversationRef } from "./session-conversation-D-VmRhEp.mjs";
+import { W as listSessionTranscriptInstancesInWorker, n as appendSessionTranscriptReport } from "./session-accessor-ENyi5xTz.mjs";
+import { i as buildRunUserTurnIdempotencyKey } from "./user-turn-transcript.metadata-BjhUS0iE.mjs";
+import { s as resolveSessionStoreKey } from "./session-store-key-DFvSsqyu.mjs";
+import { t as describeAgentIdForName } from "./identity-rTbwEhd5.mjs";
+import { K as PlacedSessionsSendSchema$1, dt as PresenceQueryParamsSchema, ft as PresenceQueryResultSchema, q as PlacedSessionsSpawnSchema } from "./worker-admission-_6uI2Le8.mjs";
+import { a as authorizePreparedSessionMutation, b as resolveSessionSharingRole, u as canManageSessionSharing } from "./session-sharing-policy-Bbpd1Il6.mjs";
+import { t as prepareSessionMutationFacts } from "./session-sharing-preparation-CZrKIPxN.mjs";
+import { o as resolveSandboxRuntimeStatus } from "./runtime-status-D9k3E0oU.mjs";
+import { C as findAcpUnsupportedInheritedToolAllow, E as formatAcpInheritedToolDenyError, S as resolveSenderRestrictedSpawnError, T as formatAcpInheritedToolAllowError, b as resolveSubagentSpawnTargetConfig, d as canDelegateToolAllowlist, g as describeSubagentSpawnTargetParameter, u as visibleParentInputProvenance, w as findAcpUnsupportedInheritedToolDeny } from "./subagent-capabilities-CMB5Q5fT.mjs";
+import { n as isSubagentSessionFromEntry } from "./subagent-depth-policy-CISqZXBY.mjs";
+import { n as bindActiveOperatorTurnAuthority, o as bindRequesterYieldCronAuthority } from "./cron-creator-authority-context-Dk4j71YJ.mjs";
+import { a as normalizeAcceptedSessionSpawnResult, i as mergeAcceptedSessionSpawnsForRun } from "./accepted-session-spawn-BIGNtQcu.mjs";
+import { y as subagentRuns } from "./subagent-registry-memory-tF2_TGru.mjs";
+import { i as getLatestLiveSubagentRunByChildSessionKey } from "./subagent-registry-read-1hAarQAm.mjs";
+import { r as resolveGatewaySessionStoreTargetInWorker } from "./session-utils-store-worker-Mc69oRZ9.mjs";
+import { i as runOutsidePreparedModelRuntimePluginGenerationScope } from "./prepared-model-runtime-generation-scope-Dk4n3NTj.mjs";
+import { n as createUserTurnTranscriptRecorder } from "./user-turn-transcript-BEKimXR-.mjs";
+import { l as resolveSessionChildController } from "./session-utils-core-DtsFVqEq.mjs";
+import { i as isGatewayProtocolResponseError } from "./protocol-request-BJ6X44Q9.mjs";
+import { r as readAcpSessionMetaForEntryAsync } from "./session-meta-readonly-DauHDKvb.mjs";
+import { s as resolveSessionPermissionExecPolicy } from "./session-permission-exec-mode-DVjh0Bo7.mjs";
+import { t as createCachedToolSchema } from "./cached-schema-CmCgkbgz.mjs";
+import { t as optionalStringEnum } from "./string-enum-BHQI27hJ.mjs";
+import { s as requesterProfileSchema } from "./typebox-pxCMyoM2.mjs";
+import { t as isAcpRuntimeSpawnAvailable } from "./availability-Bn12kb0S.mjs";
+import { a as lookupFailedDenialMessage, d as sessionOwnershipLookupFailure, i as logSessionOwnershipLookupFailure, o as lookupFailedOperationMessage } from "./session-visibility-internal-DbOyZbmI.mjs";
+import { a as createSessionVisibilityRowChecker, o as resolveEffectiveSessionToolsVisibility, t as createAgentToAgentPolicy } from "./session-visibility-Dyi36xel.mjs";
+import { t as captureOperatorToolGatewayContinuationContext, u as bindInProcessSessionRun } from "./server-plugin-in-process-authority-Dg_Hxtb4.mjs";
+import { t as bindInProcessSessionDeliveryGeneration } from "./in-process-session-delivery-gZJV5tHf.mjs";
+import { o as bindInProcessSubagentResume, s as readInProcessSubagentResume } from "./server-plugin-runtime-client-DZCD3jCF.mjs";
+import { i as runWithInProcessGatewaySessionMutation } from "./server-plugin-in-process-dispatch-DUuETZCu.mjs";
+import { a as getInProcessGatewayToolContext, c as runWithGatewayToolCleanupContext, f as withSessionSendDelivery, i as callInProcessGatewayToolWithCreation, l as runWithGatewayToolContinuationContext, n as callAgentToolGatewayRequest, r as callInProcessGatewayTool, s as hasInProcessGatewayToolContext, t as bindAgentToolGatewayRequest } from "./in-process-gateway-CgNx9E_4.mjs";
+import { a as resolveDisplaySessionKey, c as resolveSessionReference, l as resolveVisibleSessionReference, t as isExpectedSessionLookupMiss } from "./sessions-resolution-DnhEO3bK.mjs";
+import { c as formatSessionToolAccessDenial, d as resolveSessionToolAccess, l as recordSessionToolActionFact, o as resolveSessionToolContext, u as resolveSandboxedSessionToolContext } from "./sessions-helpers-CI72NISI.mjs";
+import { n as readAcpSessionEntryAsync } from "./session-meta-read-Cd4XjnAz.mjs";
+import "./session-meta-BAXkteh3.mjs";
+import { t as splitMediaFromOutput } from "./parse-BH90LSZs.mjs";
+import { i as resolveNestedAgentLaneForSession } from "./lanes-tRD-rSIg.mjs";
+import { t as questionShapeError } from "./question-validation-BU4-Vkv5.mjs";
+import "./session-controller-BwsCQH-w.mjs";
+import { m as formatSystemTurnPrompt } from "./goal-continuation-BzaS_RDm.mjs";
+import { a as captureCollectorSpawnGuard, i as captureCollectorPluginContext, n as bindCollectorSpawnTool } from "./swarm-collector-capability-CO3TXsKy.mjs";
+import { r as captureRequesterFollowupAuthority } from "./requester-cron-authority-0e8z1h7t.mjs";
+import { t as withSubagentSessionSource } from "./subagent-session-source-BXzY9OcN.mjs";
+import { y as resolveSubagentAnnounceTimeoutMs } from "./subagent-announce-obligation-Br1YiLt1.mjs";
+import { o as withFollowupRequest } from "./session-followup-completion-BIbBX8wM.mjs";
+import { i as waitForAgentRunReply, n as readLatestAssistantReply, t as isTerminalAgentWaitTimeout } from "./run-wait-DoqWBMWP.mjs";
+import { t as createSelfHeldSendRetainer } from "./sessions-send-self-hold-Ss7UmMov.mjs";
+import { t as recordSessionParticipantBestEffort } from "./session-participant-recording-C41fir3L.mjs";
+import { c as resolveThreadBindingSpawnPolicy } from "./thread-bindings-policy-BCYaj_Y9.mjs";
+import { o as steerSessionControllerOperation } from "./session-controller.steer-B1kLAWZR.mjs";
+import { t as capturePresenceToolAuthority } from "./presence-tool-authority-BGWHjnio.mjs";
+import { t as resolveSwarmConfig } from "./swarm-config-Cpe2gqrX.mjs";
+import { a as bindParentSubagentResume, n as readAgentSelfHeldRefusal, s as shouldResumeParentSubagent } from "./agent-admission-refusal-BF3oYvb8.mjs";
+import { n as CollectorContinuationError } from "./collector-input-contract-BG-5m6Cf.mjs";
+import { a as resolveSessionToolTargetAgentId, o as runWithScopedSessionAccess, t as SESSIONS_SPAWN_SESSION_SCHEMA } from "./sessions-spawn-visible.schema-ee6bbYnF.mjs";
+import { t as SUBAGENT_COMPLETION_OUTCOME_INSTRUCTION } from "./subagent-completion-instructions-CysxpGMT.mjs";
+import { r as withParentExecutionIdentity, t as resolveParticipationSpawnError } from "./subagent-spawn-participation-CUw8RLRi.mjs";
+import { n as resolveAcpSessionsSpawnImageAttachments } from "./subagent-attachments-CSpdtm-B.mjs";
+import { n as SUBAGENT_SPAWN_MODES, r as normalizeSubagentTaskName, t as SUBAGENT_SPAWN_CONTEXT_MODES } from "./subagent-spawn.types-Adtiz9lg.mjs";
+import { n as SWARM_CODE_MODE_REQUEST_FINGERPRINT, t as SWARM_CODE_MODE_IDEMPOTENCY_KEY } from "./swarm-code-mode-BFfrOdqc.mjs";
+import { t as describeAcpSpawnTargetParameter } from "./acp-spawn-target-Cz9zaMTD.mjs";
+import crypto from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
+import { Type } from "typebox";
+
+//#region src/agents/tools/presence-tool-contract.ts
+const PRESENCE_QUERY_TIMEOUT_MS = 3e5;
+const PRESENCE_TOOL_DESCRIPTION = "Read live people, connected devices, and observed activity on this Gateway. list (default): who is online, one entry per person. person: inspect me, a profile ID, or an unambiguous name. device: inspect a deviceId returned by presence. Include devices for recent activity and its source, network for IP addresses, or location for approximate IP geography (not GPS). Online means connected, not necessarily active. Unknown activity is not inactivity. Shared or unidentified machines remain separate from people; list with devices includes them. This is a current snapshot, not activity history or permission to control a device.";
+
+//#region src/agents/tools/presence-tool.ts
+function createPresenceTool(options) {
+	const ownerAuthority = bindActiveOperatorTurnAuthority(options?.runId);
+	return {
+		name: "presence",
+		label: "Presence",
+		description: PRESENCE_TOOL_DESCRIPTION,
+		parameters: PresenceQueryParamsSchema,
+		outputSchema: PresenceQueryResultSchema,
+		execute: async (_toolCallId, params, signal) => {
+			const assertSourceCurrent = options?.assertSourceCurrent ?? capturePresenceToolAuthority({
+				runId: options?.runId,
+				ownerAuthority
+			});
+			assertSourceCurrent();
+			const result = await bindAgentToolGatewayRequest({ hostedOnly: true })({
+				method: "presence.query",
+				params,
+				signal,
+				assertDispatchCurrent: assertSourceCurrent,
+				timeoutMs: PRESENCE_QUERY_TIMEOUT_MS
+			});
+			assertSourceCurrent();
+			return jsonResult(result);
+		}
+	};
+}
+
+//#region src/agents/tools/sessions-send-tool.schema.ts
+const SESSIONS_SEND_DESCRIPTION_MAX_LENGTH = 280;
+const SessionsSendToolSchema = Type.Object({
+	user: requesterProfileSchema({ defaultToTurnOwner: true }),
+	sessionKey: Type.Optional(Type.String()),
+	label: Type.Optional(Type.String({
+		minLength: 1,
+		maxLength: 512
+	})),
+	agentId: Type.Optional(Type.String({
+		minLength: 1,
+		maxLength: 64
+	})),
+	message: Type.String(),
+	description: Type.Optional(Type.String({
+		minLength: 1,
+		maxLength: 280,
+		pattern: "\\S",
+		description: "Optional sender-written preview: one short paragraph of at most 280 characters. Without it, the preview shows the start of the message. The full message remains expandable."
+	})),
+	timeoutSeconds: Type.Optional(Type.Integer({ minimum: 0 })),
+	mode: Type.Optional(Type.Union([
+		Type.Literal("notify"),
+		Type.Literal("steer"),
+		Type.Literal("followup"),
+		Type.Literal("resume")
+	]))
+});
+const SessionsSendDeliverySchema = Type.Object({ status: Type.Union([Type.Literal("pending"), Type.Literal("skipped")]) }, { additionalProperties: false });
+const SessionsSendOutputSchema = Type.Union([
+	Type.Object({
+		status: Type.Literal("started"),
+		async: Type.Literal(true),
+		runId: Type.String(),
+		sessionKey: Type.String(),
+		mode: Type.Union([Type.Literal("resume"), Type.Literal("followup")]),
+		retained: Type.Object({
+			acceptance: Type.Literal("not_accepted"),
+			reason: Type.Literal("plugin_reload_self_hold"),
+			plugins: Type.Array(Type.String()),
+			durability: Type.Literal("process"),
+			continuation: Type.Literal("after_turn")
+		}, { additionalProperties: false }),
+		message: Type.String()
+	}, { additionalProperties: false }),
+	Type.Object({
+		status: Type.Literal("accepted"),
+		mode: Type.Literal("resume"),
+		runId: Type.String(),
+		taskRunId: Type.String(),
+		sessionKey: Type.String(),
+		completion: Type.Literal("task")
+	}, { additionalProperties: false }),
+	Type.Object({
+		status: Type.Literal("queued"),
+		sessionKey: Type.String(),
+		notificationId: Type.String(),
+		durability: Type.Literal("process"),
+		runStarted: Type.Literal(false)
+	}, { additionalProperties: false }),
+	Type.Object({
+		runId: Type.String(),
+		status: Type.Union([Type.Literal("error"), Type.Literal("forbidden")]),
+		error: Type.String(),
+		selfHold: Type.Optional(Type.Object({
+			retained: Type.Literal(false),
+			acceptance: Type.Union([Type.Literal("not_accepted"), Type.Literal("uncertain")]),
+			plugins: Type.Array(Type.String()),
+			why: Type.String()
+		}, { additionalProperties: false })),
+		sessionKey: Type.Optional(Type.String()),
+		sentBeforeError: Type.Optional(Type.Literal(true))
+	}, { additionalProperties: false }),
+	Type.Object({
+		runId: Type.String(),
+		status: Type.Literal("accepted"),
+		sessionKey: Type.String(),
+		targetDisposition: Type.Union([Type.Literal("queued"), Type.Literal("steered")]),
+		delivery: SessionsSendDeliverySchema,
+		replyWait: Type.Optional(Type.Object({
+			status: Type.Literal("unavailable"),
+			reason: Type.String()
+		}, { additionalProperties: false }))
+	}, { additionalProperties: false }),
+	Type.Object({
+		runId: Type.String(),
+		status: Type.Literal("timeout"),
+		error: Type.String(),
+		sentBeforeError: Type.Literal(true),
+		sessionKey: Type.String(),
+		delivery: Type.Optional(SessionsSendDeliverySchema)
+	}, { additionalProperties: false }),
+	Type.Object({
+		runId: Type.String(),
+		status: Type.Literal("no_reply"),
+		sessionKey: Type.String(),
+		message: Type.String()
+	}, { additionalProperties: false }),
+	Type.Object({
+		runId: Type.String(),
+		status: Type.Literal("ok"),
+		sessionKey: Type.String(),
+		delivery: SessionsSendDeliverySchema,
+		reply: Type.String(),
+		replyTruncated: Type.Optional(Type.Literal(true)),
+		note: Type.Optional(Type.String())
+	}, { additionalProperties: false })
+]);
+
+//#region src/agents/tools/sessions-placement-tool-contract.ts
+const PlacedSessionsSendSchema = Type.Object({
+	...PlacedSessionsSendSchema$1.properties,
+	description: SessionsSendToolSchema.properties.description
+}, { additionalProperties: false });
+const PLACED_SESSIONS_SPAWN_DESCRIPTION = "Spawn a visible cloud child session in a fresh managed worktree. The child inherits the current cloud placement profile and attenuated tool policy. The whole brief (objective, output, write scope, verification) goes in task; label is for UI. Use for delegated child work, not independent session creation. Follow the receipt's accepted completion mode and synthesize child outputs. Never loop-poll subagents list or sessions_list; check status only on demand, debug, or intervention.";
+const PLACED_SESSIONS_SEND_DESCRIPTION = `Send a message to an authorized parent, child, or sibling session on this Gateway, whether it runs on the Gateway, a paired device, or a cloud worker. Cross-tree and stale-incarnation targets are denied by the Gateway. A timeoutSeconds:0 send to a busy session joins its active run at the next step, read under that run's own permissions. A send with timeoutSeconds above 0 starts a separate turn, may wait behind active work, and bounds reply waiting. A send to your own busy child steers its active run without a separate completion turn. Idle recipients start a new turn. ${SESSIONS_SEND_RESULT_GUIDANCE} Status "no_reply" is terminal; do not wait for another result.`;
+
+//#region src/agents/restart-recovery-prompt.ts
+const RESTART_RECOVERY_INTERRUPTION_NOTE = "Your previous turn was interrupted by a gateway restart while OpenClaw was waiting on tool/model work. Treat tool results marked interrupted, missing, or aborted as having an unknown outcome from the restart, not proof of tool failure. Verify what happened before repeating an action.";
+
+//#region src/gateway/session-communication-approval.ts
+function canApproveSessionCommunication(params) {
+	const { client, endpoint } = params;
+	if (!client || (client.connect.role ?? "operator") !== "operator" || client.invalidated || client.internal?.syntheticClient || client.internal?.agentRuntimeIdentity || client.internal?.agentToolCaller || client.internal?.operatorRunAuthority || client.internal?.approvalRuntime) return false;
+	try {
+		if (authorizeCurrentOperatorRoleScopes(client, params.context.getRuntimeConfig())) return false;
+		const scopes = client.connect.scopes ?? [];
+		if (!operatorScopeSatisfied("operator.sessions.write", scopes)) return false;
+		if (params.target && (params.target.agentId !== endpoint.agentId || params.target.canonicalKey !== endpoint.sessionKey)) return false;
+		const entry = params.target === void 0 ? endpoint.entry : params.target?.entry;
+		if (entry?.sessionId !== endpoint.entry?.sessionId || entry?.lifecycleRevision !== endpoint.entry?.lifecycleRevision) return false;
+		if (!entry) return scopes.includes("operator.admin");
+		return canManageSessionSharing(resolveSessionSharingRole({
+			cfg: params.context.getRuntimeConfig(),
+			client,
+			isMember: false,
+			target: {
+				agentId: endpoint.agentId,
+				canonicalKey: endpoint.sessionKey,
+				storePath: endpoint.storePath,
+				storeKey: endpoint.sessionKey,
+				storeKeys: [endpoint.sessionKey],
+				entry
+			}
+		}));
+	} catch {
+		return false;
+	}
+}
+async function requestSessionCommunicationApproval(params) {
+	const manager = params.context.questionManager;
+	if (!manager) throw new Error("Human communication approval requires the admitted Gateway question owner.");
+	params.assertCurrent();
+	params.signal?.throwIfAborted();
+	let decisionPending = true;
+	const authorizeClient = (client, target) => {
+		try {
+			if (decisionPending) params.assertCurrent();
+			return canApproveSessionCommunication({
+				client,
+				target,
+				endpoint: params.approval.endpoint,
+				context: params.context
+			});
+		} catch {
+			return false;
+		}
+	};
+	const isRequesterActive = () => {
+		try {
+			params.assertCurrent();
+			params.signal?.throwIfAborted();
+			return true;
+		} catch {
+			return false;
+		}
+	};
+	const questions = [{
+		questionId: "communication",
+		header: params.approval.direction === "send" ? "Send message" : "Receive peer",
+		question: "Allow this one peer message?\nFrom: " + params.source.sessionKey + "\nTo: " + params.target.sessionKey + "\n\n" + params.message,
+		options: [{ label: "Allow once" }, { label: "Deny" }],
+		multiSelect: false,
+		isOther: false,
+		isSecret: false
+	}];
+	const request = {
+		questions,
+		sessionKey: params.approval.endpoint.sessionKey,
+		agentId: params.approval.endpoint.agentId
+	};
+	if (!validateQuestionRequestParams(request) || questionShapeError(questions, {
+		allowPlainSecretQuestions: false,
+		validateUrls: true
+	})) throw new Error("The exact communication approval cannot be displayed as a valid question; no message was sent.");
+	const question = manager.request({
+		agentId: params.approval.endpoint.agentId,
+		sessionKey: params.approval.endpoint.sessionKey,
+		timeoutMs: 9e5,
+		requesterRun: params.requesterRun,
+		registerHumanInputWait: params.registerHumanInputWait,
+		authorizeClient,
+		isRequesterActive,
+		questions,
+		onResolved: (event) => {
+			decisionPending = false;
+			params.context.broadcast("question.resolved", event, { questionRecipient: authorizeClient });
+		}
+	});
+	const cancel = () => {
+		if (manager.get(question.id)?.status === "pending") manager.cancel(question.id, "communication-cancelled");
+	};
+	params.signal?.addEventListener("abort", cancel, { once: true });
+	try {
+		params.context.broadcast("question.requested", question, {
+			questionRecipient: authorizeClient,
+			questionPending: () => manager.isPending(question)
+		});
+		const answer = await manager.waitAnswer(question.id);
+		params.assertCurrent();
+		params.signal?.throwIfAborted();
+		if (answer.status !== "answered" || answer.answers.answers.communication?.length !== 1 || answer.answers.answers.communication[0] !== "Allow once") throw new Error("Peer message was not authorized; no message was delivered.");
+	} finally {
+		params.signal?.removeEventListener("abort", cancel);
+		cancel();
+	}
+}
+
+//#region src/agents/tools/sessions-send-communication-endpoint.ts
+async function readSessionCommunicationLineage(endpoint, read, assertCurrent) {
+	const chain = [endpoint];
+	while (chain.at(-1)?.entry?.spawnedBy) {
+		const child = chain.at(-1);
+		const key = child.entry.spawnedBy;
+		if (chain.length >= 32 || chain.some((entry) => entry.sessionKey === key)) throw new Error("Session communication ancestry is invalid.");
+		const parent = await read({
+			agentId: parseAgentSessionKey(key)?.agentId ?? child.agentId,
+			sessionKey: key,
+			storePath: "",
+			entry: void 0
+		});
+		if (!await matchesSessionCommunicationParent(parent, child.entry?.parentSessionId, assertCurrent)) throw new Error("The child's parent session lineage changed; re-spawn the child.");
+		chain.push(parent);
+	}
+	return chain;
+}
+async function matchesSessionCommunicationParent(parent, expectedId, assertCurrent) {
+	if (!parent.entry) return false;
+	if (!expectedId || expectedId === parent.entry.sessionId) return true;
+	if (isIncognitoSessionKey(parent.sessionKey)) return false;
+	let sessionId = parent.entry.sessionId;
+	for (let depth = 0; sessionId && depth < 32; depth++) {
+		const [window] = await listSessionTranscriptInstancesInWorker({
+			agentId: parent.agentId,
+			storePath: parent.storePath,
+			projection: "list"
+		}, {
+			sessionId,
+			includeAllWindows: true
+		});
+		assertCurrent();
+		if (window?.sessionKey !== parent.sessionKey) return false;
+		if (sessionId === expectedId) return true;
+		sessionId = window.entry.previousSessionId;
+	}
+	return false;
+}
+async function readSessionCommunicationEndpoint(params) {
+	const source = captureSessionActorStorageOwner(params.endpoint, {
+		assertCurrent: params.assertCurrent,
+		authorize() {}
+	});
+	if (source) return {
+		agentId: source.agentId,
+		sessionKey: params.endpoint.sessionKey,
+		storePath: source.path,
+		entry: readCapturedSessionActorEntry(source, params.endpoint.sessionKey)
+	};
+	const loaded = await resolveGatewaySessionStoreTargetInWorker({
+		cfg: params.config,
+		key: params.endpoint.sessionKey,
+		agentId: params.endpoint.agentId,
+		assertActive: params.assertCurrent,
+		projection: "full"
+	});
+	return {
+		agentId: loaded.agentId,
+		sessionKey: loaded.canonicalKey,
+		storePath: loaded.readSource?.path ?? loaded.storePath,
+		entry: loaded.store[loaded.canonicalKey]
+	};
+}
+
+//#region src/agents/tools/sessions-send-communication.ts
+const log$2 = createSubsystemLogger("gateway/session-communication");
+var SessionCommunicationDeniedError = class extends Error {};
+async function prepareSessionsSendCommunication(params) {
+	const message = params.message;
+	const dispatchMessage = params.dispatchMessage ?? message;
+	const inputProvenance = params.inputProvenance;
+	const targetAgentId = params.target.agentId;
+	const targetSessionKey = params.target.sessionKey;
+	const targetsThread = Boolean(resolveSessionThreadInfo(targetSessionKey).threadId);
+	const caller = getGatewayToolCallerIdentity();
+	const context = getInProcessGatewayToolContext();
+	const config = params.config;
+	const readConfig = createRuntimeConfigReader(config);
+	const currentPolicyConfig = () => context?.getRuntimeConfig() ?? readConfig();
+	const currentConfig = currentPolicyConfig();
+	const policyConfigs = config === currentConfig ? [config] : [config, currentConfig];
+	const sandboxed = params.access?.sandboxed === true || policyConfigs.some((policyConfig) => resolveSandboxRuntimeStatus({
+		cfg: policyConfig,
+		agentId: params.source.agentId,
+		sessionKey: params.source.sessionKey,
+		preparedSessionEntry: params.source.entry ?? null
+	}).sandboxed);
+	const sourcePolicy = params.sourcePermissionPolicy;
+	const sourceExec = sourcePolicy ? resolveSessionPermissionExecPolicy(sourcePolicy, params.sourceExecOverrides) : void 0;
+	const sourceFullAccessConsent = params.allowApproval !== false && !sandboxed && sourceExec?.security === "full" && sourceExec.ask === "off" && resolveSessionFullAccessConsent({
+		sessionId: params.source.entry?.sessionId,
+		permissionMode: sourcePolicy?.mode,
+		fullAccessConsentSessionId: sourcePolicy?.fullAccessConsentSessionId
+	}) !== void 0;
+	const accessPolicies = policyConfigs.map((policyConfig) => ({
+		scope: resolveSandboxedSessionToolContext({
+			cfg: policyConfig,
+			agentSessionKey: params.source.sessionKey,
+			requesterAgentId: params.source.agentId,
+			sandboxed
+		}),
+		visibility: resolveEffectiveSessionToolsVisibility({
+			cfg: policyConfig,
+			sandboxed
+		}),
+		a2aPolicy: createAgentToAgentPolicy(policyConfig, { sandboxed })
+	}));
+	let closed = false;
+	let dirty = false;
+	const changedBindings = /* @__PURE__ */ new Map();
+	let currentTarget = params.target;
+	let creatingTarget = false;
+	let endpoints = [params.source, params.target];
+	const assertSource = () => {
+		if (closed) throw new Error("Session communication admission closed.");
+		params.signal?.throwIfAborted();
+		params.assertSourceCurrent?.();
+		params.assertAccessCurrent?.();
+		const targetEntry = currentTarget.entry;
+		const controller = targetEntry && resolveSessionChildController(targetSessionKey, targetEntry, params.source.sessionKey);
+		if (controller && controller !== params.source.sessionKey) throw new SessionCommunicationDeniedError("Child is controlled by another active session; wait for that work to finish before continuing it.");
+		if (currentPolicyConfig() !== currentConfig) throw new Error("Communication policy changed; send the message again for a new decision.");
+		if (targetsThread && policyConfigs.some((policyConfig) => policyConfig.tools?.sessions?.allowThreadTargets !== true)) throw new Error("sessions_send cannot target a thread session for inter-agent coordination. Use the parent channel session key instead, or enable tools.sessions.allowThreadTargets.");
+	};
+	const unsubscribe = sessionChanges.subscribeFacts((change) => {
+		if (!sessionChangeScopeAffectsStoredRows(change) && !("all" in change && change.scope === "config")) return;
+		if ("all" in change) {
+			if (creatingTarget && typeof change.scope === "object" && change.scope.topology === true && change.scope.agentId === targetAgentId) return;
+			dirty = true;
+			return;
+		}
+		const selected = endpoints.filter((endpoint) => endpoint.sessionKey === change.sessionKey && (!change.agentId || endpoint.agentId === change.agentId) && !(creatingTarget && !endpoint.entry && endpoint.agentId === targetAgentId && endpoint.sessionKey === targetSessionKey));
+		if (!selected.length || !change.facts && !change.factsInvalidated || change.facts?.kind === "unchanged" || change.facts?.kind === "participants" || change.facts?.kind === "category") return;
+		const facts = change.facts;
+		if ((facts?.kind === "entry" || facts?.kind === "replacement") && facts.communicationBinding !== void 0) {
+			for (const endpoint of selected) if (communicationEntryBinding(endpoint.entry) !== facts.communicationBinding) {
+				const previous = changedBindings.get(endpoint);
+				if (previous !== void 0 && previous !== facts.communicationBinding) dirty = true;
+				changedBindings.set(endpoint, facts.communicationBinding);
+			}
+		} else dirty = true;
+	});
+	const read = (endpoint) => readSessionCommunicationEndpoint({
+		config: currentConfig,
+		endpoint,
+		assertCurrent: assertSource
+	});
+	const task = getLatestLiveSubagentRunByChildSessionKey(params.target.sessionKey, void 0, params.target.agentId);
+	const ownedTask = Boolean(caller && caller.agentId === params.source.agentId && caller.sessionKey === params.source.sessionKey && task && task.requesterSessionKey === params.source.sessionKey && task.requesterAgentId === params.source.agentId && (!task.controllerSessionKey || task.controllerSessionKey === params.source.sessionKey) && params.target.entry?.spawnedBy === params.source.sessionKey && !task.killIntent && !task.killReconciliation && task.cleanupCompletedAt === void 0);
+	const ownedCollector = ownedTask && task?.collect === true;
+	const assertTask = () => {
+		if (params.access?.controllerOnly && (!currentTarget.entry || resolveSessionChildController(targetSessionKey, currentTarget.entry) !== params.source.sessionKey)) throw new SessionCommunicationDeniedError("Child controller access changed before delivery.");
+		if (!ownedTask && !params.expectTask) return;
+		const current = getLatestLiveSubagentRunByChildSessionKey(targetSessionKey, void 0, targetAgentId);
+		if (!current || current.killIntent || current.killReconciliation || ownedTask && current.cleanupCompletedAt !== void 0) throw ownedCollector ? new CollectorContinuationError() : /* @__PURE__ */ new Error("The target task ended or was cancelled; no message was sent.");
+		if (current.controllerSessionKey && current.controllerSessionKey !== params.source.sessionKey) throw new SessionCommunicationDeniedError("The target task is controlled by another session.");
+	};
+	const close = () => {
+		if (!closed) {
+			closed = true;
+			unsubscribe();
+			params.signal?.removeEventListener("abort", close);
+		}
+	};
+	params.signal?.addEventListener("abort", close, { once: true });
+	try {
+		assertSource();
+		let source = await readSessionCommunicationLineage(params.source, read, assertSource);
+		let target = await readSessionCommunicationLineage(params.target, read, assertSource);
+		endpoints = [...source, ...target];
+		let bindings = endpoints.map(communicationEndpointBinding);
+		const assertAccess = async () => {
+			assertSource();
+			for (const { scope, visibility, a2aPolicy } of accessPolicies) {
+				const decision = await resolveSessionToolAccess({
+					action: "send",
+					requesterAgentId: params.source.agentId,
+					requesterSessionKey: params.source.sessionKey,
+					mainSessionKey: scope.mainSessionKey,
+					targetAgentId: target[0].agentId,
+					targetSessionKey: target[0].sessionKey,
+					authorizationTargetSessionKey: params.access?.authorizationTargetSessionKey ?? (parseAgentSessionKey(target[0].sessionKey) ? target[0].sessionKey : "agent:" + target[0].agentId + ":" + target[0].sessionKey),
+					requesterOwned: params.access?.requesterOwned === true || target[0].entry?.spawnedBy === params.source.sessionKey,
+					visibility,
+					a2aPolicy,
+					callGateway: params.callGateway
+				});
+				assertSource();
+				if (!decision.allowed) throw new SessionCommunicationDeniedError(formatSessionToolAccessDenial(decision, {
+					action: "send",
+					targetSessionKey: target[0].sessionKey
+				}));
+				const expected = decision.expectedSessionId ?? params.access?.expectedSessionId;
+				if (expected && target[0].entry?.sessionId !== expected) throw new Error("Session communication access grant no longer names the prepared target.");
+			}
+		};
+		const refresh = async () => {
+			assertSource();
+			assertTask();
+			if (dirty || changedBindings.size > 0) throw new Error("Session communication changed before delivery; send again for a new decision.");
+			const current = await Promise.all(endpoints.map(read));
+			await assertAccess();
+			if (dirty || changedBindings.size > 0 || current.some((endpoint, index) => communicationEndpointBinding(endpoint) !== bindings[index])) throw new Error("Session communication changed before delivery; no message was authorized for the new state.");
+		};
+		const plan = () => {
+			const approvals = /* @__PURE__ */ new Map();
+			for (const policyConfig of policyConfigs) {
+				const result = planSessionCommunication({
+					config: policyConfig,
+					source,
+					target,
+					ownedTask,
+					sourceFullAccessConsent
+				});
+				if (!result.allowed) throw new SessionCommunicationDeniedError(result.error);
+				for (const approval of result.approvals) approvals.set(JSON.stringify([
+					approval.direction,
+					approval.endpoint.agentId,
+					approval.endpoint.sessionKey
+				]), approval);
+			}
+			return { approvals: [...approvals.values()] };
+		};
+		const initialPlan = plan();
+		await refresh();
+		const approve = async (approval) => {
+			if (approval.automatic) {
+				await refresh();
+				log$2.info("Session communication automatically approved", {
+					source: "session-full",
+					decision: "allow-once",
+					direction: approval.direction,
+					agentId: approval.endpoint.agentId,
+					sessionKey: approval.endpoint.sessionKey
+				});
+				return;
+			}
+			if (params.allowApproval === false) throw new SessionCommunicationDeniedError("Session delivery requires fresh human communication approval.");
+			await refresh();
+			if (!context || !caller?.operationalRunInstance && !params.assertSourceCurrent) throw new Error("Human communication approval requires a live admitted Gateway caller.");
+			await requestSessionCommunicationApproval({
+				context,
+				approval,
+				source: params.source,
+				target: target[0],
+				message,
+				assertCurrent: () => {
+					assertSource();
+					assertTask();
+					if (dirty || changedBindings.size > 0) throw new Error("Session communication state changed before approval.");
+				},
+				signal: params.signal,
+				requesterRun: caller?.operationalRunInstance,
+				registerHumanInputWait: caller?.approvalAuthority ? (pending) => registerActiveEmbeddedRunHumanInputWait(caller.approvalAuthority, pending) : void 0
+			});
+			await refresh();
+		};
+		for (const approval of initialPlan.approvals.filter((item) => item.direction === "send")) await approve(approval);
+		if (!target[0].entry) {
+			if (!params.ensureTarget) throw new Error("Communication requires an existing target session.");
+			await refresh();
+			creatingTarget = true;
+			let created;
+			try {
+				created = await params.ensureTarget(() => {
+					assertSource();
+					if (dirty || changedBindings.size > 0) throw new Error("Session communication state changed before creation.");
+				});
+			} finally {
+				creatingTarget = false;
+			}
+			assertSource();
+			if (!created.entry || created.agentId !== params.target.agentId || created.sessionKey !== params.target.sessionKey) throw new Error("Created target differs from the approved communication operation.");
+			target = await readSessionCommunicationLineage(created, read, assertSource);
+			if (!source[0].entry && source[0].agentId === created.agentId && source[0].sessionKey === created.sessionKey && source[0].storePath === created.storePath) source = target;
+			endpoints = [...source, ...target];
+			bindings = endpoints.map(communicationEndpointBinding);
+			plan();
+			await refresh();
+		}
+		for (const approval of plan().approvals.filter((item) => item.direction === "receive")) await approve(approval);
+		const assertCurrent = () => {
+			assertSource();
+			assertTask();
+			if (dirty || changedBindings.size > 0) throw new Error("Session communication state changed before admission.");
+		};
+		assertCurrent.onSessionCompactionCommitted = (transition, entry) => {
+			const previous = target[0];
+			const expected = previous.entry;
+			if (!expected || entry.sessionId !== transition.current.sessionId || entry.lifecycleRevision !== transition.current.lifecycleRevision || entry.lifecycleRevision !== expected.lifecycleRevision || communicationEntryBinding({
+				...entry,
+				sessionId: expected.sessionId,
+				previousSessionId: expected.previousSessionId
+			}) !== communicationEntryBinding(expected) || expected.sessionId !== entry.sessionId && (transition.previous?.sessionId !== expected.sessionId || transition.previous.lifecycleRevision !== expected.lifecycleRevision)) throw new Error("Compaction no longer names the admitted communication target.");
+			const previousBinding = communicationEndpointBinding(previous);
+			const committedBinding = communicationEntryBinding(entry);
+			const advance = (endpoint) => {
+				if (communicationEndpointBinding(endpoint) !== previousBinding) return endpoint;
+				if (changedBindings.get(endpoint) === committedBinding) changedBindings.delete(endpoint);
+				return {
+					...endpoint,
+					entry
+				};
+			};
+			source = source.map(advance);
+			target = target.map(advance);
+			currentTarget = target[0];
+			endpoints = [...source, ...target];
+			bindings = endpoints.map(communicationEndpointBinding);
+		};
+		await refresh();
+		const callGateway = async (request) => {
+			if (request.method !== "agent") return params.callGateway(request);
+			await refresh();
+			if (!isRecord(request.params) || request.params.sessionKey !== targetSessionKey || request.params.agentId !== targetAgentId || request.params.message !== dispatchMessage || !isDeepStrictEqual(request.params.inputProvenance, inputProvenance)) throw new Error("Communication approval cannot be redirected to another session.");
+			const runId = request.params.idempotencyKey;
+			const hasRunId = typeof runId === "string";
+			const resume = readInProcessSubagentResume(request);
+			const endpoint = target[0];
+			if (!endpoint.entry) throw new Error("The target session was deleted; no message was sent.");
+			let input = {
+				...request.params,
+				expectedExistingSessionId: endpoint.entry.sessionId,
+				expectedExistingSessionLifecycleRevision: endpoint.entry.lifecycleRevision ?? null
+			};
+			if (context && hasRunId) input = bindInProcessSessionRun(input, {
+				sessionKey: targetSessionKey,
+				sessionId: endpoint.entry.sessionId,
+				lifecycleRevision: endpoint.entry.lifecycleRevision ?? null,
+				runId
+			});
+			const expectedInput = structuredClone(input);
+			const assertAdmission = () => {
+				request.sessionMutationCommitGuard?.();
+				assertCurrent();
+				if (!isDeepStrictEqual(input, expectedInput)) throw new Error("Approved communication input changed before admission.");
+			};
+			const dispatch = () => params.callGateway(bindInProcessSubagentResume({
+				...request,
+				params: input,
+				...context ? { sessionMutationCommitGuard: assertAdmission } : { assertDispatchCurrent: () => {
+					request.assertDispatchCurrent?.();
+					assertAdmission();
+				} }
+			}, resume));
+			const sender = source[0];
+			if (context && !ownedTask && !resume && sender.entry && hasRunId && inputProvenance?.sourceTool === "sessions_send") return withSessionSendDelivery({ delivery: {
+				version: 1,
+				runId,
+				source: {
+					agentId: sender.agentId,
+					sessionKey: sender.sessionKey,
+					sessionId: sender.entry.sessionId,
+					...sender.entry.lifecycleRevision === void 0 ? {} : { lifecycleRevision: sender.entry.lifecycleRevision }
+				},
+				target: {
+					agentId: endpoint.agentId,
+					sessionKey: endpoint.sessionKey,
+					sessionId: endpoint.entry.sessionId,
+					...endpoint.entry.lifecycleRevision === void 0 ? {} : { lifecycleRevision: endpoint.entry.lifecycleRevision }
+				},
+				sandboxed,
+				message: dispatchMessage
+			} }, dispatch);
+			return dispatch();
+		};
+		return {
+			assertCurrent,
+			refresh,
+			callGateway,
+			ownedTask,
+			sourceSandboxed: sandboxed,
+			close
+		};
+	} catch (error) {
+		close();
+		throw error;
+	}
+}
+
+//#region src/agents/tools/sessions-send-followup-custody.ts
+var FollowupAccessChangedError = class extends Error {};
+async function prepareSessionsSendFollowup(params) {
+	const caller = getGatewayToolCallerIdentity();
+	if (!caller) return;
+	if (caller.agentId !== params.requesterAgentId || caller.sessionKey !== params.requesterSessionKey) throw new Error("Followup result requester differs from its admitted tool caller.");
+	const captured = await captureOperatorToolGatewayContinuationContext(void 0, { retainRequester: true });
+	if (!captured) throw new Error("Followup completion requires in-process caller custody.");
+	const facts = [];
+	const signal = captured.signal;
+	let released = false;
+	let observationReleased = false;
+	let authorityReleased = true;
+	let requesterAuthority;
+	const releaseResources = () => {
+		if (released || !observationReleased || !authorityReleased) return;
+		released = true;
+		for (const read of facts) read.release();
+		captured.release();
+	};
+	const release = () => {
+		if (observationReleased) return;
+		observationReleased = true;
+		requesterAuthority?.release();
+		releaseResources();
+	};
+	try {
+		const cfg = readRuntimeConfig();
+		const client = captured.run(() => getPluginRuntimeGatewayRequestScope()?.client);
+		const actor = resolveGatewayOperatorRoleActor(client ?? null);
+		if (!client || !actor) throw new Error("Followup has no retained original caller policy.");
+		const policyClient = {
+			...client,
+			connect: {
+				...client.connect,
+				scopes: [...client.connect.scopes ?? []]
+			},
+			internal: {
+				...client.internal,
+				operatorRoleActor: { ...actor }
+			}
+		};
+		const profile = actor.kind === "operator" ? await prepareUserProfileRoleAuthority(actor.profileId) : void 0;
+		if (actor.kind === "operator" && (!profile || profile.profileId !== actor.profileId)) throw new FollowupAccessChangedError("Followup requester profile is unavailable.");
+		for (const target of [{
+			agentId: params.requesterAgentId,
+			sessionKey: params.requesterSessionKey,
+			followLifecycle: true
+		}, {
+			agentId: params.targetAgentId,
+			sessionKey: params.targetSessionKey
+		}]) {
+			facts.push(await prepareSessionMutationFacts({
+				cfg,
+				...target,
+				sessionAccessOnly: true
+			}));
+			captured.assertCurrent();
+		}
+		const assertCurrent = () => {
+			signal.throwIfAborted();
+			if (released) throw new Error("Followup completion custody was released.");
+			captured.assertCurrent();
+			for (const read of facts) {
+				const current = read.readCurrent(readRuntimeConfig()).target;
+				if (!current?.entry || current.entry.archivedAt !== void 0) throw new FollowupAccessChangedError("Followup conversation changed.");
+			}
+		};
+		const admitTargets = () => {
+			const currentConfig = readRuntimeConfig();
+			for (const read of facts) {
+				const currentFacts = read.readCurrent(currentConfig);
+				if (authorizePreparedSessionMutation({
+					cfg: currentConfig,
+					client: policyClient,
+					sessionKey: read.storageTarget.canonicalKey,
+					agentId: read.storageTarget.agentId
+				}, currentFacts, {
+					policy: actor.kind === "system" ? void 0 : client.internal?.operatorRunAuthority?.readCurrentRoleFacts?.().policy,
+					aliases: new Set(profile?.aliases ?? [])
+				})) throw new FollowupAccessChangedError("Followup session access was revoked.");
+			}
+		};
+		admitTargets();
+		assertCurrent();
+		const requesterSessionId = facts[0].readCurrent(readRuntimeConfig()).target.entry.sessionId;
+		if (params.requesterTurnRunId && params.withRequesterAuthority) {
+			const requesterTurnRunId = params.requesterTurnRunId;
+			requesterAuthority = params.withRequesterAuthority(() => captureRequesterFollowupAuthority({
+				requesterTurnRunId,
+				requesterAgentId: params.requesterAgentId,
+				requesterSessionKey: params.requesterSessionKey,
+				requesterSessionId,
+				sourceSessionKey: params.targetSessionKey,
+				release: () => {
+					authorityReleased = true;
+					releaseResources();
+				},
+				isCurrent: () => assertionSucceeds(assertCurrent)
+			}));
+			authorityReleased = requesterAuthority === void 0;
+		}
+		return {
+			runId: params.runId,
+			requesterSessionKey: params.requesterSessionKey,
+			requesterSessionId,
+			requesterAuthority,
+			requesterAgentId: params.requesterAgentId,
+			targetSessionKey: params.targetSessionKey,
+			targetAgentId: params.targetAgentId,
+			custody: {
+				signal,
+				assertCurrent,
+				release,
+				run(work) {
+					assertCurrent();
+					return captured.run(work);
+				},
+				runWithRequester(work) {
+					assertCurrent();
+					return captured.requesterOrigin ? captured.runWithRequester(work, params.requesterAgentId) : captured.run(work);
+				}
+			}
+		};
+	} catch (error) {
+		release();
+		throw error;
+	}
+}
+
+//#region src/agents/tools/sessions-send-helpers.ts
+const SESSIONS_SEND_TRUNCATION_NOTE = "The reply may be truncated. Ask the target for the missing section or a file containing the full reply; do not repeat the original task.";
+function sendFailure(status, error, sessionKey, runId = crypto.randomUUID()) {
+	return jsonResult({
+		runId,
+		status,
+		error,
+		...sessionKey !== void 0 ? { sessionKey } : {}
+	});
+}
+function sendReplyResult(receipt, result) {
+	const { replyText: reply, replyTruncated, sourceReplyDelivered } = result;
+	if (!reply) return jsonResult({
+		...receipt,
+		status: "no_reply",
+		message: sourceReplyDelivered ? "The target delivered its final reply directly to its source conversation. Do not resend." : "The target finished its turn without a reply. It received the message; send a new one only if you still need an answer."
+	});
+	return jsonResult({
+		...receipt,
+		status: "ok",
+		delivery: { status: "skipped" },
+		...replyTruncated ? {
+			replyTruncated,
+			note: SESSIONS_SEND_TRUNCATION_NOTE
+		} : {},
+		reply
+	});
+}
+async function resolveSessionsSendReply(result, params) {
+	const { replyText } = result;
+	if (!replyText?.endsWith("…") || result.terminalReply?.disposition === "visible" && result.terminalReply.text !== replyText) return { replyText };
+	const stored = await readLatestAssistantReply(params).catch(() => void 0);
+	const snapshot = stored === void 0 ? void 0 : sanitizeAgentRunTerminalReply(stored);
+	return snapshot?.disposition === "visible" && snapshot.text === replyText ? { replyText: stored } : {
+		replyText,
+		replyTruncated: true
+	};
+}
+function resolveSessionDeliveryTargetFromKey(sessionKey) {
+	const parsed = resolveSessionConversationRef(sessionKey);
+	if (!parsed) {
+		const directRoute = parseSessionDeliveryRoute(sessionKey);
+		if (!directRoute || directRoute.peerKind !== "direct" && directRoute.peerKind !== "dm") return null;
+		const normalizedChannel = normalizeAnyChannelId(directRoute.channel) ?? normalizeChatChannelId(directRoute.channel);
+		const channel = normalizedChannel ?? directRoute.channel;
+		const messaging = normalizedChannel ? getChannelPlugin(normalizedChannel)?.messaging : void 0;
+		const resolvedTarget = messaging?.directTargetStyle === "user-prefixed" ? void 0 : messaging?.resolveDeliveryTarget?.({ conversationId: directRoute.peerId });
+		const directTarget = `user:${directRoute.peerId}`;
+		return {
+			channel,
+			to: resolvedTarget?.to?.trim() || messaging?.normalizeTarget?.(directTarget) || directTarget,
+			...directRoute.accountId ? { accountId: directRoute.accountId } : {},
+			threadId: resolvedTarget?.threadId ?? directRoute.threadId
+		};
+	}
+	const normalizedChannel = normalizeAnyChannelId(parsed.channel) ?? normalizeChatChannelId(parsed.channel);
+	const channel = normalizedChannel ?? parsed.channel;
+	const plugin = normalizedChannel ? getChannelPlugin(normalizedChannel) : null;
+	const genericTarget = parsed.kind === "channel" ? `channel:${parsed.id}` : `group:${parsed.id}`;
+	return {
+		channel,
+		to: plugin?.messaging?.resolveSessionTarget?.({
+			kind: parsed.kind,
+			id: parsed.id,
+			threadId: parsed.threadId
+		}) ?? plugin?.messaging?.normalizeTarget?.(genericTarget) ?? (normalizedChannel ? genericTarget : parsed.id),
+		threadId: parsed.threadId
+	};
+}
+
+//#region src/agents/tools/sessions-delivery-target.ts
+async function resolveSessionsSendReplyTarget(params) {
+	const parsed = resolveSessionDeliveryTargetFromKey(params.sessionKey);
+	const parsedDisplay = resolveSessionDeliveryTargetFromKey(params.displayKey);
+	const fallback = parsed ?? parsedDisplay ?? null;
+	const fallbackThreadId = fallback?.threadId ?? parseThreadSessionSuffix(params.sessionKey).threadId ?? parseThreadSessionSuffix(params.displayKey).threadId;
+	if (fallback) {
+		const normalized = normalizeAnyChannelId(fallback.channel);
+		const plugin = normalized ? getChannelPlugin(normalized) : null;
+		const route = parseSessionDeliveryRoute(params.sessionKey) ?? parseSessionDeliveryRoute(params.displayKey);
+		if (!(route?.peerKind === "direct" || route?.peerKind === "dm") && !plugin?.meta?.preferSessionLookupForAnnounceTarget) return fallback;
+	}
+	try {
+		const read = (key) => params.callGateway({
+			method: "sessions.describe",
+			params: {
+				key,
+				agentId: params.agentId
+			}
+		});
+		const context = ((await read(params.sessionKey)).session ?? (params.displayKey !== params.sessionKey ? (await read(params.displayKey)).session : null))?.deliveryContext;
+		const threadId = normalizeOptionalStringifiedId(context?.threadId ?? fallbackThreadId);
+		if (context?.channel && context.to) return {
+			channel: context.channel,
+			to: context.to,
+			accountId: context.accountId,
+			threadId
+		};
+	} catch {}
+	return fallback;
+}
+
+//#region src/agents/tools/sessions-send-tool.a2a.ts
+const log$1 = createSubsystemLogger("agents/sessions-send");
+async function runSessionsSendA2AFlow(params) {
+	const gatewayCall = params.callGateway ?? callAgentToolGatewayRequest;
+	const deliverRequesterReply = params.deliverRequesterReply;
+	try {
+		const wait = params.reply ?? await waitForAgentRunReply({
+			runId: params.runId,
+			timeoutMs: Math.min(params.replyTimeoutMs, 6e4),
+			callGateway: gatewayCall,
+			untilTerminal: true
+		});
+		let reply;
+		let replyTruncated = false;
+		let failure = false;
+		if (wait.status !== "ok") {
+			if (params.notifyRequesterOnWaitFailure !== true || !(wait.status === "error" && !wait.retryableTransportError || isTerminalAgentWaitTimeout(wait))) return;
+			failure = true;
+			reply = formatSessionsSendDeliveryFailureNotice({
+				displayKey: params.displayKey,
+				error: wait.error,
+				sourceReplyDelivered: wait.sourceReplyDelivered
+			});
+		} else {
+			if (wait.terminalReply?.disposition !== "visible") return;
+			({replyText: reply, replyTruncated = false} = await resolveSessionsSendReply(wait, {
+				runId: params.runId,
+				sessionKey: params.targetSessionKey,
+				agentId: params.targetAgentId,
+				callGateway: gatewayCall
+			}));
+			if (!reply?.trim() || reply.trim() === "HEARTBEAT_OK") return;
+		}
+		const requesterAgentId = params.requesterAgentId ?? parseAgentSessionKey(params.requesterSessionKey)?.agentId;
+		if (Boolean(params.requesterSessionKey && params.requesterSessionKey === params.targetSessionKey && requesterAgentId && params.targetAgentId && normalizeAgentId(requesterAgentId) === normalizeAgentId(params.targetAgentId))) {
+			if (wait.sourceReplyDelivered && !failure) return;
+			const sourceOrigin = params.requesterOrigin;
+			const sourceTarget = sourceOrigin?.channel && sourceOrigin.to && !isInternalMessageChannel(sourceOrigin.channel) ? {
+				channel: sourceOrigin.channel,
+				to: sourceOrigin.to,
+				accountId: sourceOrigin.accountId,
+				threadId: normalizeOptionalStringifiedId(sourceOrigin.threadId)
+			} : void 0;
+			const resolvedTarget = sourceTarget ? void 0 : await resolveSessionsSendReplyTarget({
+				sessionKey: params.targetSessionKey,
+				displayKey: params.displayKey,
+				callGateway: gatewayCall,
+				agentId: params.targetAgentId
+			});
+			const deliveryTarget = sourceTarget ?? resolvedTarget;
+			if (deliveryTarget && (sourceTarget || !params.requesterChannel || params.requesterChannel === deliveryTarget.channel)) {
+				if (!params.requesterDeliveryGeneration) {
+					log$1.warn("sessions_send reply skipped because its original session generation is unavailable", { runId: params.runId });
+					return;
+				}
+				const split = splitMediaFromOutput(reply.trim());
+				const { audioAsVoice } = split;
+				let { text: message, mediaUrls } = split;
+				const requesterOrigin = params.requester?.requesterOrigin;
+				if (mediaUrls?.length && requesterOrigin) {
+					const { createReplyMediaPathNormalizer } = await import("./reply-media-paths-DOJY5cMH.mjs");
+					const cfg = readRuntimeConfig();
+					const normalized = await createReplyMediaPathNormalizer({
+						cfg,
+						agentId: params.targetAgentId,
+						sessionKey: params.targetSessionKey,
+						workspaceDir: resolveAgentWorkspaceDir(cfg, params.targetAgentId),
+						messageProvider: deliveryTarget.channel,
+						accountId: deliveryTarget.accountId,
+						requesterOrigin
+					})({
+						text: message,
+						mediaUrls
+					});
+					message = normalized.text ?? "";
+					mediaUrls = normalized.mediaUrls;
+				}
+				if (!message && !mediaUrls?.length) return;
+				try {
+					await gatewayCall({
+						method: "send",
+						params: bindInProcessSessionDeliveryGeneration({
+							to: deliveryTarget.to,
+							message,
+							...mediaUrls?.length ? { mediaUrls } : {},
+							agentId: params.targetAgentId,
+							...audioAsVoice ? { asVoice: true } : {},
+							channel: deliveryTarget.channel,
+							accountId: deliveryTarget.accountId,
+							threadId: deliveryTarget.threadId,
+							idempotencyKey: `sessions-send:${params.runId}`
+						}, params.requesterDeliveryGeneration),
+						timeoutMs: 1e4
+					});
+				} catch (err) {
+					log$1.warn("sessions_send source reply delivery failed", {
+						runId: params.runId,
+						channel: deliveryTarget.channel,
+						to: deliveryTarget.to,
+						error: formatErrorMessage$1(err)
+					});
+				}
+			}
+			return;
+		}
+		if (deliverRequesterReply) await deliverRequesterReply(failure ? { message: reply } : {
+			message: reply,
+			extraSystemPrompt: `A child session returned the result of your earlier sessions_send request. ${SUBAGENT_COMPLETION_OUTCOME_INSTRUCTION} This result is delivered once; your response will not be sent back to the child.${replyTruncated ? ` ${SESSIONS_SEND_TRUNCATION_NOTE}` : ""}`
+		});
+	} catch (err) {
+		if (deliverRequesterReply) throw err;
+		log$1.warn("sessions_send reply flow failed", {
+			runId: params.runId,
+			error: formatErrorMessage$1(err)
+		});
+	}
+}
+
+//#region src/agents/tools/sessions-send-reply-flow.ts
+const log = createSubsystemLogger("agents/sessions-send");
+function startSessionsSendReplyFlow(params) {
+	if (params.skip) return Promise.resolve();
+	const { completion } = params;
+	const continueOwned = async (run) => params.replyMode === "self" ? runWithGatewayToolContinuationContext(run, {
+		retainRequester: true,
+		agentId: params.requesterAgentId
+	}) : completion ? completion.request.custody.runWithRequester(run) : runWithGatewayToolContinuationContext(run, { agentId: params.requesterAgentId });
+	const run = async () => {
+		const settledReply = params.reply ?? await completion?.take();
+		const requesterCompletion = params.replyMode === "self" ? void 0 : completion;
+		const deliverRequesterReply = requesterCompletion ? async ({ message, extraSystemPrompt }) => {
+			const { runAnnounceAgentCall, isGatewayAgentRunPending, resolvePrivateCompletionDeliveryResult } = await import("./subagent-announce-completion-delivery-biD-oFQ5.mjs");
+			requesterCompletion.assertCurrent();
+			const request = requesterCompletion.request;
+			const idempotencyKey = `announce:sessions-send:${request.runId}:completion`;
+			const timeoutMs = resolveSubagentAnnounceTimeoutMs(readRuntimeConfig());
+			let accepted = false;
+			const inputProvenance = {
+				kind: "inter_session",
+				sourceSessionKey: request.targetSessionKey,
+				sourceTool: "subagent_announce",
+				sourceRole: "subagent"
+			};
+			const isCurrent = () => {
+				try {
+					request.custody.assertCurrent();
+					return true;
+				} catch {
+					return false;
+				}
+			};
+			const dispatch = () => runAnnounceAgentCall({
+				agentParams: {
+					message: annotateInterSessionPromptText(message, inputProvenance),
+					...extraSystemPrompt !== void 0 && { extraSystemPrompt },
+					agentId: request.requesterAgentId,
+					sessionKey: request.requesterSessionKey,
+					expectedExistingSessionId: request.requesterSessionId,
+					expectedExistingSessionLifecycleRevision: params.requesterSession?.lifecycleRevision ?? null,
+					idempotencyKey,
+					inputProvenance,
+					deliver: false,
+					sourceReplyDeliveryMode: "message_tool_only",
+					channel: params.requesterOrigin?.channel ?? "webchat",
+					accountId: params.requesterOrigin?.accountId,
+					to: params.requesterOrigin?.to,
+					threadId: normalizeOptionalStringifiedId(params.requesterOrigin?.threadId)
+				},
+				privateCompletion: true,
+				agentToolCaller: params.requester ?? readRetainedRequesterToolCaller(),
+				expectFinal: true,
+				onAccepted: (payload) => {
+					const receipt = asOptionalRecord(payload);
+					if (receipt?.runId !== idempotencyKey) throw new Error("Private completion acceptance does not identify its input.");
+					accepted ||= receipt.admissionPending !== true;
+				},
+				signal: request.custody.signal,
+				isExecutionAllowed: isCurrent,
+				isSourceSessionAdmissionAllowed: isCurrent
+			});
+			const deliver = async () => {
+				let response;
+				let responseLost = false;
+				try {
+					response = await dispatch();
+				} catch (error) {
+					if (!accepted || isGatewayProtocolResponseError(error)) throw error;
+					request.custody.assertCurrent();
+					responseLost = true;
+				}
+				const readReceipt = () => {
+					const receipt = asOptionalRecord(response);
+					if (receipt?.runId !== idempotencyKey) throw new Error("Private completion response belongs to another input.");
+					return receipt;
+				};
+				let receipt = responseLost ? void 0 : readReceipt();
+				if (responseLost || isGatewayAgentRunPending(receipt)) {
+					const result = await waitForAgentRunReply({
+						runId: idempotencyKey,
+						timeoutMs,
+						untilTerminal: true,
+						callGateway: (options) => callAgentToolGatewayRequest({
+							...options,
+							signal: options.signal ? AbortSignal.any([request.custody.signal, options.signal]) : request.custody.signal,
+							assertDispatchCurrent: () => {
+								request.custody.assertCurrent();
+								options.assertDispatchCurrent?.();
+							}
+						})
+					});
+					request.custody.assertCurrent();
+					if (result.status !== "ok") throw new Error(result.error ?? `Private requester turn ended with ${result.status}.`);
+					response = await dispatch();
+					receipt = readReceipt();
+				}
+				const delivery = resolvePrivateCompletionDeliveryResult(receipt);
+				if (!delivery.delivered) throw new Error(delivery.error ?? "Private requester input was not processed.");
+			};
+			const promptedAt = Date.now();
+			await (request.requesterAuthority ? request.requesterAuthority.run(idempotencyKey, deliver) : deliver());
+			const requester = params.requesterDeliveryGeneration;
+			if (requester) recordSessionParticipantBestEffort({
+				agentId: requester.agentId,
+				sessionKey: requester.sessionKey,
+				storePath: requester.storePath,
+				identity: {
+					type: "agent",
+					id: request.targetAgentId
+				},
+				promptedAt
+			});
+		} : void 0;
+		return runSessionsSendA2AFlow({
+			...params,
+			deliverRequesterReply,
+			reply: settledReply
+		});
+	};
+	const admitted = createDeferredCore();
+	continueOwned(() => {
+		admitted.resolve();
+		return runWithGatewayDetachedWorkContinuation(() => runOutsidePreparedModelRuntimePluginGenerationScope(() => runWithoutOwnedSessionTranscriptWrites(run)), "session:a2a-send");
+	}).then(() => completion?.close()).catch((error) => {
+		completion?.close(error);
+		admitted.resolve();
+		log.warn("sessions_send reply flow admission failed", {
+			runId: params.runId,
+			error: formatErrorMessage$1(error)
+		});
+	});
+	return admitted.promise;
+}
+function prepareSessionsSendReplyContext(params) {
+	const caller = getGatewayToolCallerIdentity();
+	const { requesterOrigin } = resolveGatewayToolOperatorSelection({ requireRequesterOrigin: true });
+	const requester = caller && requesterOrigin ? {
+		agentId: caller.agentId,
+		sessionKey: caller.sessionKey,
+		runtimePolicySessionKey: caller.runtimePolicySessionKey,
+		requesterOrigin
+	} : void 0;
+	const requesterSessionEntry = params.requesterTarget.store[params.requesterTarget.canonicalKey];
+	const requesterSessionId = params.requesterSessionId ?? requesterSessionEntry?.sessionId;
+	const requesterSession = requesterSessionId ? {
+		sessionId: requesterSessionId,
+		lifecycleRevision: requesterSessionEntry?.lifecycleRevision
+	} : void 0;
+	const requesterDeliveryGeneration = requesterSessionEntry && requesterSession ? chatRef({
+		agentId: params.requesterTarget.agentId,
+		storePath: params.requesterTarget.storePath,
+		sessionKey: params.requesterTarget.canonicalKey
+	}) : void 0;
+	const persistentParent = params.targetAcpMode === "persistent" && (params.targetSession?.spawnedBy === params.requesterSessionKey || params.targetSession?.parentSessionKey === params.requesterSessionKey);
+	const taskOwned = params.callerOwnsCompletion || params.requesterIsSubagent || params.ownedTask || params.isIsolatedCronRequester || persistentParent;
+	return {
+		...params.context,
+		requester,
+		requesterSession,
+		requesterDeliveryGeneration,
+		replyMode: taskOwned ? void 0 : params.targetIsSubagent ? "one-way" : params.sameSession ? "self" : void 0
+	};
+}
+async function finishSessionsSendReply(params) {
+	const { start, completion, registryCompletion, replyContext, targetSession, cfg, requesterAgentId, promptedAt, timeoutSeconds, targetIsSubagent, isIsolatedCronRequester } = params;
+	if (!start.ok) return start.result;
+	const acceptedTargetSessionKey = start.a2aSessionKey ?? replyContext.targetSessionKey;
+	const delayedDelivery = { status: registryCompletion || start.targetDisposition === "queued" && (replyContext.replyMode === "self" || replyContext.replyMode && completion) ? "pending" : "skipped" };
+	recordSessionToolActionFact({
+		operation: "send",
+		fact: "committed",
+		targetAgentId: replyContext.targetAgentId,
+		targetSessionKey: acceptedTargetSessionKey
+	});
+	try {
+		const acceptedTarget = start.a2aSessionKey ? await resolveGatewaySessionStoreTargetInWorker({
+			cfg,
+			key: acceptedTargetSessionKey,
+			agentId: replyContext.targetAgentId,
+			projection: "full"
+		}) : targetSession;
+		if (start.a2aSessionKey && !acceptedTarget.store[acceptedTarget.canonicalKey]) throw new Error("Accepted Cron parent has no stored session entry.");
+		recordSessionParticipantBestEffort({
+			identity: {
+				type: "agent",
+				id: requesterAgentId
+			},
+			promptedAt,
+			agentId: acceptedTarget.agentId,
+			sessionKey: acceptedTarget.canonicalKey,
+			storePath: acceptedTarget.storePath,
+			onError: (error) => log.warn("failed to record session participant", { error })
+		});
+	} catch (error) {
+		log.warn("failed to record session participant", { error });
+	}
+	const runId = start.runId;
+	const accepted = () => jsonResult({
+		runId,
+		status: "accepted",
+		sessionKey: replyContext.displayKey,
+		targetDisposition: start.targetDisposition,
+		delivery: delayedDelivery
+	});
+	const startReplyFlow = (notifyRequesterOnWaitFailure, reply) => startSessionsSendReplyFlow({
+		...replyContext,
+		runId,
+		completion,
+		reply,
+		skip: registryCompletion || delayedDelivery.status === "skipped",
+		targetSessionKey: acceptedTargetSessionKey,
+		displayKey: start.a2aSessionKey ?? replyContext.displayKey,
+		notifyRequesterOnWaitFailure: notifyRequesterOnWaitFailure && !isIsolatedCronRequester
+	});
+	const remainingMs = Math.max(0, params.deadlineAtMs - Date.now());
+	const result = timeoutSeconds === 0 || start.targetDisposition === "steered" || remainingMs === 0 ? void 0 : completion ? await completion.take(remainingMs) : await waitForAgentRunReply({
+		runId,
+		timeoutMs: remainingMs,
+		callGateway: replyContext.callGateway
+	});
+	if (!result || result.yielded === true || result.status === "pending") {
+		await startReplyFlow(true);
+		return accepted();
+	}
+	const finishInline = async (response, reply = result) => {
+		if (params.signal?.aborted && delayedDelivery.status === "pending" && !registryCompletion) await startReplyFlow(true, reply);
+		else completion?.close();
+		return response;
+	};
+	if (result.status === "timeout") {
+		if (result.pendingError === true && result.error?.trim()) {
+			completion?.close();
+			await startReplyFlow(targetIsSubagent);
+			return jsonResult({
+				runId,
+				status: "timeout",
+				error: result.error,
+				sentBeforeError: true,
+				sessionKey: replyContext.displayKey,
+				delivery: delayedDelivery
+			});
+		}
+		if (!isTerminalAgentWaitTimeout(result)) {
+			completion?.close();
+			await startReplyFlow(true);
+			return accepted();
+		}
+	}
+	if (registryCompletion && params.requesterTurnRunId && (result.status === "ok" || isTerminalAgentWaitTimeout(result) || result.status === "error" && result.endedAt !== void 0)) {
+		if (!replyContext.requesterSessionKey) throw new Error("Inline child result is missing its requester session.");
+		const { acknowledgeSubagentResultForRequesterTurn } = await import("./subagent-registry-requester-claim-9H9k4gin.mjs");
+		await acknowledgeSubagentResultForRequesterTurn({
+			runId,
+			requesterSessionKey: replyContext.requesterSessionKey,
+			requesterAgentId,
+			requesterTurnRunId: params.requesterTurnRunId
+		});
+	}
+	if (result.missingScope) return finishInline(jsonResult({
+		runId,
+		status: "accepted",
+		sessionKey: replyContext.displayKey,
+		targetDisposition: start.targetDisposition,
+		delivery: { status: "skipped" },
+		replyWait: {
+			status: "unavailable",
+			reason: "The message was delivered, but this session cannot wait for the target's reply. Do not send it again; read the reply later with sessions_history for this sessionKey."
+		}
+	}));
+	if (result.status === "timeout" || result.status === "error") return finishInline(jsonResult({
+		runId,
+		status: result.status,
+		error: result.error ?? (result.status === "timeout" ? "agent run timed out" : "agent error"),
+		sentBeforeError: true,
+		sessionKey: replyContext.displayKey
+	}));
+	const reply = await resolveSessionsSendReply(result, {
+		runId,
+		sessionKey: acceptedTargetSessionKey,
+		agentId: replyContext.targetAgentId,
+		callGateway: replyContext.callGateway
+	});
+	return finishInline(sendReplyResult({
+		runId,
+		sessionKey: replyContext.displayKey
+	}, {
+		...result,
+		...reply
+	}), {
+		...result,
+		...reply
+	});
+}
+
+//#region src/agents/tools/sessions-send-tool.delivery.ts
+const callSessionsSendGateway = async (request) => await bindAgentToolGatewayRequest({ forwardAbortSignal: false })(request);
+function buildSessionsSendAgentParams(params) {
+	return {
+		message: params.message,
+		agentId: params.agentId,
+		sessionKey: params.sessionKey,
+		idempotencyKey: params.idempotencyKey,
+		deliver: false,
+		sourceReplyDeliveryMode: params.nativeChild ? "automatic" : "message_tool_only",
+		channel: INTERNAL_MESSAGE_CHANNEL,
+		lane: resolveNestedAgentLaneForSession(params.sessionKey),
+		inputProvenance: params.inputProvenance
+	};
+}
+async function notifySessionsSendSession(params) {
+	const selection = resolveGatewayToolOperatorSelection();
+	let error = "Notification was not queued.";
+	const enqueue = () => {
+		selection.assertCurrent();
+		params.assertCurrent?.();
+		try {
+			return enqueueSystemEventEntry(annotateInterSessionPromptText(params.message, params.inputProvenance), withSystemEventOwner({
+				sessionKey: params.sessionKey,
+				contextKey: `session-notify:${params.runId}`,
+				inputProvenance: params.inputProvenance
+			}, params.targetAgentId), { throwOnFull: true });
+		} catch (cause) {
+			if (!(cause instanceof SystemEventQueueFullError)) throw cause;
+			error = cause.message;
+			return null;
+		}
+	};
+	const event = selection.operatorAuthority ? await runWithInProcessGatewaySessionMutation({
+		sessionKey: params.sessionKey,
+		agentId: params.targetAgentId
+	}, (assertCurrent) => {
+		assertCurrent();
+		return enqueue();
+	}) : enqueue();
+	if (!event?.id) return jsonResult({
+		runId: params.runId,
+		status: "error",
+		sessionKey: params.displayKey,
+		error
+	});
+	return jsonResult({
+		status: "queued",
+		sessionKey: params.displayKey,
+		notificationId: event.id,
+		durability: "process",
+		runStarted: false
+	});
+}
+function resolveCronRunScopedFallbackSessionKey(sessionKey) {
+	if (!isCronRunSessionKey(sessionKey)) return;
+	const parsed = parseAgentSessionKey(sessionKey);
+	const fallbackRest = parsed?.rest.match(/^([\s\S]+):run:[^:]+$/)?.[1];
+	return parsed && fallbackRest ? `agent:${parsed.agentId}:${fallbackRest}` : void 0;
+}
+const FALLBACK_STEER_REJECTIONS = /* @__PURE__ */ new Set([
+	"no_active_run",
+	"not_running",
+	"stale_run",
+	"injection_unavailable",
+	"guarded_injection_unsupported"
+]);
+async function trySessionsSendActiveRunDelivery(params, ownChild) {
+	const admittedCaller = Boolean(getGatewayToolCallerIdentity()?.operationalRunInstance);
+	try {
+		const selection = resolveGatewayToolOperatorSelection({ requireRequesterOrigin: true });
+		selection.assertCurrent();
+		let fallbackSessionKey;
+		const activeOperation = params.mode === "steer" || params.mode !== "followup" && params.allowActiveRunQueueDelivery ? getSessionControllerOperation(params.sessionStoreTarget.canonicalKey, captureSessionTarget({
+			storeScope: params.sessionStoreTarget.storePath,
+			sessionKey: params.sessionStoreTarget.canonicalKey,
+			agentId: params.sessionStoreTarget.agentId
+		})) : void 0;
+		const activeRunSessionId = activeOperation?.sessionId;
+		const expectedActiveSessionId = params.expectedSessionId ?? params.preparedTargetSessionId;
+		if (activeRunSessionId && expectedActiveSessionId && activeRunSessionId !== expectedActiveSessionId) throw new Error("active run session incarnation changed");
+		const { inputProvenance, message: messageText } = params.sendParams;
+		if (activeOperation && activeRunSessionId && messageText) {
+			const requesterOrigin = selection.requesterOrigin;
+			if (!requesterOrigin && params.currentConversationOrigin !== "server-session") return {};
+			let accepted = false;
+			let assertSessionWrite;
+			const assertInputCurrent = () => {
+				if (!accepted) {
+					selection.assertCurrent();
+					params.assertSendCurrent?.();
+					assertSessionWrite?.();
+				}
+			};
+			const guarded = Boolean(selection.operatorAuthority || admittedCaller || params.assertSendCurrent);
+			assertInputCurrent();
+			const queue = () => steerSessionControllerOperation({
+				operation: activeOperation,
+				text: messageText,
+				abortOnUnconfirmedTranscript: false,
+				options: {
+					steeringMode: "all",
+					debounceMs: 0,
+					onQueueAccepted: (value) => {
+						accepted ||= value;
+					},
+					...guarded ? { assertCurrent: assertInputCurrent } : {},
+					waitForTranscriptCommit: false,
+					userTurnTranscriptRecorder: createUserTurnTranscriptRecorder({
+						assertOriginalInputCommit: assertInputCurrent,
+						input: {
+							text: messageText,
+							provenance: inputProvenance,
+							...requesterOrigin ? { requesterOrigin } : {},
+							...inputProvenance.sourceRole === "subagent" ? { display: false } : {},
+							idempotencyKey: buildRunUserTurnIdempotencyKey(params.runId)
+						},
+						target: {
+							sessionId: activeRunSessionId,
+							expectedSessionId: activeRunSessionId,
+							sessionKey: params.sessionStoreTarget.canonicalKey,
+							sessionEntry: void 0,
+							agentId: params.sessionStoreTarget.agentId,
+							storePath: params.sessionStoreTarget.storePath,
+							config: params.cfg
+						}
+					})
+				}
+			});
+			const steer = selection.operatorAuthority ? await runWithInProcessGatewaySessionMutation({
+				sessionKey: params.sessionKey,
+				agentId: params.sendParams.agentId
+			}, (assertMutationCurrent) => {
+				assertSessionWrite = assertMutationCurrent;
+				assertInputCurrent();
+				return queue();
+			}) : await queue();
+			if (steer.status === "accepted") return {
+				ok: true,
+				runId: params.runId,
+				targetDisposition: "steered",
+				steeredRunId: steer.targetRunId
+			};
+			if (steer.status === "indeterminate") throw new Error(steer.errorMessage);
+			if (params.allowActiveRunQueueDelivery && !isCronRunSessionKey(params.sessionKey) && FALLBACK_STEER_REJECTIONS.has(steer.reason)) return {};
+			fallbackSessionKey = ownChild ? void 0 : resolveCronRunScopedFallbackSessionKey(params.sessionKey);
+			if (!ownChild && (params.expectedSessionId || !fallbackSessionKey) || !ownChild && !FALLBACK_STEER_REJECTIONS.has(steer.reason)) {
+				const errorPart = steer.errorMessage ? ` error=${steer.errorMessage}` : "";
+				throw new Error(`queue_message_failed reason=${steer.reason} sessionId=${activeRunSessionId} gatewayHealth=live${errorPart}`);
+			}
+		}
+		return { fallbackSessionKey };
+	} catch (error) {
+		return deliveryFailure(params, error);
+	}
+}
+const REQUESTER_MESSAGE_CUSTOM_TYPE = "sessions-send-child-message";
+async function recordSessionsSendForRequester(params) {
+	const accepted = (targetDisposition) => jsonResult({
+		runId: params.runId,
+		status: "accepted",
+		sessionKey: params.displayKey,
+		targetDisposition,
+		delivery: { status: "skipped" }
+	});
+	const active = await trySessionsSendActiveRunDelivery({
+		...params,
+		mode: void 0,
+		allowActiveRunQueueDelivery: true
+	}, true);
+	if ("ok" in active) return active.ok ? accepted("steered") : active.result;
+	params.assertSendCurrent?.();
+	const { agentId, canonicalKey, storePath } = params.sessionStoreTarget;
+	const appended = await runWithoutOwnedSessionTranscriptWrites(() => appendSessionTranscriptReport({
+		agentId,
+		sessionKey: canonicalKey,
+		storePath,
+		sessionId: params.preparedTargetSessionId
+	}, {
+		kind: "custom",
+		customTypes: [REQUESTER_MESSAGE_CUSTOM_TYPE],
+		selectReport: () => ({
+			customType: REQUESTER_MESSAGE_CUSTOM_TYPE,
+			content: params.sendParams.message,
+			display: false
+		})
+	}));
+	if (!appended.ok) return deliveryFailure(params, `Message was not recorded: ${appended.error.code}`).result;
+	recordSessionToolActionFact({
+		operation: "send",
+		fact: "committed",
+		targetAgentId: agentId,
+		targetSessionKey: canonicalKey
+	});
+	return accepted("queued");
+}
+function resolveSendMutationGuards(params) {
+	if (params.assertSendCurrent && !hasInProcessGatewayToolContext()) return { assertDispatchCurrent: () => {
+		params.assertDispatchCurrent?.();
+		params.assertSendCurrent?.();
+	} };
+	return {
+		assertDispatchCurrent: params.assertDispatchCurrent,
+		...params.assertSendCurrent ? { sessionMutationCommitGuard: params.assertSendCurrent } : {}
+	};
+}
+async function startSessionsSendAgentRun(params) {
+	const { fallbackSessionKey } = params;
+	const caller = getGatewayToolCallerIdentity();
+	let fallback;
+	try {
+		const selection = resolveGatewayToolOperatorSelection({ requireRequesterOrigin: true });
+		if (fallbackSessionKey) fallback = await params.prepareFallback?.(fallbackSessionKey);
+		const sourceOrigin = fallbackSessionKey ? void 0 : params.sourceOrigin;
+		const sendParams = sourceOrigin ? {
+			...params.sendParams,
+			channel: sourceOrigin.channel ?? params.sendParams.channel,
+			accountId: sourceOrigin.accountId,
+			to: sourceOrigin.to,
+			threadId: normalizeOptionalStringifiedId(sourceOrigin.threadId)
+		} : params.sendParams;
+		const accepted = params.retainAcceptance ? createDeferredCore() : void 0;
+		const assertSendCurrent = fallback?.assertCurrent ?? params.assertSendCurrent;
+		assertSendCurrent?.();
+		const responsePromise = (fallback?.callGateway ?? params.callGateway)({
+			method: "agent",
+			...caller && selection.requesterOrigin ? { agentToolCaller: {
+				agentId: caller.agentId,
+				sessionKey: caller.sessionKey,
+				runtimePolicySessionKey: caller.runtimePolicySessionKey,
+				requesterOrigin: selection.requesterOrigin
+			} } : {},
+			params: fallbackSessionKey ? {
+				...sendParams,
+				sessionKey: fallbackSessionKey,
+				idempotencyKey: crypto.randomUUID()
+			} : sendParams,
+			timeoutMs: 1e4,
+			...resolveSendMutationGuards({
+				...params,
+				assertSendCurrent
+			}),
+			...accepted ? {
+				expectFinal: true,
+				onAccepted: (payload) => {
+					const receipt = asOptionalRecord(payload);
+					if (receipt?.status === "accepted" && typeof receipt.runId === "string" && receipt.admissionPending !== true) accepted.resolve({ runId: receipt.runId });
+				}
+			} : {}
+		});
+		const response = await (accepted ? Promise.race([accepted.promise, responsePromise]) : responsePromise);
+		const responseRunId = typeof response?.runId === "string" && response.runId ? response.runId : params.runId;
+		if (response?.admissionPending === true) return {
+			ok: false,
+			result: jsonResult({
+				runId: responseRunId,
+				status: "error",
+				error: "Gateway admission is still pending; inspect this run before retrying.",
+				sentBeforeError: true,
+				sessionKey: fallbackSessionKey ?? params.sessionKey
+			})
+		};
+		return {
+			ok: true,
+			runId: responseRunId,
+			targetDisposition: "queued",
+			...fallbackSessionKey ? { a2aSessionKey: fallbackSessionKey } : {}
+		};
+	} catch (err) {
+		const failure = deliveryFailure(params, err);
+		return fallbackSessionKey ? {
+			ok: false,
+			result: failure.result
+		} : failure;
+	} finally {
+		fallback?.close();
+	}
+}
+function deliveryFailure(params, error) {
+	return {
+		selfHeld: readAgentSelfHeldRefusal(error),
+		ok: false,
+		result: jsonResult({
+			runId: params.runId,
+			status: "error",
+			error: error instanceof Error ? error.message : typeof error === "string" ? error : "error",
+			sessionKey: params.sessionKey
+		})
+	};
+}
+function resolveConfiguredAgentMainSessionKey(params) {
+	const agentId = normalizeAgentId(params.agentId);
+	if (!listAgentIds(params.cfg).includes(agentId)) return;
+	return buildAgentMainSessionKey({
+		agentId,
+		mainKey: params.mainKey
+	});
+}
+function isConfiguredAgentMainSessionKey(params) {
+	if (isUnscopedSessionKeySentinel(params.sessionKey)) return false;
+	if (params.sessionKey === params.mainKey) return true;
+	const agentId = parseAgentSessionKey(params.sessionKey)?.agentId;
+	return agentId ? params.sessionKey === resolveConfiguredAgentMainSessionKey({
+		cfg: params.cfg,
+		agentId,
+		mainKey: params.mainKey
+	}) : false;
+}
+async function createConfiguredAgentMainSession(params) {
+	const requesterPolicyError = resolveSenderRestrictedSpawnError({
+		...params,
+		visible: true
+	});
+	if (requesterPolicyError) throw new Error(requesterPolicyError);
+	if (params.mode === "notify" || params.mode === "resume") throw new Error("Cannot notify or resume a missing session. Use mode=followup to start a new turn.");
+	try {
+		params.assertCurrent?.();
+		const createParams = {
+			key: params.sessionKey,
+			agentId: params.agentId
+		};
+		if (params.useTrustedInProcessCreation && params.requesterSessionKey && hasInProcessGatewayToolContext()) await callInProcessGatewayToolWithCreation("sessions.create", createParams, {
+			via: "internal",
+			actor: {
+				type: "agent",
+				id: params.requesterSessionKey
+			}
+		}, { sessionMutationCommitGuard: params.assertCurrent });
+		else await params.callGateway({
+			method: "sessions.create",
+			params: createParams,
+			...resolveSendMutationGuards({ assertSendCurrent: params.assertCurrent }),
+			timeoutMs: 1e4
+		});
+	} catch (err) {
+		throw new Error(formatErrorMessage(err), { cause: err });
+	}
+}
+
+//#region src/agents/tools/sessions-send-followup.ts
+async function startSessionsSendFollowup(request, params, replyContext) {
+	const dispatch = () => startSessionsSendAgentRun(params);
+	const start = request ? await withFollowupRequest(request, dispatch) : await dispatch();
+	const completion = request?.completion;
+	if (!start.ok) {
+		if (completion?.accepted && request) {
+			await startSessionsSendReplyFlow({
+				...replyContext,
+				runId: request.runId,
+				completion,
+				skip: false,
+				targetSessionKey: request.targetSessionKey,
+				targetAgentId: request.targetAgentId,
+				requesterAgentId: request.requesterAgentId,
+				requesterSessionKey: request.requesterSessionKey,
+				replyMode: replyContext.replyMode === "self" ? "self" : "one-way",
+				notifyRequesterOnWaitFailure: true
+			});
+			return {
+				start: {
+					...start,
+					selfHeld: void 0,
+					result: jsonResult({
+						...start.result.details,
+						sentBeforeError: true
+					})
+				},
+				completion
+			};
+		}
+		completion?.close();
+		if (!completion) request?.custody.release();
+	} else if (request && !completion) {
+		request.custody.release();
+		throw new Error("Gateway did not retain followup result custody; inspect the accepted run.");
+	}
+	return {
+		start,
+		completion
+	};
+}
+function openChildFollowupAdmission(assertCurrent, assertDispatchCurrent) {
+	let checks = {
+		assertCurrent,
+		assertDispatchCurrent
+	};
+	return {
+		assertDispatchCurrent: () => {
+			if (!checks) throw new Error("Child followup admission was closed.");
+			checks.assertCurrent();
+			checks.assertDispatchCurrent?.();
+		},
+		close: () => {
+			checks = void 0;
+		}
+	};
+}
+async function dispatchSessionsSendFollowup(params, replyContext, options) {
+	const caller = getGatewayToolCallerIdentity();
+	const instance = caller?.operationalRunInstance;
+	const sameRequester = replyContext.requesterSessionKey === options.requesterSessionKey;
+	const isCronRequester = isCronRunSessionKey(options.requesterSessionKey);
+	const requesterTurn = (!params.expectedSessionId || options.persistentChildAccess) && options.nativeChild && sameRequester && options.ownChild ? options.requesterTurnRunId : void 0;
+	if (requesterTurn && !replyContext.requesterSession) throw new Error("Child followup completion requires its original requester session.");
+	const active = await trySessionsSendActiveRunDelivery(params, options.ownChild);
+	const registryTurn = options.ownChild && !("ok" in active) ? requesterTurn : void 0;
+	const completionTurn = isCronRequester ? void 0 : registryTurn;
+	const ownSessionCompletion = replyContext.replyMode === "self" && options.requesterSessionKey === params.sessionStoreTarget.canonicalKey && options.requesterAgentId === params.sendParams.agentId && getInProcessGatewayToolContext()?.lifecycleRuntime !== void 0;
+	const request = !("ok" in active) && (registryTurn || ownSessionCompletion || replyContext.replyMode === "one-way" && options.ownChild) && sameRequester ? await prepareSessionsSendFollowup({
+		runId: params.runId,
+		requesterTurnRunId: options.requesterTurnRunId,
+		withRequesterAuthority: options.withRequesterAuthority,
+		requesterAgentId: options.requesterAgentId,
+		requesterSessionKey: options.requesterSessionKey,
+		targetAgentId: params.sendParams.agentId,
+		targetSessionKey: params.sessionStoreTarget.canonicalKey
+	}) : void 0;
+	const assertCurrent = () => request?.custody.assertCurrent();
+	const admission = registryTurn ? openChildFollowupAdmission(assertCurrent, params.assertDispatchCurrent) : void 0;
+	const { start, completion } = "ok" in active ? {
+		start: active,
+		completion: void 0
+	} : await startSessionsSendFollowup(registryTurn ? void 0 : request, {
+		...params,
+		...active,
+		...admission ? {
+			retainAcceptance: true,
+			assertDispatchCurrent: admission.assertDispatchCurrent
+		} : {}
+	}, replyContext);
+	try {
+		if (start.ok && registryTurn) {
+			const { registerSubagentRun, adoptSubagentRunForRequesterTurn } = await import("./subagent-registry-BcKMruIT.mjs");
+			const claim = async () => {
+				assertCurrent();
+				const childSessionKey = start.a2aSessionKey ?? params.sessionStoreTarget.canonicalKey;
+				let accepted;
+				if (start.targetDisposition === "steered") {
+					const expected = start.steeredRunId ? getLatestLiveSubagentRunByChildSessionKey(childSessionKey, (entry) => entry.runId === start.steeredRunId, params.sessionStoreTarget.agentId) : void 0;
+					if (expected) accepted = await adoptSubagentRunForRequesterTurn({
+						expected,
+						requesterSessionKey: options.requesterSessionKey,
+						requesterAgentId: options.requesterAgentId,
+						requesterTurnRunId: registryTurn,
+						requesterRunInstance: instance,
+						assertCurrent
+					});
+					if (!accepted) throw new Error("Steering was admitted, but its completion could not be claimed. Inspect the target before retrying.");
+				} else {
+					await registerSubagentRun({
+						runId: start.runId,
+						gatewayContextResolver: caller?.gatewayContextResolver,
+						childSessionKey,
+						sessionEntry: options.targetSession,
+						childAgentId: params.sessionStoreTarget.agentId,
+						requesterSessionKey: options.requesterSessionKey,
+						requesterDisplayKey: options.requesterSessionKey,
+						requesterAgentId: options.requesterAgentId,
+						requesterTurnRunId: registryTurn,
+						requesterOrigin: replyContext.requesterOrigin,
+						task: options.message,
+						label: options.targetSession?.label,
+						cleanup: "keep",
+						spawnMode: "session",
+						expectsCompletionMessage: Boolean(completionTurn),
+						completionTarget: completionTurn ? "parent" : void 0,
+						completionRequesterSessionId: replyContext.requesterSession?.sessionId,
+						completionRequesterLifecycleRevision: replyContext.requesterSession?.lifecycleRevision
+					}, {
+						assertCurrent,
+						assertPublicationCurrent: () => request?.custody.assertCurrent(),
+						acceptedRunReplay: true,
+						requesterRunInstance: instance
+					});
+					accepted = {
+						runId: start.runId,
+						childSessionKey,
+						expectsCompletionMessage: Boolean(completionTurn)
+					};
+				}
+				if (completionTurn && request?.requesterAuthority) {
+					const runId = start.targetDisposition === "steered" ? start.steeredRunId : start.runId;
+					const entry = runId ? subagentRuns.get(runId) : void 0;
+					if (!entry) throw new Error("Accepted child followup has no registry owner.");
+					request.requesterAuthority.bind({
+						entry,
+						runs: subagentRuns
+					});
+				}
+				return accepted;
+			};
+			const accepted = await (request ? request.custody.runWithRequester(claim) : claim());
+			assertCurrent();
+			if (instance) mergeAcceptedSessionSpawnsForRun(instance, [accepted]);
+		}
+	} catch (error) {
+		let failure = error;
+		if (start.ok && completionTurn) {
+			const runId = start.targetDisposition === "steered" ? start.steeredRunId : start.runId;
+			if (runId && instance) try {
+				const { reconcileRequesterTurnClaimForRun } = await import("./subagent-registry-requester-claim-9H9k4gin.mjs");
+				await runWithGatewayToolCleanupContext(() => reconcileRequesterTurnClaimForRun({
+					runId,
+					requesterSessionKey: options.requesterSessionKey,
+					requesterAgentId: options.requesterAgentId,
+					requesterRunInstance: instance
+				}));
+			} catch (reconciliationError) {
+				failure = new AggregateError([error, reconciliationError], "Accepted child completion could not be reconciled with its requester.");
+			}
+		}
+		return {
+			start: {
+				ok: false,
+				selfHeld: void 0,
+				result: jsonResult({
+					runId: start.ok ? start.runId : params.runId,
+					status: "error",
+					error: formatErrorMessage(failure),
+					sentBeforeError: true,
+					sessionKey: replyContext.displayKey
+				})
+			},
+			completion,
+			registryCompletion: false
+		};
+	} finally {
+		admission?.close();
+		if (registryTurn) request?.custody.release();
+	}
+	return {
+		start,
+		completion,
+		registryCompletion: Boolean(start.ok && completionTurn)
+	};
+}
+
+//#region src/agents/tools/sessions-send-resume.ts
+function captureSessionsSendResumeCaller(retainedSourceAssertion) {
+	const caller = getGatewayToolCallerIdentity();
+	if (!caller) return;
+	if (caller.operationalRunInstance) return {
+		agentId: caller.agentId,
+		sessionKey: caller.sessionKey
+	};
+	return retainedSourceAssertion ? {
+		agentId: caller.agentId,
+		sessionKey: caller.sessionKey,
+		assertCurrent: retainedSourceAssertion
+	} : void 0;
+}
+async function resumeSessionsSendTask(params) {
+	try {
+		params.assertCurrent?.();
+		const session = await readAcpSessionEntryAsync({
+			cfg: params.cfg,
+			agentId: params.targetAgentId,
+			sessionKey: params.sessionKey,
+			assertCurrent: params.assertCurrent
+		});
+		params.assertCurrent?.();
+		const entry = session?.entry;
+		if (!entry || entry.archivedAt !== void 0 || session.acp) throw new Error("Task resume requires the existing, unarchived native child session.");
+		const subagentResume = bindParentSubagentResume({
+			cfg: params.cfg,
+			caller: params.caller,
+			childSessionKey: params.sessionKey,
+			childSessionId: entry.sessionId,
+			childLifecycleRevision: entry.lifecycleRevision
+		});
+		const accepted = await params.callGateway(bindInProcessSubagentResume({
+			method: "agent",
+			params: {
+				...params.sendParams,
+				expectedExistingSessionId: subagentResume.childSessionId
+			},
+			sessionMutationCommitGuard: params.assertCurrent,
+			timeoutMs: 1e4
+		}, subagentResume));
+		if (accepted.status !== "accepted" || accepted.taskRunId !== subagentResume.taskRunId) throw new Error("Gateway did not confirm the task resume; inspect subagents before retrying.");
+		recordSessionToolActionFact({
+			operation: "send",
+			fact: "committed",
+			targetAgentId: params.targetAgentId,
+			targetSessionKey: params.sessionKey
+		});
+		return { result: jsonResult({
+			status: "accepted",
+			mode: "resume",
+			runId: accepted.runId,
+			taskRunId: accepted.taskRunId,
+			sessionKey: params.displayKey,
+			completion: "task"
+		}) };
+	} catch (error) {
+		return {
+			selfHeld: readAgentSelfHeldRefusal(error),
+			result: jsonResult({
+				status: "error",
+				runId: params.runId,
+				sessionKey: params.displayKey,
+				error: formatErrorMessage(error)
+			})
+		};
+	}
+}
+
+//#region src/agents/tools/sessions-send-session-source.ts
+function withSessionsSendRequesterSource(opts, consume) {
+	return opts?.agentSessionKey && isIncognitoSessionKey(opts.agentSessionKey) ? withSubagentSessionSource({
+		agentId: opts.agentId ?? resolveAgentIdFromSessionKey(opts.agentSessionKey),
+		sessionKey: opts.agentSessionKey
+	}, consume) : consume();
+}
+function createSessionsSendSessionReaders(cfg) {
+	const readTarget = (key, agentId) => resolveGatewaySessionStoreTargetInWorker({
+		cfg,
+		key,
+		agentId,
+		projection: "full"
+	});
+	return {
+		readTarget,
+		readRequester: async (sessionKey, agentId) => {
+			const source = captureSessionActorStorageOwner({
+				agentId,
+				sessionKey
+			}, {
+				assertCurrent() {},
+				authorize() {}
+			});
+			if (!source) return readTarget(sessionKey, agentId);
+			const entry = readCapturedSessionActorEntry(source, sessionKey);
+			if (!entry) return;
+			return {
+				agentId,
+				canonicalKey: sessionKey,
+				storeKeys: [sessionKey],
+				storePath: source.path,
+				store: { [sessionKey]: entry }
+			};
+		}
+	};
+}
+
+//#region src/agents/tools/sessions-send-tool.input.ts
+function formatUnknownAgentError(agentId, scope) {
+	const error = `Agent "${agentId}" not found.`;
+	const nextStep = "Run openclaw agents list to see configured agents.";
+	if (!agentId || !scope || scope.restrictToSpawned) return `${error} ${nextStep}`;
+	const { cfg, mainKey, requesterAgentId } = scope;
+	const sendAccess = createSessionVisibilityRowChecker({
+		action: "send",
+		requesterAgentId,
+		requesterSessionKey: scope.effectiveRequesterKey,
+		mainSessionKey: scope.mainSessionKey,
+		visibility: scope.sessionVisibility,
+		a2aPolicy: scope.a2aPolicy
+	});
+	const isTarget = (id) => {
+		const key = resolveConfiguredAgentMainSessionKey({
+			cfg,
+			agentId: id,
+			mainKey
+		});
+		return key !== void 0 && sendAccess.check({
+			key,
+			agentId: id
+		}).allowed;
+	};
+	const hint = describeAgentIdForName(cfg, agentId, isTarget);
+	return `${error}${hint ? ` ${hint}` : ""} ${nextStep}`;
+}
+function readSessionsSendTarget(params, scope) {
+	const sessionKeyParam = readToolStringParam(params, "sessionKey");
+	const labelParam = readToolStringParam(params, "label");
+	const labelAgentIdInput = readToolStringParam(params, "agentId");
+	const normalizedLabelAgentId = labelAgentIdInput === void 0 ? null : normalizeAgentIdStrict(labelAgentIdInput);
+	if (normalizedLabelAgentId && !normalizedLabelAgentId.ok) return {
+		ok: false,
+		error: formatUnknownAgentError(labelAgentIdInput, scope)
+	};
+	return {
+		ok: true,
+		sessionKeyParam,
+		labelParam,
+		labelAgentIdInput,
+		explicitTargetAgentId: normalizedLabelAgentId?.value
+	};
+}
+function exceedsPreviewLength(text) {
+	const limit = 280;
+	return text.length > limit * 2 || text.length > limit && Array.from(text).length > limit;
+}
+function readSessionsSendContent(params) {
+	const message = readToolStringParam(params, "message", {
+		required: true,
+		trim: false
+	});
+	if (!message.trim()) throw new ToolInputError("message required");
+	if (params.description === void 0) return {
+		message,
+		description: void 0
+	};
+	const description = readToolStringParam(params, "description", {
+		required: true,
+		trim: false
+	});
+	const trimmed = description.trim();
+	if (!trimmed || exceedsPreviewLength(description)) throw new ToolInputError(`description must be non-blank and at most ${280} characters`);
+	return {
+		message,
+		description: trimmed.replace(/[\r\n\u2028\u2029]+/gu, " ")
+	};
+}
+function readSessionsSendTimeout(params, mode) {
+	if (mode === "resume" && (readNonNegativeIntegerParam(params, "timeoutSeconds") ?? 0) > 0) throw new ToolInputError("mode=resume returns admission only; omit timeoutSeconds or set timeoutSeconds=0. The task owner delivers completion.");
+	return mode === "steer" || mode === "resume" ? 0 : readNonNegativeIntegerParam(params, "timeoutSeconds") ?? 0;
+}
+function readSessionsSendMode(params) {
+	const mode = readToolStringParam(params, "mode");
+	if (mode !== void 0 && mode !== "notify" && mode !== "steer" && mode !== "followup" && mode !== "resume") throw new ToolInputError("mode must be notify, steer, followup, or resume");
+	return mode;
+}
+
+//#region src/agents/tools/sessions-send-executor.ts
+async function executeSessionsSend(opts, toolCallId, { params, mode, timeoutSeconds, onAdmissionComplete }, retain) {
+	opts.signal?.throwIfAborted();
+	const requesterOrigin = normalizeDeliveryContext(opts?.requesterOrigin);
+	const withRequesterAuthority = bindRequesterYieldCronAuthority(opts?.requesterTurnRunId);
+	const promptedAt = Date.now();
+	const gatewayCall = opts?.callGateway ?? callAgentToolGatewayRequest;
+	const sendGatewayCall = opts?.callGateway ?? callSessionsSendGateway;
+	const { message, description } = readSessionsSendContent(params);
+	const resumeCaller = mode === void 0 || mode === "resume" ? captureSessionsSendResumeCaller(opts?.retainedReplay ? opts.assertSourceCurrent : void 0) : void 0;
+	if (mode === "resume" && !resumeCaller) return sendFailure("forbidden", "Task resume requires an admitted parent tool caller.");
+	const context = resolveSessionToolContext(opts);
+	const { cfg, mainKey, alias, effectiveRequesterKey, mainSessionKey, restrictToSpawned, sessionVisibility, a2aPolicy } = context;
+	const readConfig = createRuntimeConfigReader(cfg);
+	let requesterAgentId;
+	try {
+		requesterAgentId = resolveSessionAgentId({
+			config: cfg,
+			sessionKey: effectiveRequesterKey,
+			agentId: opts?.agentId
+		});
+	} catch (err) {
+		return sendFailure("forbidden", formatErrorMessage(err));
+	}
+	const { readTarget: readSession, readRequester } = createSessionsSendSessionReaders(cfg);
+	const sendScope = {
+		...context,
+		requesterAgentId
+	};
+	const targetInput = readSessionsSendTarget(params, sendScope);
+	if (!targetInput.ok) return sendFailure("error", targetInput.error);
+	const { sessionKeyParam, labelParam, labelAgentIdInput, explicitTargetAgentId } = targetInput;
+	let sessionKey = sessionKeyParam;
+	let resolvedTargetAgentId;
+	let resolvedLabelKey;
+	if (!sessionKey && !labelParam && explicitTargetAgentId) {
+		const agentMainKey = resolveConfiguredAgentMainSessionKey({
+			cfg,
+			agentId: explicitTargetAgentId,
+			mainKey
+		});
+		if (!agentMainKey) return sendFailure("error", formatUnknownAgentError(labelAgentIdInput, sendScope));
+		sessionKey = agentMainKey;
+	}
+	if (!sessionKey && labelParam) {
+		const requestedAgentId = explicitTargetAgentId;
+		if (restrictToSpawned && requestedAgentId && requestedAgentId !== requesterAgentId) return sendFailure("forbidden", "Sandboxed sessions_send label lookup is limited to this agent");
+		if (requesterAgentId && requestedAgentId && requestedAgentId !== requesterAgentId) {
+			if (!a2aPolicy.enabled) return sendFailure("forbidden", "Agent-to-agent messaging is disabled. Set tools.agentToAgent.enabled=true to allow cross-agent sends.");
+			if (!a2aPolicy.isAllowed(requesterAgentId, requestedAgentId)) return sendFailure("forbidden", "Agent-to-agent messaging denied by tools.agentToAgent.allow.");
+		}
+		let resolvedKey = "";
+		try {
+			const resolved = await gatewayCall({
+				method: "sessions.resolve",
+				params: {
+					label: labelParam,
+					...explicitTargetAgentId ? { agentId: explicitTargetAgentId } : {},
+					...restrictToSpawned ? { spawnedBy: effectiveRequesterKey } : {}
+				},
+				timeoutMs: 1e4
+			});
+			resolvedKey = normalizeOptionalString(resolved?.key) ?? "";
+			resolvedTargetAgentId = normalizeOptionalString(resolved?.agentId);
+		} catch (err) {
+			if (!isExpectedSessionLookupMiss(err)) {
+				const failure = sessionOwnershipLookupFailure(err);
+				logSessionOwnershipLookupFailure({
+					requesterSessionKey: effectiveRequesterKey,
+					failure
+				});
+				return sendFailure(restrictToSpawned ? "forbidden" : "error", restrictToSpawned ? lookupFailedDenialMessage("send", failure.kind) : lookupFailedOperationMessage("send", failure.kind));
+			}
+		}
+		if (!resolvedKey) return sendFailure(restrictToSpawned ? "forbidden" : "error", restrictToSpawned ? "Session not visible from this sandboxed agent session." : `No session found with label: ${labelParam}`);
+		sessionKey = resolvedKey;
+		resolvedLabelKey = resolvedKey;
+	}
+	if (!sessionKey) return sendFailure("error", "Either sessionKey or label is required");
+	const allowMissingKey = isConfiguredAgentMainSessionKey({
+		cfg,
+		sessionKey,
+		mainKey
+	});
+	const resolvedSession = resolvedLabelKey ? {
+		ok: true,
+		...resolvedTargetAgentId ? { agentId: resolvedTargetAgentId } : {},
+		key: resolvedLabelKey,
+		displayKey: resolveDisplaySessionKey({
+			key: resolvedLabelKey,
+			alias,
+			mainKey
+		}),
+		resolvedViaSessionId: false,
+		requesterOwned: restrictToSpawned
+	} : await resolveSessionReference({
+		action: "send",
+		sessionKey,
+		keyAgentId: requesterAgentId,
+		alias,
+		mainKey,
+		requesterInternalKey: effectiveRequesterKey,
+		restrictToSpawned,
+		callGateway: gatewayCall
+	});
+	if (!resolvedSession.ok) return sendFailure(resolvedSession.status, resolvedSession.error);
+	if (resolvedSession.resolvedViaSessionId && !resolvedSession.agentId && classifySessionKeyShape(resolvedSession.key) === "legacy_or_alias") return sendFailure("forbidden", "Session ownership could not be verified. Upgrade the gateway or use an agent-prefixed session key.", sessionKey);
+	const resolutionAccess = createSessionVisibilityRowChecker({
+		action: "send",
+		defaultAgentId: resolveSessionToolTargetAgentId({
+			cfg,
+			targetSessionKey: resolvedSession.key,
+			resolvedAgentId: resolvedSession.agentId,
+			requesterAgentId
+		}),
+		requesterAgentId,
+		requesterSessionKey: effectiveRequesterKey,
+		mainSessionKey,
+		visibility: sessionVisibility,
+		a2aPolicy
+	}).check({ key: resolvedSession.key });
+	const visibleSession = await resolveVisibleSessionReference({
+		action: "send",
+		resolvedSession,
+		requesterSessionKey: effectiveRequesterKey,
+		requesterAgentId,
+		restrictToSpawned,
+		visibilitySessionKey: sessionKey,
+		allowMissingKey,
+		concealResolutionError: resolutionAccess.allowed ? void 0 : resolutionAccess.error,
+		callGateway: gatewayCall
+	});
+	const unresolvedDisplayKey = sessionKey;
+	if (!visibleSession.ok) return sendFailure(visibleSession.status, visibleSession.error, unresolvedDisplayKey);
+	let resolvedKey = visibleSession.key;
+	const displayKey = visibleSession.displayKey;
+	const isLiteralUnscopedTarget = !labelParam && sessionKeyParam !== void 0 && !resolvedSession.resolvedViaSessionId && classifySessionKeyShape(resolvedKey) === "legacy_or_alias";
+	const persistedTargetOwner = isLiteralUnscopedTarget ? resolvePersistedSessionStoreOwnerForKey(cfg, resolvedKey) : { kind: "none" };
+	const compatibilityTargetAgentId = isLiteralUnscopedTarget && persistedTargetOwner.kind === "none" ? tryResolveLegacyCompatibilityAgentId(cfg) : void 0;
+	const isLiteralUnscopedMainTarget = isLiteralUnscopedTarget && (isUnscopedSessionKeySentinel(sessionKeyParam.trim()) || sessionKeyParam.trim().toLowerCase() === mainKey);
+	if (persistedTargetOwner.kind === "retired") return sendFailure("forbidden", "Session ownership could not be verified because its fixed-store owner retired.", unresolvedDisplayKey);
+	const resolvedTargetOwner = visibleSession.agentId ?? resolvedTargetAgentId ?? (labelParam ? explicitTargetAgentId : void 0);
+	if (persistedTargetOwner.kind === "configured" && resolvedTargetOwner && normalizeAgentId(resolvedTargetOwner) !== persistedTargetOwner.agentId) return sendFailure("forbidden", `Session belongs to agent "${persistedTargetOwner.agentId}", not "${normalizeAgentId(resolvedTargetOwner)}".`, unresolvedDisplayKey);
+	const targetAgentId = (persistedTargetOwner.kind === "configured" ? persistedTargetOwner.agentId : void 0) ?? resolvedTargetOwner ?? parseAgentSessionKey(resolvedKey)?.agentId ?? (isLiteralUnscopedMainTarget ? requesterAgentId : void 0) ?? compatibilityTargetAgentId;
+	if (!targetAgentId) return sendFailure("forbidden", "Session ownership could not be verified. Upgrade the gateway or use an agent-prefixed session key.", unresolvedDisplayKey);
+	resolvedKey = resolveSessionStoreKey({
+		cfg,
+		sessionKey: resolvedKey,
+		storeAgentId: targetAgentId
+	});
+	const requesterSession = await readRequester(effectiveRequesterKey, requesterAgentId);
+	if (!requesterSession) return sendFailure("forbidden", "The requesting session is no longer available.");
+	const requesterSessionKey = opts?.agentSessionKey ? requesterSession.canonicalKey : void 0;
+	const requesterSessionEntry = requesterSession.store[requesterSession.canonicalKey];
+	if (opts?.agentSessionId && requesterSessionEntry?.sessionId !== opts.agentSessionId) return sendFailure("forbidden", "The sending session incarnation changed.");
+	const requesterIsSubagent = isSubagentSessionFromEntry(requesterSession.canonicalKey, requesterSessionEntry, await readAcpSessionMetaForEntryAsync({
+		sessionKey: requesterSession.canonicalKey,
+		agentId: requesterSession.agentId,
+		cfg,
+		entry: requesterSessionEntry
+	}));
+	const timeoutMs = finiteSecondsToTimerSafeMilliseconds(timeoutSeconds) ?? 0;
+	const replyTimeoutMs = timeoutSeconds === 0 ? 3e4 : timeoutMs;
+	const runId = opts?.idempotencyKey ?? crypto.randomUUID();
+	const sameSession = requesterSessionKey === resolvedKey && targetAgentId === requesterAgentId;
+	if (timeoutSeconds !== 0 && sameSession) return sendFailure("error", "sessions_send cannot target the calling session; use your own reply instead", unresolvedDisplayKey, runId);
+	if (cfg.tools?.sessions?.allowThreadTargets !== true && resolveSessionThreadInfo(resolvedKey).threadId) return sendFailure("error", "sessions_send cannot target a thread session for inter-agent coordination. Use the parent channel session key instead, or enable tools.sessions.allowThreadTargets.", unresolvedDisplayKey);
+	const authorizationTargetKey = isLiteralUnscopedMainTarget && normalizeAgentId(targetAgentId) === requesterAgentId ? effectiveRequesterKey : !parseAgentSessionKey(resolvedKey) ? `agent:${targetAgentId}:${resolvedKey}` : resolvedKey;
+	const access = await resolveSessionToolAccess({
+		action: "send",
+		readConfig,
+		sandboxed: opts?.sandboxed,
+		requesterAgentId,
+		requesterSessionKey: effectiveRequesterKey,
+		mainSessionKey,
+		targetAgentId,
+		targetSessionKey: resolvedKey,
+		authorizationTargetSessionKey: authorizationTargetKey,
+		requesterOwned: visibleSession.requesterOwned,
+		visibility: sessionVisibility,
+		a2aPolicy,
+		callGateway: gatewayCall
+	});
+	if (!access.allowed) return sendFailure(access.status, formatSessionToolAccessDenial(access, {
+		action: "send",
+		targetSessionKey: unresolvedDisplayKey
+	}), unresolvedDisplayKey);
+	const expectedSessionId = opts?.expectedTargetSessionId ?? access.expectedSessionId;
+	const persistentChildAccess = access.basis === "parent-lineage" && opts?.expectedTargetSessionId === void 0;
+	if (mode === "notify" && expectedSessionId && !persistentChildAccess) return sendFailure("forbidden", "Notifications cannot outlive an exact-session access grant. Use steer or followup.", displayKey, runId);
+	return await runWithScopedSessionAccess({
+		cfg,
+		storePath: opts?.expectedTargetStorePath,
+		agentId: targetAgentId,
+		expectedSessionId,
+		...opts?.signal ? { signal: opts.signal } : {},
+		targetSessionKey: resolvedKey,
+		run: async () => {
+			if (visibleSession.missing && (mode === "notify" || mode === "resume")) return sendFailure("error", "Cannot notify or resume a missing session. Use mode=followup to start a new turn.", displayKey, runId);
+			const isIsolatedCronRequester = isCronRunSessionKey(requesterSessionKey) || /^cron:[^:]+:trigger$/.test(parseAgentSessionKey(requesterSessionKey)?.rest ?? "");
+			let targetSession = await readSession(resolvedKey, targetAgentId);
+			let targetSessionEntry = targetSession.store[targetSession.canonicalKey];
+			const inputProvenance = {
+				kind: "inter_session",
+				sourceSessionKey: requesterSessionKey,
+				sourceChannel: opts?.agentChannel,
+				sourceTool: "sessions_send",
+				...description ? { sourceSummary: description } : {},
+				...requesterIsSubagent ? { sourceRole: "subagent" } : {},
+				...visibleParentInputProvenance(requesterSessionKey, resolvedKey, targetSessionEntry)
+			};
+			let dispatchMessage = annotateInterSessionPromptText(message, inputProvenance);
+			let targetAcpMeta = await readAcpSessionMetaForEntryAsync({
+				sessionKey: targetSession.canonicalKey,
+				agentId: targetSession.agentId,
+				cfg,
+				entry: targetSessionEntry
+			});
+			if (!targetAcpMeta && targetSessionEntry?.status === "interrupted" && isSubagentSessionFromEntry(targetSession.canonicalKey, targetSessionEntry)) dispatchMessage = `${formatSystemTurnPrompt(RESTART_RECOVERY_INTERRUPTION_NOTE)}\n\n${dispatchMessage}`;
+			const source = {
+				agentId: requesterSession.agentId,
+				sessionKey: requesterSession.canonicalKey,
+				storePath: requesterSession.readSource?.path ?? requesterSession.storePath,
+				entry: requesterSessionEntry
+			};
+			const targetEndpoint = () => ({
+				agentId: targetSession.agentId,
+				sessionKey: targetSession.canonicalKey,
+				storePath: targetSession.readSource?.path ?? targetSession.storePath,
+				entry: targetSessionEntry
+			});
+			const retainedSend = retain?.capture({
+				runId,
+				sessionKey: resolvedKey,
+				targetAgentId,
+				requesterParentOwned: requesterIsSubagent,
+				args: {
+					message,
+					description,
+					timeoutSeconds
+				},
+				readTarget: targetEndpoint,
+				toolCallId
+			});
+			let communication;
+			try {
+				communication = await prepareSessionsSendCommunication({
+					config: cfg,
+					allowApproval: opts?.retainedReplay ? false : void 0,
+					sourcePermissionPolicy: opts?.sessionPermissionPolicy,
+					sourceExecOverrides: opts?.execOverrides,
+					expectTask: opts?.expectTargetTask,
+					source,
+					target: targetEndpoint(),
+					message,
+					dispatchMessage,
+					inputProvenance,
+					access: {
+						sandboxed: opts?.sandboxed,
+						requesterOwned: visibleSession.requesterOwned,
+						authorizationTargetSessionKey: authorizationTargetKey,
+						controllerOnly: access.basis === "live-controller",
+						expectedSessionId
+					},
+					assertSourceCurrent: opts?.assertSourceCurrent,
+					assertAccessCurrent: access.assertCurrent,
+					signal: opts?.signal,
+					callGateway: sendGatewayCall,
+					ensureTarget: visibleSession.missing || allowMissingKey && (sessionKey === "main" || sessionKey === mainKey) ? async (assertCurrent) => {
+						await createConfiguredAgentMainSession({
+							mode,
+							inheritedToolPolicySource: opts?.inheritedToolPolicySource,
+							callGateway: sendGatewayCall,
+							agentId: targetAgentId,
+							sessionKey: resolvedKey,
+							requesterSessionKey,
+							useTrustedInProcessCreation: opts?.callGateway === void 0,
+							assertCurrent
+						});
+						targetSession = await readSession(resolvedKey, targetAgentId);
+						targetSessionEntry = targetSession.store[targetSession.canonicalKey];
+						targetAcpMeta = await readAcpSessionMetaForEntryAsync({
+							sessionKey: targetSession.canonicalKey,
+							agentId: targetSession.agentId,
+							cfg,
+							entry: targetSessionEntry
+						});
+						return targetEndpoint();
+					} : void 0
+				});
+			} catch (error) {
+				return sendFailure(error instanceof CollectorContinuationError ? "error" : "forbidden", formatErrorMessage(error), displayKey, runId);
+			}
+			try {
+				const targetIsSubagent = isSubagentSessionFromEntry(targetSession.canonicalKey, targetSessionEntry, targetAcpMeta);
+				if (mode === "notify") return await notifySessionsSendSession({
+					message,
+					inputProvenance,
+					sessionKey: resolvedKey,
+					targetAgentId,
+					runId,
+					displayKey,
+					assertCurrent: communication.assertCurrent
+				});
+				const sendParams = buildSessionsSendAgentParams({
+					message: dispatchMessage,
+					agentId: targetAgentId,
+					sessionKey: resolvedKey,
+					idempotencyKey: runId,
+					nativeChild: targetIsSubagent && !targetAcpMeta,
+					inputProvenance
+				});
+				if (requesterSessionEntry?.completionOwnerSessionKey === targetSession.canonicalKey) return await recordSessionsSendForRequester({
+					cfg,
+					callGateway: communication.callGateway,
+					runId,
+					sendParams,
+					sessionKey: resolvedKey,
+					sessionStoreTarget: targetSession,
+					preparedTargetSessionId: targetSessionEntry?.sessionId,
+					assertSendCurrent: communication.assertCurrent,
+					displayKey
+				});
+				if (mode === "resume" || mode === void 0 && resumeCaller && !targetAcpMeta && shouldResumeParentSubagent({
+					cfg,
+					caller: resumeCaller,
+					childSessionKey: resolvedKey
+				})) {
+					if (!resumeCaller) throw new ToolInputError("Task resume requires an admitted parent tool caller.");
+					const attempt = await resumeSessionsSendTask({
+						cfg,
+						caller: resumeCaller,
+						assertCurrent: communication.assertCurrent,
+						targetAgentId,
+						sessionKey: resolvedKey,
+						displayKey,
+						runId,
+						sendParams,
+						callGateway: communication.callGateway
+					});
+					if (attempt.selfHeld && retainedSend && targetSessionEntry) return retainedSend(attempt.selfHeld, "resume");
+					return attempt.result;
+				}
+				const ownChild = targetSessionEntry?.spawnedBy === requesterSession.canonicalKey;
+				const startParams = {
+					cfg,
+					callGateway: communication.callGateway,
+					runId,
+					mode,
+					sendParams,
+					sourceOrigin: sameSession ? requesterOrigin : void 0,
+					currentConversationOrigin: opts.currentConversationOrigin,
+					sessionKey: resolvedKey,
+					sessionStoreTarget: targetSession,
+					allowActiveRunQueueDelivery: !sameSession && (timeoutSeconds === 0 || ownChild),
+					expectedSessionId,
+					preparedTargetSessionId: targetSessionEntry?.sessionId,
+					assertSendCurrent: communication.assertCurrent,
+					prepareFallback: async (fallbackSessionKey) => {
+						const fallback = await readSession(fallbackSessionKey, targetAgentId);
+						return prepareSessionsSendCommunication({
+							config: cfg,
+							allowApproval: opts?.retainedReplay ? false : void 0,
+							sourcePermissionPolicy: opts?.sessionPermissionPolicy,
+							sourceExecOverrides: opts?.execOverrides,
+							source,
+							target: {
+								agentId: fallback.agentId,
+								sessionKey: fallback.canonicalKey,
+								storePath: fallback.readSource?.path ?? fallback.storePath,
+								entry: fallback.store[fallback.canonicalKey]
+							},
+							message,
+							dispatchMessage: sendParams.message,
+							inputProvenance,
+							access: { sandboxed: communication.sourceSandboxed },
+							assertSourceCurrent: opts?.assertSourceCurrent,
+							signal: opts?.signal,
+							callGateway: sendGatewayCall
+						});
+					}
+				};
+				const pluginOwner = getPluginRuntimeGatewayRequestScope()?.sessionSendCompletionOwner;
+				const replyContext = prepareSessionsSendReplyContext({
+					requesterTarget: requesterSession,
+					requesterSessionId: opts?.agentSessionId,
+					callerOwnsCompletion: opts?.completionOwner === "caller" || access.basis === "scoped-grant" || Boolean(ownChild && pluginOwner && targetSessionEntry?.pluginOwnerId === pluginOwner.pluginId && pluginOwner.requesterSessionKey === requesterSession.canonicalKey && pluginOwner.childSessionKey === resolvedKey),
+					requesterIsSubagent,
+					ownedTask: communication.ownedTask,
+					isIsolatedCronRequester,
+					targetIsSubagent,
+					targetAcpMode: targetAcpMeta?.mode,
+					requesterSessionKey: requesterSession.canonicalKey,
+					sameSession,
+					targetSession: targetSessionEntry,
+					context: {
+						callGateway: gatewayCall,
+						targetSessionKey: resolvedKey,
+						targetAgentId,
+						displayKey,
+						replyTimeoutMs,
+						requesterSessionKey,
+						requesterAgentId,
+						requesterOrigin,
+						requesterChannel: opts?.agentChannel
+					}
+				});
+				const { start, completion, registryCompletion } = await dispatchSessionsSendFollowup(startParams, replyContext, {
+					message,
+					ownChild,
+					persistentChildAccess,
+					nativeChild: !targetAcpMeta,
+					requesterSessionKey: requesterSession.canonicalKey,
+					requesterAgentId,
+					requesterTurnRunId: opts?.requesterTurnRunId,
+					targetSession: targetSessionEntry,
+					withRequesterAuthority
+				});
+				if (!start.ok && start.selfHeld && retainedSend && targetSessionEntry) return retainedSend(start.selfHeld, "followup");
+				onAdmissionComplete();
+				return await finishSessionsSendReply({
+					start,
+					completion,
+					registryCompletion,
+					requesterTurnRunId: opts?.requesterTurnRunId,
+					replyContext,
+					targetSession,
+					cfg,
+					requesterAgentId,
+					promptedAt,
+					timeoutSeconds,
+					deadlineAtMs: Date.now() + timeoutMs,
+					signal: opts.signal,
+					targetIsSubagent,
+					isIsolatedCronRequester
+				});
+			} finally {
+				communication.close();
+			}
+		}
+	});
+}
+
+//#region src/agents/tools/sessions-send-tool.ts
+const SESSIONS_SEND_ADMISSION_TIMEOUT_MS = 3e4;
+function createSessionsSendTool(opts) {
+	const retain = createSelfHeldSendRetainer(opts, (options, args) => executeSessionsSendWithDeadline(options, "retained", args));
+	return {
+		label: "Session Send",
+		name: "sessions_send",
+		displaySummary: SESSIONS_SEND_TOOL_DISPLAY_SUMMARY,
+		description: opts?.workerPlacement ? PLACED_SESSIONS_SEND_DESCRIPTION : describeSessionsSendTool({ allowThreadTargets: (opts?.config ?? readRuntimeConfig()).tools?.sessions?.allowThreadTargets === true }),
+		parameters: opts?.workerPlacement ? PlacedSessionsSendSchema : SessionsSendToolSchema,
+		outputSchema: SessionsSendOutputSchema,
+		execute: wrapGatewayPersonalToolExecution((toolCallId, args) => executeSessionsSendWithDeadline(opts, toolCallId, args, retain))
+	};
+}
+async function executeSessionsSendWithDeadline(opts, toolCallId, args, retain) {
+	const params = isRecord(args) ? args : {};
+	const mode = readSessionsSendMode(params);
+	const timeoutSeconds = readSessionsSendTimeout(params, mode);
+	const timeoutMs = SESSIONS_SEND_ADMISSION_TIMEOUT_MS + (finiteSecondsToTimerSafeMilliseconds(timeoutSeconds) ?? 0);
+	const runId = opts?.idempotencyKey ?? crypto.randomUUID();
+	const controller = new AbortController();
+	const signal = opts?.signal ? AbortSignal.any([opts.signal, controller.signal]) : controller.signal;
+	const boundedOptions = {
+		...opts,
+		idempotencyKey: runId,
+		signal,
+		assertSourceCurrent: () => {
+			signal.throwIfAborted();
+			opts?.assertSourceCurrent?.();
+		}
+	};
+	const admissionComplete = createDeferredCore();
+	const timeout = () => {
+		const error = "sessions_send timed out; the message may have been accepted. Inspect the target before retrying.";
+		controller.abort(/* @__PURE__ */ new Error(error));
+		const target = readSessionsSendTarget(params);
+		return sendFailure("error", error, target.ok ? target.sessionKeyParam : void 0, runId);
+	};
+	const deadlineAtMs = Date.now() + timeoutMs;
+	const releaseDeadline = registerDiagnosticToolExecutionDeadline(deadlineAtMs);
+	try {
+		return await raceWithTimeout(async () => {
+			const execution = withSessionsSendRequesterSource(boundedOptions, () => executeSessionsSend(boundedOptions, toolCallId, {
+				params,
+				mode,
+				timeoutSeconds,
+				onAdmissionComplete: admissionComplete.resolve
+			}, retain));
+			return await raceWithTimeout(() => Promise.race([execution.then(() => false), admissionComplete.promise.then(() => false)]), SESSIONS_SEND_ADMISSION_TIMEOUT_MS, () => true) ? timeout() : await execution;
+		}, timeoutMs, timeout);
+	} finally {
+		releaseDeadline?.();
+	}
+}
+
+//#region src/agents/tools/portal-tool-contract.ts
+const PORTAL_TOOL_DESCRIPTION = "Allocate a portal route for an HTTP app/dev server, not a file (attach media with MEDIA:<path>). Select the app's environmentId for an attached environment; omit it only for the current execution host. First action=open with the app port; then start the server in that same environment as a background process with the returned PORT and PUBLIC_URL=publicUrl (token-free publicUrl is not the launch link). Workspace servers may be declared in .openclaw/portals.json. HTTP and WebSockets are proxied; a waiting page appears until the app listens. Read exposure in open/list: loopback-only means local to the Gateway host, not remote viewer access; non-loopback still does not prove reachability. Local use is valid. Open with screen(action=portal_show, portalId) if available, otherwise direct the viewer to Control UI → Portals. Verify app rendering from the requesting viewer; a worker/Gateway browser test or panel dispatch is not delivery proof. Report blocked/unverified results. Keep returned URLs unchanged and bearer launch URLs private. action=list/close manage routes; portals end at Gateway restart.";
+const PortalToolSchema = Type.Object({
+	action: Type.String({
+		enum: [
+			"open",
+			"list",
+			"close"
+		],
+		description: "Portal action"
+	}),
+	port: Type.Optional(Type.Integer({
+		minimum: 1,
+		maximum: 65535
+	})),
+	title: Type.Optional(Type.String({ minLength: 1 })),
+	description: Type.Optional(Type.String()),
+	path: Type.Optional(Type.String({ pattern: "^/" })),
+	id: Type.Optional(Type.String({ minLength: 1 })),
+	environmentId: Type.Optional(Type.String({
+		minLength: 1,
+		description: "Conversation-attached environment returned by the environment tool; omit for the current execution host."
+	}))
+}, { additionalProperties: false });
+const PortalOutputSchema = Type.Union([
+	PortalSummarySchema,
+	PortalListResultSchema,
+	PortalCloseResultSchema
+]);
+const SessionPortalToolSchema = Type.Omit(PortalToolSchema, ["environmentId"], { additionalProperties: false });
+const SESSION_PORTAL_TOOL_DESCRIPTION = "Allocate a portal route for an HTTP app/dev server on this conversation's attached dedicated worker, not a file (attach media with MEDIA:<path>). First action=open with the app port; then start the server on that worker with the returned PORT and PUBLIC_URL=publicUrl (token-free publicUrl is not the launch link). action=list/close manage only this worker's portals; Gateway-host and other machines' ports are unavailable. Read exposure in open/list: loopback-only is local to the Gateway host, even though the app runs on a worker; non-loopback still does not prove viewer reachability. Local use is valid. Open with screen(action=portal_show, portalId) if available, otherwise direct the viewer to Control UI → Portals. Verify rendering from the requesting viewer, not just a worker/Gateway browser or panel dispatch. Report blocked/unverified results. Use returned URLs unchanged. Launch URLs are private bearer links: anyone holding one can access the application while its portal and environment remain active.";
+
+//#region src/agents/tools/portal-tool.ts
+const PORTAL_URL_SCOPE = WRITE_SCOPE;
+function formatPortalResult(outcome) {
+	const loopbackWarning = "Loopback-only portal: access is local to the Gateway host, even when the app runs on a worker. For a remote viewer, configure private portal ingress or a reachable direct listener; local use is still valid.";
+	const text = outcome.action === "open" ? `${outcome.result.exposure?.kind === "loopback-only" ? `${loopbackWarning} ` : ""}Portal route allocated at ${outcome.result.url}. Pass PUBLIC_URL=${outcome.result.publicUrl} and PORT=${outcome.result.port} when starting the dev server on the selected environment. Browser access and application rendering remain unverified from the requesting viewer; allocation or a worker/Gateway browser test is not delivery proof. Use the returned URLs unchanged.` : outcome.action === "list" ? `${outcome.result.portals.some((portal) => portal.exposure?.kind === "loopback-only") ? `${loopbackWarning} ` : ""}${outcome.result.portals.length} active portal${outcome.result.portals.length === 1 ? "" : "s"}. Inspect each portal's exposure facts; browser access and application rendering remain unverified from the requesting viewer. The Control UI Portals page lists the routes.` : `Portal ${outcome.id}: ${outcome.result.closed ? "closed" : "not closed"}.`;
+	const result = jsonResult(outcome.result);
+	return {
+		...result,
+		content: [{
+			type: "text",
+			text
+		}, ...result.content]
+	};
+}
+function createAvailablePortalTools(options = {}) {
+	const target = options.sessionPortalTarget;
+	return [{
+		label: "Portal",
+		name: "portal",
+		description: options.workerScoped ? SESSION_PORTAL_TOOL_DESCRIPTION : PORTAL_TOOL_DESCRIPTION,
+		parameters: options.workerScoped ? SessionPortalToolSchema : PortalToolSchema,
+		outputSchema: PortalOutputSchema,
+		execute: async (_toolCallId, rawArgs) => {
+			const params = rawArgs;
+			target?.assertCurrent();
+			const action = readToolStringParam(params, "action", { required: true });
+			const environmentId = readToolStringParam(params, "environmentId");
+			if (target && environmentId !== void 0) throw new ToolInputError("This portal tool is bound to the conversation's attached worker");
+			const environment = target ? {
+				sessionKey: target.sessionKey,
+				agentId: target.agentId,
+				environmentId: target.environmentId
+			} : environmentId ? { environmentId } : {};
+			if (action === "list") {
+				const result = target ? await callInProcessGatewayTool("portal.session.list", environment) : await callAgentToolGatewayRequest({
+					method: "portal.list",
+					params: environment,
+					scopes: [PORTAL_URL_SCOPE]
+				});
+				target?.assertCurrent();
+				return formatPortalResult({
+					action: "list",
+					result
+				});
+			}
+			if (action === "close") {
+				const id = readToolStringParam(params, "id", { required: true });
+				const result = await callInProcessGatewayTool(target ? "portal.session.close" : "portal.close", {
+					id,
+					...environment
+				});
+				target?.assertCurrent();
+				return formatPortalResult({
+					action: "close",
+					id,
+					result
+				});
+			}
+			if (action !== "open") throw new ToolInputError(`Unknown portal action: ${action}`);
+			const port = readPositiveIntegerParam(params, "port", {
+				max: 65535,
+				message: "port must be an integer from 1 to 65535"
+			});
+			if (port === void 0) throw new ToolInputError("port required");
+			const title = readToolStringParam(params, "title");
+			const description = readToolStringParam(params, "description", { allowEmpty: true });
+			const path = readToolStringParam(params, "path");
+			if (path !== void 0 && !path.startsWith("/")) throw new ToolInputError("path must start with /");
+			const openParams = {
+				...environment,
+				port,
+				...title !== void 0 ? { title } : {},
+				...description !== void 0 ? { description } : {},
+				...path !== void 0 ? { path } : {}
+			};
+			const portal = await callInProcessGatewayTool(target ? "portal.session.open" : "portal.open", openParams, target ? void 0 : { scopes: [ADMIN_SCOPE] });
+			target?.assertCurrent();
+			return formatPortalResult({
+				action: "open",
+				result: portal
+			});
+		}
+	}];
+}
+
+//#region src/agents/tools/sessions-spawn-access-program.ts
+const CYBER_ACCESS_PROGRAMS = [
+	"standard",
+	"daybreak_blue",
+	"daybreak_red"
+];
+const SESSIONS_SPAWN_CYBER_ACCESS_PROGRAM_SCHEMA = optionalStringEnum(CYBER_ACCESS_PROGRAMS, { description: "Child OpenAI cyber Access (Blue=daybreak_blue, Red=daybreak_red). Omit: same-agent, same-model child keeps requester Access. Child run fails if its account/model lacks the program. Subagent only." });
+function readSessionsSpawnCyberAccessProgram(params, runtime) {
+	const value = params.cyberAccessProgram;
+	if (value === void 0 || value === null) return;
+	const program = CYBER_ACCESS_PROGRAMS.find((candidate) => candidate === value);
+	if (!program) throw new ToolInputError(`sessions_spawn cyberAccessProgram must be one of: ${CYBER_ACCESS_PROGRAMS.join(", ")}.`);
+	if (runtime === "acp") throw new ToolInputError("sessions_spawn cyberAccessProgram requires runtime=\"subagent\"; ACP harnesses do not apply OpenAI Access. Omit cyberAccessProgram or use runtime=\"subagent\".");
+	return program;
+}
+
+//#region src/agents/tools/sessions-spawn-acp-availability.ts
+function resolveSessionsSpawnAcpUnavailableMessage(opts) {
+	if (opts?.sandboxed === true) return "runtime=\"acp\" is unavailable from sandboxed sessions because ACP sessions run on the host. Use runtime=\"subagent\".";
+	if (opts?.config?.acp?.enabled === false) return "runtime=\"acp\" is unavailable because ACP is disabled by policy (`acp.enabled=false`). Use runtime=\"subagent\".";
+	return "runtime=\"acp\" is unavailable in this session because no ACP runtime backend is loaded. Enable the acpx plugin or use runtime=\"subagent\".";
+}
+
+//#region src/agents/tools/sessions-spawn-agent-id.ts
+function describeSessionsSpawnAgentId(params) {
+	const requesterAgentId = params.requesterAgentId ?? "";
+	const { workspaceDir, sessionPermissionPolicy } = params.spawnContext ?? {};
+	const native = describeSubagentSpawnTargetParameter({
+		requesterAgentId,
+		...resolveSubagentSpawnTargetConfig(params.cfg, requesterAgentId),
+		configuredAgentIds: listAgentIds(params.cfg),
+		collectDefaultAgentId: params.collectDefaultAgentId
+	});
+	if (!params.acpAvailable) return native;
+	const subagentRequesterId = params.requesterIsSubagent ? requesterAgentId : void 0;
+	const acp = describeAcpSpawnTargetParameter(params.cfg, subagentRequesterId, {
+		requesterAgentId,
+		workspaceDir,
+		sessionPermissionPolicy
+	});
+	return `${native ? `With runtime="subagent" (default): ${native} ` : ""}With runtime="acp": ${acp}`;
+}
+
+//#region src/agents/tools/sessions-spawn-thread-availability.ts
+function resolveSessionsSpawnThreadAvailability(opts) {
+	const channel = opts?.agentChannel;
+	const cfg = opts?.config;
+	if (!channel || !cfg || !supportsThreadBindingSpawn(channel)) return {
+		subagent: false,
+		acp: false
+	};
+	const resolve = (kind) => {
+		const policy = resolveThreadBindingSpawnPolicy({
+			cfg,
+			channel,
+			accountId: opts?.agentAccountId,
+			kind
+		});
+		return policy.enabled && policy.spawnEnabled;
+	};
+	return {
+		subagent: resolve("subagent"),
+		acp: resolve("acp")
+	};
+}
+
+//#region src/agents/tools/sessions-spawn-tool.schema.ts
+const SESSIONS_SPAWN_RUNTIMES = ["subagent", "acp"];
+const SESSIONS_SPAWN_SANDBOX_MODES = ["inherit", "require"];
+const SESSIONS_SPAWN_ACP_STREAM_TARGETS = ["parent"];
+const createSessionsSpawnToolSchema = createCachedToolSchema({
+	build: buildSessionsSpawnToolSchema,
+	key: (params) => `${params.acpAvailable}:${params.threadAvailable}:${params.subagentThreadAvailable}:${params.swarmEnabled}`
+});
+function buildSessionsSpawnToolSchema(params) {
+	const spawnModes = params.threadAvailable ? SUBAGENT_SPAWN_MODES : ["run"];
+	const schema = {
+		task: Type.String(),
+		user: requesterProfileSchema({ defaultToTurnOwner: true }),
+		taskName: Type.Optional(Type.String({ description: "Stable later-target alias; starts lowercase letter; then lowercase/digit/_/-." })),
+		label: Type.Optional(Type.String({ description: "Short task title shown in UI lists; name the work, not the agent." })),
+		runtime: optionalStringEnum(params.acpAvailable ? SESSIONS_SPAWN_RUNTIMES : ["subagent"], { description: "Runtime; visible=true and managed worktrees require \"subagent\"." }),
+		agentId: Type.Optional(Type.String()),
+		model: Type.Optional(Type.String()),
+		runTimeoutSeconds: Type.Optional(Type.Integer({
+			minimum: 0,
+			description: "Child run timeout in seconds; overrides the configured subagent default and is preserved on native continuations. Zero disables the timeout; requester wake turns use their own budget."
+		})),
+		thinking: Type.Optional(Type.String({ description: "Thinking override." })),
+		cyberAccessProgram: SESSIONS_SPAWN_CYBER_ACCESS_PROGRAM_SCHEMA,
+		cwd: Type.Optional(Type.String({ description: "Child working directory. File tools resolve relative paths against cwd. With configuration-only containment, cwd also binds their workspace root. With an explicit restricted permission mode, a hidden native child keeps its inherited recorded root; changing cwd cannot widen it. Required roots, sender restrictions, and sandbox boundaries still apply. Visible paths outside configured agent workspaces require operator.admin. Mutually exclusive with projectId/projectGitUrl. With no source selector and worktree=true: inherit the same-agent parent managed repository; otherwise use the target agent workspace." })),
+		...params.threadAvailable ? { thread: Type.Optional(Type.Boolean({ description: "Bind to the current conversation or a new thread, as supported by the channel; true defaults mode=\"session\"; unavailable with visible=true." })) } : {},
+		mode: optionalStringEnum(spawnModes, { description: params.threadAvailable ? "\"run\" one-shot; \"session\" persistent/thread-bound. Visible sessions accept only omitted/default \"run\" and remain persistent." : "\"run\" one-shot. Visible sessions accept omitted/default \"run\" and remain persistent." }),
+		cleanup: optionalStringEnum(["delete", "keep"], { description: "Hidden session cleanup; delete snapshots and removes its managed worktree through session cleanup. visible=true always keeps the session." }),
+		expectsCompletionMessage: Type.Optional(Type.Boolean({ description: "false: fire-and-forget; requester gets no completion handoff when the child finishes." })),
+		completionTarget: optionalStringEnum(["parent"], { description: "parent: return substantive results in a private requester turn; no automatic channel delivery. After sessions_yield, the parent must receive the internal result even when no external reply is needed. For external replies only, exactly NO_REPLY as the entire final answer stays silent; a literal leading NO_REPLY newline suppresses that line only. NO_REPLY discards anything written this turn that was not sent, so send confirmations before ending silently. Native hidden run only; unavailable with ACP, collect, visible, thread, session mode, or expectsCompletionMessage=false." }),
+		sandbox: optionalStringEnum(SESSIONS_SPAWN_SANDBOX_MODES, { description: "\"inherit\" parent sandbox policy; \"require\" fails unless child is sandboxed." }),
+		context: optionalStringEnum(SUBAGENT_SPAWN_CONTEXT_MODES, { description: describeSubagentSpawnContext(params.subagentThreadAvailable) }),
+		lightContext: Type.Optional(Type.Boolean({ description: "Light bootstrap; subagent only; unavailable with visible=true." })),
+		blind: Type.Optional(Type.Boolean({ description: "Blind trial: child prompt omits its model, session ids and workspace path. Hidden subagent, context=\"isolated\"." })),
+		...params.swarmEnabled ? {
+			collect: Type.Optional(Type.Boolean({ description: "Swarm collector child for large parallel fan-out or required in-turn result collection; collect with agents_wait using the returned runId in ids, no completion notification." })),
+			outputSchema: Type.Optional(Type.Record(Type.String(), Type.Unknown(), { description: "JSON Schema for the child's structured result; requires collect=true." })),
+			fastMode: Type.Optional(Type.Union([
+				Type.Boolean(),
+				Type.Literal("auto"),
+				Type.Literal("ultrafast")
+			])),
+			groupId: Type.Optional(Type.String({ description: "Groups parallel collector children; requires collect=true." }))
+		} : {},
+		...SESSIONS_SPAWN_SESSION_SCHEMA,
+		attachments: Type.Optional(Type.Array(Type.Object({
+			name: Type.String(),
+			content: Type.String(),
+			encoding: optionalStringEnum(["utf8", "base64"]),
+			mimeType: Type.Optional(Type.String())
+		}), {
+			maxItems: 50,
+			description: "Inline snapshots; visible=true accepts only an empty array."
+		})),
+		attachAs: Type.Optional(Type.Object({ mountPath: Type.Optional(Type.String()) }, { description: "Attachment mount hint; visible=true accepts only an omitted or blank mountPath." })),
+		...params.acpAvailable ? {
+			resumeSessionId: Type.Optional(Type.String({ description: "ACP resume id already recorded for requester; ignored by subagent." })),
+			streamTo: optionalStringEnum(SESSIONS_SPAWN_ACP_STREAM_TARGETS, { description: "ACP only; \"parent\" streams turn to requester. Ignored by subagent." })
+		} : {}
+	};
+	return Type.Object(schema);
+}
+
+//#region src/agents/tools/sessions-spawn-tool.ts
+const UNSUPPORTED_SESSIONS_SPAWN_PARAM_KEYS = [
+	"target",
+	"transport",
+	"channel",
+	"to",
+	"threadId",
+	"thread_id",
+	"replyTo",
+	"reply_to"
+];
+const loadAcpSpawnModule = createLazyPromise(() => import("./acp-spawn-6vgtdOtM.mjs"));
+const loadSubagentSpawnModule = createLazyPromise(() => import("./subagent-spawn-Dkgz1gw_.mjs"));
+const loadVisibleSpawnModule = createLazyPromise(() => import("./sessions-spawn-visible-DiyDk7aN.mjs"));
+function assertSpawnSource(signal, assertSource) {
+	signal?.throwIfAborted();
+	assertSource();
+}
+function recordAcceptedSessionSpawn(result, context, collector = false) {
+	const instance = getGatewayToolCallerIdentity()?.operationalRunInstance;
+	const accepted = normalizeAcceptedSessionSpawnResult({ details: result });
+	if (instance && accepted) mergeAcceptedSessionSpawnsForRun(instance, [collector ? {
+		...accepted,
+		collector
+	} : accepted]);
+	const childSessionKey = typeof result.childSessionKey === "string" ? result.childSessionKey.trim() : "";
+	const targetAgentId = childSessionKey ? parseAgentSessionKey(childSessionKey)?.agentId : void 0;
+	if (result.status !== "accepted" || !childSessionKey || !targetAgentId || !context) return;
+	recordSessionToolActionFact({
+		operation: context === "fork" ? "fork" : "create",
+		fact: "committed",
+		targetAgentId,
+		targetSessionKey: childSessionKey
+	});
+}
+function createSessionsSpawnTool(opts) {
+	const requesterThinkingExplicit = opts?.requesterThinkingExplicit;
+	const requestOwners = captureExecRequestOwners({
+		runId: opts?.requesterTurnRunId,
+		sessionId: opts?.expectedParentSessionId
+	});
+	const effectiveConfig = opts?.config ?? readRuntimeConfig();
+	const acpAvailable = isAcpRuntimeSpawnAvailable({
+		config: effectiveConfig,
+		sandboxed: opts?.sandboxed
+	});
+	const threadAvailability = resolveSessionsSpawnThreadAvailability({
+		...opts,
+		config: effectiveConfig
+	});
+	const threadAvailable = threadAvailability.subagent || threadAvailability.acp;
+	const requesterAgentId = opts?.requesterAgentIdOverride ?? parseAgentSessionKey(opts?.agentSessionKey)?.agentId;
+	const swarmConfig = resolveSwarmConfig(effectiveConfig, requesterAgentId);
+	const sessionToolsVisibility = resolveEffectiveSessionToolsVisibility({
+		cfg: effectiveConfig,
+		sandboxed: opts?.sandboxed === true
+	});
+	const { restrictToSpawned } = resolveSandboxedSessionToolContext({
+		cfg: effectiveConfig,
+		agentSessionKey: opts?.agentSessionKey,
+		requesterAgentId,
+		sandboxed: opts?.sandboxed
+	});
+	const agentIdGuidance = describeSessionsSpawnAgentId({
+		cfg: effectiveConfig,
+		requesterAgentId,
+		requesterIsSubagent: opts?.requesterIsSubagent ?? isSubagentSessionKey(opts?.agentSessionKey),
+		acpAvailable,
+		collectDefaultAgentId: swarmConfig.enabled ? swarmConfig.defaultAgentId : void 0,
+		spawnContext: opts
+	});
+	const parameters = opts?.workerPlacement ? PlacedSessionsSpawnSchema : createSessionsSpawnToolSchema({
+		acpAvailable,
+		threadAvailable,
+		subagentThreadAvailable: threadAvailability.subagent,
+		swarmEnabled: swarmConfig.enabled
+	});
+	const tool = {
+		label: "Sessions",
+		name: "sessions_spawn",
+		displaySummary: acpAvailable ? SESSIONS_SPAWN_TOOL_DISPLAY_SUMMARY : SESSIONS_SPAWN_SUBAGENT_TOOL_DISPLAY_SUMMARY,
+		description: opts?.workerPlacement ? PLACED_SESSIONS_SPAWN_DESCRIPTION : describeSessionsSpawnTool({
+			independent: opts?.independent,
+			delegateToolAllowlist: canDelegateToolAllowlist(requesterAgentId ? resolveAgentConfig(effectiveConfig, requesterAgentId)?.subagents : void 0),
+			acpAvailable,
+			threadAvailable,
+			subagentThreadAvailable: threadAvailability.subagent,
+			swarmEnabled: swarmConfig.enabled,
+			sessionToolsVisibility,
+			spawnRestricted: restrictToSpawned,
+			agentIdGuidance
+		}),
+		parameters,
+		execute: wrapGatewayPersonalToolExecution(async (_toolCallId, args, signal) => withToolEffectBoundary(async (onSpawnEffectsStart) => {
+			const operatorSelection = resolveGatewayToolOperatorSelection();
+			const executionSignal = signal && opts?.signal ? AbortSignal.any([signal, opts.signal]) : signal ?? opts?.signal;
+			const senderIsOwner = opts?.senderIsOwner;
+			const assertSourceActive = composeSessionSourceAssertion([operatorSelection.assertCurrent, opts?.assertActive], assertSpawnSource.bind(void 0, executionSignal));
+			const params = args;
+			if (opts?.swarmCollector && params.collect !== true) throw new ToolInputError("sessions_spawn from a collector requires collect=true so approvals stay non-interactive.");
+			const swarmParam = [
+				"collect",
+				"outputSchema",
+				"fastMode",
+				"groupId"
+			].find((key) => Object.hasOwn(params, key));
+			if (swarmParam && !swarmConfig.enabled) throw new ToolInputError(`sessions_spawn parameter "${swarmParam}" requires tools.swarm.enabled=true.`);
+			const hasCollectParam = Object.hasOwn(params, "collect");
+			const collect = params.collect === true;
+			const assertActive = collect ? captureCollectorSpawnGuard(tool, _toolCallId, assertSourceActive) : assertSourceActive;
+			assertActive();
+			const participationError = resolveParticipationSpawnError(params, opts, requesterAgentId);
+			if (participationError) return jsonResult({
+				status: "forbidden",
+				error: participationError
+			});
+			if (params.outputSchema !== void 0 && !collect) throw new ToolInputError("sessions_spawn \"outputSchema\" requires collect=true.");
+			if (params.groupId !== void 0 && !collect) throw new ToolInputError("sessions_spawn \"groupId\" requires collect=true.");
+			if (collect && (params.thread === true || params.visible === true || params.mode === "session")) throw new ToolInputError("sessions_spawn collect=true does not support thread, visible, or session mode.");
+			const unsupportedParam = UNSUPPORTED_SESSIONS_SPAWN_PARAM_KEYS.find((key) => Object.hasOwn(params, key));
+			if (unsupportedParam) throw new ToolInputError(`sessions_spawn does not support "${unsupportedParam}"; remove channel-delivery parameters.`);
+			const unsupportedTimeoutParam = resolveSnakeCaseParamKey(params, "timeoutSeconds");
+			if (unsupportedTimeoutParam) throw new ToolInputError(`sessions_spawn does not support "${unsupportedTimeoutParam}". Use "runTimeoutSeconds" for a per-run timeout.`);
+			const task = readToolStringParam(params, "task", {
+				required: !opts?.independent,
+				trim: !opts?.independent
+			}) ?? "";
+			const runTimeoutSeconds = readNonNegativeIntegerParam(params, "runTimeoutSeconds");
+			const taskNameResult = normalizeSubagentTaskName(params.taskName);
+			if (taskNameResult.error) return jsonResult({
+				status: "error",
+				error: taskNameResult.error
+			});
+			const taskName = taskNameResult.taskName;
+			const label = readToolStringParam(params, "label") ?? "";
+			const runtime = params.runtime === "acp" ? "acp" : "subagent";
+			if (runtime === "subagent" && opts?.delegatedToolPolicyUnavailable) throw new ToolInputError("This mediated tool surface cannot preserve the active delegated execution grant. Start the helper from a Gateway-side native tool surface.");
+			const completionTarget = params.completionTarget;
+			if (completionTarget !== void 0 && completionTarget !== "parent") throw new ToolInputError("sessions_spawn completionTarget must be \"parent\" or omitted.");
+			if (completionTarget === "parent" && (runtime === "acp" || params.visible === true)) throw new ToolInputError("sessions_spawn completionTarget=\"parent\" requires a hidden native subagent run.");
+			if (collect && runtime === "acp") throw new ToolInputError("sessions_spawn collect=true supports runtime=\"subagent\" only.");
+			if (params.blind === true && (runtime === "acp" || params.visible === true)) throw new ToolInputError("blind=true requires a hidden runtime=\"subagent\" child.");
+			const requestedAgentId = readToolStringParam(params, "agentId");
+			const requesterPolicyError = resolveSenderRestrictedSpawnError({
+				inheritedToolPolicySource: opts?.inheritedToolPolicySource,
+				requesterAgentId,
+				targetAgentId: requestedAgentId ? normalizeAgentId(requestedAgentId) : void 0,
+				visible: params.visible === true
+			});
+			if (requesterPolicyError) return jsonResult({
+				status: "forbidden",
+				error: requesterPolicyError
+			});
+			const resumeSessionId = readToolStringParam(params, "resumeSessionId");
+			const modelOverride = normalizeToolModelOverride(readToolStringParam(params, "model"));
+			const thinkingOverrideRaw = readToolStringParam(params, "thinking");
+			const cyberAccessProgram = readSessionsSpawnCyberAccessProgram(params, runtime);
+			const cwd = readToolStringParam(params, "cwd");
+			const mode = params.mode === "run" || params.mode === "session" ? params.mode : void 0;
+			const cleanup = params.cleanup === "delete" ? "delete" : "keep";
+			const expectsCompletionMessage = !collect && params.expectsCompletionMessage !== false;
+			const sandbox = params.sandbox === "require" ? "require" : "inherit";
+			const context = params.context === "fork" || params.context === "isolated" ? params.context : void 0;
+			const streamTo = runtime === "acp" && params.streamTo === "parent" ? "parent" : void 0;
+			const lightContext = params.lightContext === true;
+			const spawnResult = (result) => jsonResult(requestedAgentId && (result.status === "error" || result.status === "forbidden") ? {
+				...result,
+				role: requestedAgentId
+			} : result);
+			const expectedParentSessionKey = opts?.agentSessionKey?.trim();
+			if (opts?.expectedParentSessionId && !expectedParentSessionKey) throw new Error("Exact parent session access requires a session key");
+			const spawnVisible = async () => {
+				const { maybeSpawnVisibleSession } = await loadVisibleSpawnModule();
+				assertActive();
+				return maybeSpawnVisibleSession({
+					raw: params,
+					task,
+					taskName,
+					label,
+					runtime,
+					requestedAgentId,
+					runTimeoutSeconds,
+					sandbox,
+					expectsCompletionMessage,
+					cyberAccessProgram,
+					options: withExecRequestOwners({
+						...opts,
+						senderIsOwner,
+						onSpawnEffectsStart,
+						assertActive,
+						signal: executionSignal
+					}, requestOwners)
+				});
+			};
+			const visibleResult = params.visible === true && opts?.expectedParentSessionId ? await runWithScopedSessionAccess({
+				cfg: effectiveConfig,
+				expectedSessionId: opts.expectedParentSessionId,
+				...opts.signal ? { signal: opts.signal } : {},
+				targetSessionKey: expectedParentSessionKey,
+				run: spawnVisible
+			}) : await spawnVisible();
+			if (visibleResult) {
+				recordAcceptedSessionSpawn(visibleResult, context ?? "isolated");
+				return spawnResult(visibleResult);
+			}
+			if (runtime === "acp" && !acpAvailable) return spawnResult({
+				status: "error",
+				error: resolveSessionsSpawnAcpUnavailableMessage({
+					config: effectiveConfig,
+					sandboxed: opts?.sandboxed
+				})
+			});
+			const acpUnsupportedInheritedTool = runtime === "acp" ? findAcpUnsupportedInheritedToolDeny(opts?.inheritedToolDenylist) : void 0;
+			if (acpUnsupportedInheritedTool) return spawnResult({
+				status: "forbidden",
+				error: formatAcpInheritedToolDenyError(acpUnsupportedInheritedTool)
+			});
+			const acpUnsupportedInheritedAllow = runtime === "acp" ? findAcpUnsupportedInheritedToolAllow(opts?.inheritedToolAllowlist) : void 0;
+			if (acpUnsupportedInheritedAllow) return spawnResult({
+				status: "forbidden",
+				error: formatAcpInheritedToolAllowError(acpUnsupportedInheritedAllow)
+			});
+			if (runtime === "acp" && lightContext) throw new Error("lightContext is only supported for runtime='subagent'.");
+			if (runtime === "acp" && context === "fork") throw new Error("context=\"fork\" is only supported for runtime=\"subagent\".");
+			const thread = params.thread === true;
+			const attachments = Array.isArray(params.attachments) ? params.attachments : void 0;
+			const parentExecutionIdentityToken = getGatewayToolCallerIdentity()?.executionIdentityToken;
+			const spawnParams = {
+				task,
+				taskName,
+				label: label || void 0,
+				agentId: requestedAgentId,
+				model: modelOverride,
+				thinking: thinkingOverrideRaw,
+				...runTimeoutSeconds !== void 0 ? { runTimeoutSeconds } : {},
+				cwd,
+				mode,
+				thread,
+				sandbox,
+				cleanup,
+				expectsCompletionMessage
+			};
+			const inheritedSpawnContext = () => ({
+				assertActive,
+				onSpawnEffectsStart,
+				agentSessionKey: opts?.agentSessionKey,
+				senderIsOwner,
+				gitContributorProfileId: opts?.gitContributorProfileId,
+				expectedParentSessionId: opts?.expectedParentSessionId,
+				requesterTurnRunId: opts?.requesterTurnRunId,
+				completionOwnerKey: opts?.completionOwnerKey,
+				requesterAgentIdOverride: opts?.requesterAgentIdOverride,
+				agentChannel: opts?.agentChannel,
+				agentAccountId: opts?.agentAccountId,
+				agentTo: opts?.agentTo,
+				agentThreadId: opts?.agentThreadId,
+				currentChannelId: opts?.currentChannelId,
+				currentThreadTs: opts?.currentThreadTs,
+				currentConversationOrigin: opts?.currentConversationOrigin,
+				currentMessageId: opts?.currentMessageId,
+				agentGroupSpace: opts?.agentGroupSpace,
+				agentMemberRoleIds: opts?.agentMemberRoleIds,
+				sandboxed: opts?.sandboxed,
+				inheritedToolAllowlist: opts?.inheritedToolAllowlist,
+				inheritedToolDenylist: opts?.inheritedToolDenylist,
+				...runtime === "subagent" ? {
+					delegatedToolDenyFloor: opts?.delegatedToolDenyFloor,
+					requesterToolDenylist: opts?.requesterToolDenylist,
+					readDelegationConfig: opts?.readDelegationConfig
+				} : {},
+				inheritedToolPolicySource: opts?.inheritedToolPolicySource,
+				workspaceDir: opts?.workspaceDir,
+				sessionPermissionPolicy: opts?.sessionPermissionPolicy
+			});
+			if (runtime === "acp") {
+				const { spawnAcpDirect } = await loadAcpSpawnModule();
+				const acpAttachments = resolveAcpSessionsSpawnImageAttachments({
+					config: opts?.config ?? readRuntimeConfig(),
+					attachments
+				});
+				if (acpAttachments?.status === "forbidden" || acpAttachments?.status === "error") return spawnResult({
+					status: acpAttachments.status,
+					error: acpAttachments.error
+				});
+				const result = await spawnAcpDirect({
+					...spawnParams,
+					resumeSessionId,
+					streamTo,
+					attachments: acpAttachments?.attachments
+				}, withParentExecutionIdentity({
+					...inheritedSpawnContext(),
+					currentMessagingTarget: opts?.currentMessagingTarget,
+					agentGroupId: opts?.agentGroupId ?? void 0
+				}, parentExecutionIdentityToken));
+				recordAcceptedSessionSpawn(result, "isolated");
+				return spawnResult(result);
+			}
+			const { spawnSubagentDirect } = await loadSubagentSpawnModule();
+			assertActive();
+			const checkoutParams = params.worktree === true ? params : {};
+			const result = await spawnSubagentDirect({
+				...spawnParams,
+				projectId: readToolStringParam(checkoutParams, "projectId"),
+				worktree: params.worktree === true,
+				worktreeName: readToolStringParam(checkoutParams, "worktreeName"),
+				worktreeBaseRef: readToolStringParam(checkoutParams, "worktreeBaseRef"),
+				collect: hasCollectParam ? collect : void 0,
+				outputSchema: params.outputSchema && typeof params.outputSchema === "object" ? params.outputSchema : void 0,
+				fastMode: params.fastMode === true || params.fastMode === false || params.fastMode === "auto" || params.fastMode === "ultrafast" ? params.fastMode : void 0,
+				cyberAccessProgram,
+				groupId: readToolStringParam(params, "groupId"),
+				swarmLaunchReplayKey: typeof params[SWARM_CODE_MODE_IDEMPOTENCY_KEY] === "string" ? params[SWARM_CODE_MODE_IDEMPOTENCY_KEY] : void 0,
+				swarmLaunchRequestFingerprint: typeof params[SWARM_CODE_MODE_REQUEST_FINGERPRINT] === "string" ? params[SWARM_CODE_MODE_REQUEST_FINGERPRINT] : void 0,
+				context,
+				lightContext,
+				...params.blind === true ? { blind: true } : {},
+				completionTarget,
+				attachments,
+				attachMountPath: params.attachAs && typeof params.attachAs === "object" ? readToolStringParam(params.attachAs, "mountPath") : void 0
+			}, withParentExecutionIdentity(withExecRequestOwners({
+				...inheritedSpawnContext(),
+				signal: executionSignal,
+				requesterThinkingLevel: opts?.requesterThinkingLevel,
+				...collect ? captureCollectorPluginContext(tool, _toolCallId) : {},
+				requesterThinkingExplicit,
+				requesterModel: opts?.requesterModel,
+				currentMessagingTarget: opts?.currentMessagingTarget ?? opts?.currentChannelId,
+				agentGroupId: opts?.agentGroupId,
+				agentGroupChannel: opts?.agentGroupChannel,
+				requesterRunId: opts?.requesterRunId
+			}, requestOwners), parentExecutionIdentityToken));
+			recordAcceptedSessionSpawn(result, result.context, collect);
+			return spawnResult(result);
+		}))
+	};
+	return opts?.workerPlacement ? tool : bindCollectorSpawnTool(tool, parameters.properties, opts?.signal);
+}
+
+export { createSessionsSendTool as a, PRESENCE_QUERY_TIMEOUT_MS as c, SessionPortalToolSchema as i, createAvailablePortalTools as n, PlacedSessionsSendSchema as o, formatPortalResult as r, createPresenceTool as s, createSessionsSpawnTool as t };

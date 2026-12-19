@@ -1,0 +1,146 @@
+import { r as truncateUtf16Safe } from "./utf16-slice-DA3Mllbx.mjs";
+import { n as normalizeMessageChannel } from "./message-channel-core-VKEeJ2wM.mjs";
+import { t as isDeliverableMessageChannel } from "./message-channel-normalize-DhNiAvNf.mjs";
+import { n as SILENT_REPLY_TOKEN } from "./tokens-DD0Y_anD.mjs";
+import "./message-channel-BEGqjmZ5.mjs";
+import { i as wrapPromptDataBlock } from "./sanitize-for-prompt-GZ5QiadE.mjs";
+import { n as buildSubagentPrivateCompletionInstruction, t as SUBAGENT_COMPLETION_OUTCOME_INSTRUCTION } from "./subagent-completion-instructions-CysxpGMT.mjs";
+import { l as isSubagentObligationRetired } from "./subagent-requester-settle-identity-CTi-2Jp7.mjs";
+import { x as getSubagentTerminalReplySummary } from "./subagent-registry-memory-tF2_TGru.mjs";
+import { u as resumeParkedGoal } from "./goal-continuation-BzaS_RDm.mjs";
+import { I as isSameSubagentRun, L as isSameSubagentRunOwner, d as isSubagentDeliveryClosed } from "./subagent-delivery-state-plHHKBy8.mjs";
+import { t as finalizeRequesterFinalAttachment } from "./requester-final-attachment-DbxrR1fO.mjs";
+
+//#region src/agents/subagents/announce/subagent-announce.requester-settle-state.ts
+function needsRequesterSettleFindings(entry) {
+	return entry.delivery?.status !== "delivered";
+}
+function createRequesterSettleBatchCompletion(params) {
+	return async (batch, state, delivery, requesterSessionId, wakeRunId) => {
+		await params.completeBatch(batch, state.rearmGeneration, delivery, async () => {
+			finalizeRequesterFinalAttachment({
+				requesterAgentId: params.requesterAgentId,
+				requesterSessionKey: params.requesterSessionKey,
+				requesterSessionId,
+				batchRunIds: batch.map((entry) => entry.runId).toSorted(),
+				rearmGeneration: state.rearmGeneration,
+				requesterYieldBatch: state.requesterYieldBatch,
+				pause: params.pause,
+				delivered: delivery?.delivered,
+				finalAssistantVisibleText: delivery?.finalAssistantVisibleText
+			});
+			if (params.pause || !delivery?.delivered) return;
+			if (wakeRunId) {
+				await resumeParkedGoal(params.requesterSessionKey, wakeRunId);
+				return;
+			}
+			await resumeParkedGoal(params.requesterSessionKey, batch.flatMap((entry) => {
+				const receipt = entry.delivery?.requesterDelivery;
+				return receipt?.state === "consumed" && receipt.runId ? [receipt.runId] : [];
+			}));
+		});
+	};
+}
+function waitForRequesterDescendants(facts, frozen, onPending) {
+	const active = !frozen || facts.active > 0;
+	if (!facts.unsettled || !active && (facts.deliveryWaitUntil ?? 0) <= Date.now()) return false;
+	onPending?.(active ? void 0 : facts.deliveryWaitUntil);
+	return true;
+}
+function readSharedBatchState(batch) {
+	const states = batch.map((entry) => entry.requesterSettleWake).filter((state) => Boolean(state));
+	const source = states.find((state) => state.status === "dispatching") ?? states[0];
+	return {
+		status: source?.status ?? "pending",
+		attemptCount: Math.max(0, ...states.map((state) => state.attemptCount ?? 0)),
+		...source?.privateInput ? { privateInput: source.privateInput } : {},
+		...source?.nextAttemptAt !== void 0 ? { nextAttemptAt: source.nextAttemptAt } : {},
+		...source?.lastError !== void 0 ? { lastError: source.lastError } : {},
+		...source?.progressOperationId ? { progressOperationId: source.progressOperationId } : {},
+		...source?.pauseNotice ? { pauseNotice: source.pauseNotice } : {},
+		...source?.batchRunIds ? { batchRunIds: [...source.batchRunIds] } : {},
+		...source?.requesterRunId ? { requesterRunId: source.requesterRunId } : {},
+		...states.some((state) => state.requesterYieldBatch === true) ? { requesterYieldBatch: true } : {},
+		...states.some((state) => state.afterRequesterYield === true) ? { afterRequesterYield: true } : {},
+		...source?.yieldedFinalDeliverable === true ? { yieldedFinalDeliverable: true } : {},
+		...source?.rearmGeneration !== void 0 ? { rearmGeneration: source.rearmGeneration } : {}
+	};
+}
+function isRequesterSettleDeliveryClosed(params) {
+	const { requesterRun, currentRequester, currentRuns } = params;
+	const currentBatch = params.batch.map((entry) => currentRuns.find((current) => isSameSubagentRunOwner(current, entry)) ?? entry);
+	return isSubagentDeliveryClosed(requesterRun) || isSubagentDeliveryClosed(currentRequester) || !params.requesterYieldBatch && currentBatch.every(isSubagentObligationRetired);
+}
+function captureRequesterRunOwner(requesterRun) {
+	const requesterTaskRunId = requesterRun?.taskRunId ?? requesterRun?.runId;
+	return (currentRequester, continuationRunId) => {
+		if (!currentRequester || !requesterRun) return !currentRequester && !requesterRun;
+		if (isSameSubagentRun(currentRequester, requesterRun)) return isSameSubagentRunOwner(currentRequester, requesterRun);
+		return currentRequester.runId === continuationRunId && currentRequester.taskRunId === requesterTaskRunId && currentRequester.requesterSessionKey === requesterRun.requesterSessionKey && currentRequester.requesterAgentId === requesterRun.requesterAgentId;
+	};
+}
+function resolveRequesterSettlePolicy(completionRows, requesterYielded, state) {
+	const privateRows = completionRows.filter((entry) => entry.completionTarget === "parent");
+	const hasPrivateRows = privateRows.length > 0;
+	const yieldedFinalDeliverable = hasPrivateRows && requesterYielded && state.yieldedFinalDeliverable === true;
+	const parentOnly = hasPrivateRows && !yieldedFinalDeliverable;
+	const requesterBinding = parentOnly ? { completionTarget: "parent" } : {};
+	const admissionMarker = yieldedFinalDeliverable ? { yieldedFinalDeliverable: true } : {};
+	return {
+		privateRows,
+		requireVisibleReply: requesterYielded && !hasPrivateRows && completionRows.some(needsRequesterSettleFindings),
+		parentOnly,
+		requesterBinding,
+		admissionMarker
+	};
+}
+
+//#region src/agents/subagents/announce/subagent-announce.requester-settle-message.ts
+const REQUESTER_SETTLE_WAKE_ROUTE_NOTICE_MAX_CHARS = 1024;
+const ROUTE_NOTICE_TRUNCATION = "\n[model-route changes truncated]";
+const PENDING_ROSTER_MAX = 5;
+function buildRequesterSettleWakeMessage(params) {
+	const child = params.children.length === 1 ? params.children[0] : void 0;
+	const pauseNotice = child?.pauseReason === "sessions_yield" ? child.requesterSettleWake?.pauseNotice : void 0;
+	if (child && pauseNotice) return [
+		"[Subagent Context] A child is paused awaiting a continuation; this is not a completion.",
+		JSON.stringify({
+			state: "paused",
+			childSessionKey: child.childSessionKey,
+			runId: child.runId,
+			label: child.label ?? null
+		}),
+		`The child will resume only through sessions_send to ${child.childSessionKey}. Do not wait for its completion without sending the needed continuation.`,
+		wrapPromptDataBlock({
+			label: "Acknowledgment",
+			text: pauseNotice.acknowledgment
+		})
+	].join("\n");
+	const deliveredChildren = params.children.filter((entry) => !needsRequesterSettleFindings(entry));
+	const routeNotices = [...new Set(params.children.flatMap((entry) => {
+		const reply = getSubagentTerminalReplySummary(entry);
+		return needsRequesterSettleFindings(entry) && reply?.disposition === "visible" && reply.modelRouteChange ? [reply.modelRouteChange] : [];
+	}))].toSorted().join("\n");
+	const modelRouteChange = routeNotices.length > REQUESTER_SETTLE_WAKE_ROUTE_NOTICE_MAX_CHARS ? `${truncateUtf16Safe(routeNotices, 992)}${ROUTE_NOTICE_TRUNCATION}` : routeNotices;
+	const completionChannel = normalizeMessageChannel(params.completionChannel);
+	const pending = params.pendingMembers ?? [];
+	const pendingNames = pending.slice(0, PENDING_ROSTER_MAX).map((member) => truncateUtf16Safe(member.label?.trim() || member.taskName?.trim() || member.runId, 80)).concat(pending.length > PENDING_ROSTER_MAX ? [`${pending.length - PENDING_ROSTER_MAX} more`] : []);
+	return [
+		...pending.length ? [`[Subagent Context] These results are ready, but ${pending.length} other subagent(s) from this batch are still working: ${pendingNames.join("; ")}. Each remaining result arrives later as its own completion. If the request needs those results before you answer, call sessions_yield to wait for them; otherwise act on the ready results now without reporting the batch as finished.`, ...params.requesterIsSubagent ? [] : [`[Subagent Context] If nothing needs the user's attention before the remaining results arrive, reply with exactly ${SILENT_REPLY_TOKEN}: this turn ends quietly and each remaining result wakes this session again.`]] : [params.descendantsUnsettled ? "[Subagent Context] Every subagent in this batch has ended, but a descendant result below it was still undelivered when waiting stopped; a child that later receives it may report again in a separate completion." : describeSettledBatch(params.children), "[Subagent Context] Do not keep waiting or call sessions_yield again for this batch; no further completion events will arrive for it. Other batches may still be running."],
+		...params.parentOnly ? [] : [`[Subagent Context] ${SUBAGENT_COMPLETION_OUTCOME_INSTRUCTION}`],
+		params.parentOnly ? `[Subagent Context] ${buildSubagentPrivateCompletionInstruction(params.requesterOrigin)}` : params.yieldedFinalDeliverable ? "[Subagent Context] Child results are internal input, not a message from the user. Write your answer to the user of the original conversation, addressed to them directly, under that conversation's normal reply rules: if replies there must go through the message tool, send your answer with it. Continue any unfinished work, and avoid repeating an update already delivered." : params.requireVisibleReply ? "[Subagent Context] Child completion delivery is internal; the original user request still requires your visible final answer only after the requested outcome is complete or genuinely blocked." : "[Subagent Context] Review the settled results and continue any unfinished work. Avoid repeating a consolidated final answer that was already delivered.",
+		...modelRouteChange ? [modelRouteChange, !completionChannel || !isDeliverableMessageChannel(completionChannel) ? "[Subagent Context] Preserve this runtime-authored model-route change notice in your final answer." : "[Subagent Context] Keep this runtime-authored model-route change notice internal on this shared surface."] : [],
+		"",
+		...deliveredChildren.length ? [`Already delivered child results (not repeated): ${deliveredChildren.map((entry) => entry.runId).toSorted().join(", ")}.`] : [],
+		params.findings ?? "(each child result was announced individually in earlier completion events)"
+	].join("\n");
+}
+function describeChildrenEndedWithoutResult(labels) {
+	return `ended without a result: ${labels.length} stopped, killed, or deleted before finishing (${labels.join("; ")})`;
+}
+function describeSettledBatch(children) {
+	if (children.length === 0 || !children.every(isSubagentObligationRetired)) return "[Subagent Context] Every subagent in this batch has now settled, including its descendants.";
+	return `[Subagent Context] Every child in this batch ${describeChildrenEndedWithoutResult(children.map((child) => child.label?.trim() || child.taskName?.trim() || child.task.trim() || child.runId))}.`;
+}
+
+export { isRequesterSettleDeliveryClosed as a, resolveRequesterSettlePolicy as c, createRequesterSettleBatchCompletion as i, waitForRequesterDescendants as l, describeChildrenEndedWithoutResult as n, needsRequesterSettleFindings as o, captureRequesterRunOwner as r, readSharedBatchState as s, buildRequesterSettleWakeMessage as t };

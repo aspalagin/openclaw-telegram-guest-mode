@@ -1,0 +1,1790 @@
+import { t as isAcpRuntimeSpawnAvailable } from "./availability-Bn12kb0S.mjs";
+import { n as isExecutionIdentityCollectionEnabled } from "./audit-config-Dqz9Raz7.mjs";
+import { c as resolveUserPath } from "./home-dir-ltr4HQmy.mjs";
+import { c as composeSessionSourceAssertion, h as sessionEntryCommitGuardOptions } from "./session-source-authority-CmRIFlfv.mjs";
+import { g as withExecRequestOwners, p as readExecRequestOwners } from "./exec-request-context-DXS3vpCU.mjs";
+import { t as sanitizeForLog } from "./ansi-strip-7WvYcapt.mjs";
+import { c as listRegisteredPluginAgentPromptGuidance } from "./command-registration-D0XyaCzZ.mjs";
+import "./gateway-request-scope-BJNG8XkF.mjs";
+import { l as normalizeDeliveryContext, o as mergeDeliveryContext, r as hasDeliveryTargetFields, u as normalizeSessionDeliveryState } from "./delivery-context.shared-GZ1jFSPQ.mjs";
+import { n as normalizeAgentId, t as isValidAgentId } from "./agent-id-Cby_zQq2.mjs";
+import { r as isIncognitoSessionKey } from "./session-key-CMUbHQhD.mjs";
+import { o as runWithAgentToolSourceExecutionScope } from "./agent-tool-source-execution-guard-B2VioFvL.mjs";
+import { i as getCanonicalGatewayContextResolver } from "./gateway-context-binding-C00ARCjE.mjs";
+import { i as listAgentIds } from "./agent-roster-Bm2RLiVb.mjs";
+import { c as resolveIncognitoOpenClawAgentSqlitePath } from "./openclaw-agent-db.paths-DNJfHmsD.mjs";
+import { D as inheritedToolAllowPatch, O as inheritedToolDenyPatch, f as captureDelegatedToolPolicyAssertion, p as prepareNativeDelegatedToolPolicy } from "./subagent-capabilities-CMB5Q5fT.mjs";
+import { a as runSpawnPipeline, n as resolveSubagentModelAndThinkingPlan, o as summarizeSpawnError, t as resolveConfiguredSubagentRunTimeoutSeconds } from "./subagent-spawn-plan-SRPlO1Vn.mjs";
+import { h as withGatewayToolOperatorContinuation, t as captureGatewayForkRequester } from "./gateway-caller-context-DweTcw3g.mjs";
+import { f as cleanupMaterializedSubagentAttachments } from "./subagent-registry-helpers-CvreVixs.mjs";
+import { h as readRuntimeConfig } from "./runtime-snapshot-DiEq4MFk.mjs";
+import { b as activateSwarmRun, j as reserveSwarmRun, w as holdQueuedSwarmRun } from "./subagent-run-liveness-Cq6KVAIi.mjs";
+import { n as readParentExecutionIdentity, t as resolveParticipationSpawnError } from "./subagent-spawn-participation-CUw8RLRi.mjs";
+import { r as emitSessionLifecycleEvent } from "./session-lifecycle-events-CZpDpnRi.mjs";
+import { t as materializeSubagentAttachments } from "./subagent-attachments-CSpdtm-B.mjs";
+import { l as normalizeOptionalString, u as normalizeOptionalStringifiedId } from "./string-coerce-CpTFcSwY.mjs";
+import { a as inheritSessionCreationPolicy, i as buildSessionCreationStamp, n as attributeDelegatedSessionCreator, o as inheritSessionGitContributorProfileIds } from "./session-entry-provenance-DA0Pj7VB.mjs";
+import { u as resolveRunProjectRequester } from "./project-access-BvdNA8e7.mjs";
+import "./session-key-Br_jHJbo.mjs";
+import "./utils-BDw7QQC0.mjs";
+import { S as resolveSessionAgentId, i as resolveAgentConfig, o as resolveAgentDir } from "./agent-scope-config-DfKcTXHF.mjs";
+import { r as resolveRunEntryCliRuntime } from "./run-entry-runtime-5fa0U6GI.mjs";
+import { c as reserveChildAdmissionSlot, n as mintSpawnSessionKey, o as resolveSpawnMode, r as prepareSpawnThreadBinding, s as resolveSpawnSandboxError, t as createSpawnAdmission } from "./spawn-plan-DqKxzvwL.mjs";
+import { n as getGlobalHookRunner } from "./hook-runner-global-DDqtnB0F.mjs";
+import { n as resolveRequesterOriginForChild, r as resolveSpawnRequesterConversationTarget } from "./spawn-requester-origin-DXLwCWD_.mjs";
+import { i as resolveSpawnedWorkspaceInheritance, n as normalizeSpawnedRunMetadata, t as mapToolContextToSpawnedRunMetadata } from "./spawned-context-v8ogcBcz.mjs";
+import { i as resolveSpawnBillingRoute, n as resolveRequesterPreferences, r as resolveSubagentCyberAccessProgram, t as resolveRequesterFastMode } from "./subagent-spawn-requester-prefs-DAF0mQNd.mjs";
+import "./subagent-spawn.runtime.js";
+import { a as listSessionBindingsBySessionAsync, t as getSessionBindingService } from "./session-binding-service-CYp6ye_y.mjs";
+import { a as terminateAcceptedCollectorRun, i as cleanupProvisionalSession, n as captureSubagentSessionCleanupIdentity, o as terminateFailedRegistrationRun, r as cleanupFailedSpawnBeforeAgentStart, t as bindSubagentSpawnCleanup } from "./subagent-spawn-cleanup-coWWxWds.mjs";
+import { i as hasRetainedPluginRuntimeCloseError } from "./runtime-close-error-BP8hpaFp.mjs";
+import { E as runWithGatewayIndependentRootWorkContinuation, t as GatewayDrainingError, w as runWithGatewayDetachedWorkContinuation } from "./gateway-work-admission-DQWJRZB3.mjs";
+import { o as getAsyncWorkSignal } from "./async-work-scope-DKBLkjO-.mjs";
+import { o as resolveSandboxRuntimeStatus, s as resolveSandboxRuntimeStatusAsync } from "./runtime-status-D9k3E0oU.mjs";
+import { t as createDeferredCore } from "./deferred-QsZCoVH-.mjs";
+import { M as startQueuedSubagentRun, c as completeCollectorLaunchCleanup, h as listSwarmRunsForGroup, k as settleFailedQueuedSubagentLaunch } from "./subagent-registry-CnIXZwf8.mjs";
+import { a as readGatewayRunId, i as captureSubagentSpawnGatewayContext, n as callNativeSubagentGateway, o as resolveSubagentAgentGatewayTimeoutMs, t as bindSubagentSpawnOperatorAuthority } from "./subagent-spawn-gateway-QpP-C_lO.mjs";
+import { _ as finiteSecondsToTimerSafeMilliseconds } from "./number-coercion-B3CfI447.mjs";
+import { r as resolveGatewaySessionStoreTargetInWorker } from "./session-utils-store-worker-Mc69oRZ9.mjs";
+import { o as resolveContextEngine } from "./registry-zfNNGhWi.mjs";
+import "./ansi-DQepAd6t.mjs";
+import { c as resolveThreadBindingSpawnPolicy } from "./thread-bindings-policy-BCYaj_Y9.mjs";
+import { i as rememberCliForkRequester } from "./cli-fork-requester-BQ-YfMdi.mjs";
+import { r as withSubagentGatewayExecutionIdentity, t as buildSubagentExecutionSessionSpawnContext } from "./subagent-spawn-execution-identity-CmthRZ_o.mjs";
+import { d as resolveSessionStorePathCore } from "./paths-CI_y6XoC.mjs";
+import { t as AGENT_LANE_SUBAGENT } from "./lanes-tRD-rSIg.mjs";
+import { t as registerLegacyContextEngine } from "./init-Bfg44BIG.mjs";
+import { t as recordSessionCreated } from "./session-created-C6ZLv2kP.mjs";
+import { n as waitForSessionParticipantRecording, t as recordSessionParticipantBestEffort } from "./session-participant-recording-C41fir3L.mjs";
+import { h as recordSubagentSpawned } from "./session-state-events-m-3v-lRI.mjs";
+import { a as deriveGatewayOperatorAuthorityForDelegation } from "./operator-run-authority-83SzN6Ls.mjs";
+import "./agent-scope-CSkFKJAN.mjs";
+import { a as validateName } from "./name-DoFbwuLx.mjs";
+import { _ as prepareSubagentSessionListReadCache } from "./subagent-registry-state-OzYlR_KN.mjs";
+import { t as forkSessionEntryFromParent } from "./session-fork-sZ1gXxej.mjs";
+import { t as resolveSwarmConfig } from "./swarm-config-Cpe2gqrX.mjs";
+import { t as hasInProcessGatewayContext } from "./server-plugins-node-runtime-CmqI4zNu.mjs";
+import { t as validateStructuredOutputSchema } from "./swarm-output-schema-NznCxlDD.mjs";
+import { n as getSubagentDepthFromSessionStoreInWorker } from "./subagent-depth-W11Ye6rw.mjs";
+import { r as createSubagentSessionStore } from "./subagent-session-store-RpZ4iGhH.mjs";
+import { t as resolveSubagentSpawnOwnership } from "./subagent-spawn-ownership-BlWcULEf.mjs";
+import { n as SUBAGENT_SPAWN_MODES, r as normalizeSubagentTaskName, t as SUBAGENT_SPAWN_CONTEXT_MODES } from "./subagent-spawn.types-Adtiz9lg.mjs";
+import { t as acquireSessionActorStorage } from "./session-actor-storage-acquisition-D-2FCEjY.mjs";
+import { o as runWithSessionActorStorage } from "./session-actor-storage-binding-B3Gv-Bqz.mjs";
+import { n as preparePhysicalSessionStorePath, o as resolveSessionStorePathForScope } from "./session-store-path-DP_tVuBr.mjs";
+import { t as buildDashboardSessionTitleSource } from "./dashboard-session-title-C67-LaNe.mjs";
+import { b as deriveTaskSessionTitle, d as upsertSessionEntryCore } from "./session-accessor.sqlite-entry-DSpjLrcz.mjs";
+import { r as captureQueuedOperatorRecoverySource } from "./operator-run-recovery-source-BpVn0816.mjs";
+import { r as resolveAgentSessionGroup, t as normalizeTrustedGroupMetadata } from "./agent-subagent-registration-BDpyiVlr.mjs";
+import { _ as isSessionVisibilityAllowed } from "./session-sharing-policy-Bbpd1Il6.mjs";
+import { i as resolveSessionProjectRoot, r as prepareSessionWorktreeCreation } from "./session-worktree-preparation-C7xpytBm.mjs";
+import { et as captureSessionTarget } from "./session-controller.state-jzOaTEyU.mjs";
+import "./openclaw-agent-db-D2AXR6xy.mjs";
+import { a as getSessionToolUsageRanking } from "./session-prompt-state-CZAs5L_N.mjs";
+import { t as readSessionToolUsageRankingSnapshot } from "./session-tool-usage-snapshot-B3-W_7a-.mjs";
+import { t as captureSpawnParentLineage } from "./spawn-parent-lineage-podt_PaD.mjs";
+import { t as withSubagentSessionSource } from "./subagent-session-source-BXzY9OcN.mjs";
+import { h as deliveryContextFromConversation } from "./subagent-announce-obligation-Br1YiLt1.mjs";
+import { t as buildSpawnThreadBinding } from "./spawn-thread-binding-CoB8Nng2.mjs";
+import { t as buildSubagentSpawnEnvelope } from "./subagent-system-prompt-sy3tBxNb.mjs";
+import crypto, { randomUUID } from "node:crypto";
+
+//#region src/agents/subagents/spawn/subagent-spawn-contract.ts
+function rejectSubagentSpawnRequest(status, error) {
+	return {
+		ok: false,
+		result: {
+			status,
+			error
+		}
+	};
+}
+function buildSubagentSpawnFailureResult(params) {
+	const { phase, error, runId } = params.failure;
+	const message = error instanceof Error ? error.message : typeof error === "string" ? error : "error";
+	const spawnStatus = error && typeof error === "object" && "spawnStatus" in error ? error.spawnStatus : void 0;
+	return {
+		status: spawnStatus === "forbidden" ? "forbidden" : "error",
+		error: [phase === "register" && spawnStatus !== "forbidden" ? `Failed to register subagent run: ${message}` : message, params.acceptedRunCleanupError].filter(Boolean).join(" "),
+		childSessionKey: params.childSessionKey,
+		...phase === "initialize" ? {} : { runId: runId ?? params.childIdem }
+	};
+}
+
+//#region src/agents/subagents/spawn/subagent-spawn-child-plan.ts
+async function resolveSubagentChildPlan(params) {
+	const requestedCwd = normalizeOptionalString(params.request.cwd);
+	const senderRestricted = params.ctx.inheritedToolPolicySource === "sender";
+	const participationRoot = params.operatorAuthority?.participationCeiling?.source?.root;
+	const requesterRoot = participationRoot ?? params.ctx.sessionPermissionPolicy?.root ?? params.ctx.workspaceDir;
+	if (senderRestricted && (params.request.worktree || params.request.projectId || requestedCwd && (!requesterRoot || resolveUserPath(requestedCwd) !== resolveUserPath(requesterRoot)))) return rejectSubagentSpawnRequest("forbidden", "This sender's helpers must keep the requester's workspace and session root. Omit cwd, projectId, and worktree.");
+	const toolSpawnMetadata = mapToolContextToSpawnedRunMetadata(params.ctx);
+	const inheritedWorkspaceDir = params.targetAgentId !== params.requesterAgentId ? void 0 : toolSpawnMetadata.workspaceDir;
+	const spawnedWorkspaceDir = resolveSpawnedWorkspaceInheritance({
+		config: params.cfg,
+		targetAgentId: params.targetAgentId,
+		explicitWorkspaceDir: participationRoot ?? inheritedWorkspaceDir
+	});
+	const requesterConversation = resolveSpawnRequesterConversationTarget(params.ctx);
+	const requesterOrigin = normalizeDeliveryContext({
+		channel: params.ctx.agentChannel,
+		accountId: params.ctx.agentAccountId,
+		...requesterConversation
+	});
+	const childSessionOrigin = resolveRequesterOriginForChild({
+		cfg: params.cfg,
+		targetAgentId: params.targetAgentId,
+		requesterAgentId: params.requesterAgentId,
+		requesterChannel: params.ctx.agentChannel,
+		requesterAccountId: params.ctx.agentAccountId,
+		requesterTo: requesterConversation.to,
+		requesterThreadId: requesterConversation.threadId,
+		requesterGroupSpace: params.ctx.agentGroupSpace,
+		requesterMemberRoleIds: params.ctx.agentMemberRoleIds
+	});
+	const incognito = isIncognitoSessionKey(params.requesterInternalKey);
+	const mintedChildSessionKey = mintSpawnSessionKey({
+		targetAgentId: params.targetAgentId,
+		backend: "subagent"
+	});
+	const childSessionKey = incognito ? mintedChildSessionKey.replace(":subagent:", ":subagent:incognito-") : mintedChildSessionKey;
+	const requesterRuntime = await resolveSandboxRuntimeStatusAsync({
+		cfg: params.cfg,
+		sessionKey: params.requesterInternalKey,
+		agentId: params.requesterAgentId,
+		preparedSessionEntry: params.requesterEntry ?? null
+	});
+	const creationPolicy = inheritSessionCreationPolicy({
+		sandbox: requesterRuntime.sandboxRequired ? "required" : void 0,
+		createdActor: requesterRuntime.createdActor
+	}, {
+		type: "agent",
+		id: params.requesterAgentId
+	});
+	creationPolicy.actor = attributeDelegatedSessionCreator(creationPolicy.actor, params.spawnedBy?.profileId, params.requesterAgentId);
+	const childRuntimeSandboxed = creationPolicy.sandbox === "required" || resolveSandboxRuntimeStatus({
+		cfg: params.cfg,
+		sessionKey: childSessionKey,
+		preparedSessionEntry: null
+	}).sandboxed;
+	const childCwd = requestedCwd ?? ((senderRestricted || participationRoot) && !childRuntimeSandboxed ? requesterRoot : void 0);
+	const spawnedCwd = childCwd ? resolveUserPath(childCwd) : void 0;
+	const sandboxError = resolveSpawnSandboxError({
+		backend: "subagent",
+		requesterSandboxed: params.requesterSandboxed === true || requesterRuntime.sandboxed,
+		childSandboxed: childRuntimeSandboxed,
+		sandbox: params.sandboxMode
+	});
+	if (sandboxError) return rejectSubagentSpawnRequest("forbidden", sandboxError);
+	const spawnedWorkspaceCwd = spawnedWorkspaceDir ? resolveUserPath(spawnedWorkspaceDir) : void 0;
+	if (childRuntimeSandboxed && spawnedCwd && spawnedCwd !== spawnedWorkspaceCwd) return rejectSubagentSpawnRequest("forbidden", "cwd override is not supported for sandboxed subagent runs; omit cwd or use the target agent workspace as cwd");
+	const targetAgentDir = resolveAgentDir(params.cfg, params.targetAgentId);
+	const requesterAgentConfig = resolveAgentConfig(params.cfg, params.requesterAgentId);
+	const targetAgentConfig = resolveAgentConfig(params.cfg, params.targetAgentId);
+	const requesterThinkingExplicit = params.ctx.requesterThinkingExplicit;
+	const requesterPreferences = params.ctx.requesterThinkingLevel === void 0 || params.targetAgentId === params.requesterAgentId && !params.ctx.requesterModel ? resolveRequesterPreferences(params) : void 0;
+	params.ctx.assertActive?.();
+	const callerThinkingRaw = params.ctx.requesterThinkingLevel ?? requesterPreferences?.thinkingLevel;
+	const callerThinkingExplicit = params.ctx.requesterThinkingLevel !== void 0 ? requesterThinkingExplicit : requesterPreferences?.thinkingExplicit;
+	const modelPlan = await resolveSubagentModelAndThinkingPlan({
+		cfg: params.cfg,
+		targetAgentId: params.targetAgentId,
+		requesterAgentConfig,
+		targetAgentConfig,
+		modelOverride: params.request.model,
+		thinkingOverrideRaw: params.request.thinking,
+		callerThinkingRaw,
+		callerThinkingExplicit,
+		inheritedModel: params.targetAgentId === params.requesterAgentId ? params.ctx.requesterModel ?? requesterPreferences?.model : void 0,
+		fastMode: params.request.fastMode,
+		cyberAccessProgram: params.request.cyberAccessProgram,
+		workspaceDir: spawnedWorkspaceDir,
+		requiresTools: params.request.outputSchema !== void 0
+	});
+	params.ctx.assertActive?.();
+	if (modelPlan.status === "error") return {
+		ok: false,
+		result: {
+			status: "error",
+			error: modelPlan.error,
+			...params.request.outputSchema ? { childSessionKey } : {}
+		}
+	};
+	const { resolvedModel } = modelPlan;
+	if (childRuntimeSandboxed || params.operatorAuthority?.participationCeiling) {
+		const { useCliExecution, cliExecutionProvider } = resolveRunEntryCliRuntime({
+			config: params.cfg,
+			provider: modelPlan.modelRef.provider,
+			model: modelPlan.modelRef.model,
+			agentId: params.targetAgentId,
+			authProfileId: modelPlan.initialSessionPatch.authProfileOverride
+		});
+		if (useCliExecution) return rejectSubagentSpawnRequest("forbidden", params.operatorAuthority?.participationCeiling ? "Participating helpers require the OpenClaw runtime; host-executed CLI models are unavailable." : `This spawn targets a sandboxed child, but model "${resolvedModel}" runs on host-executed CLI backend "${cliExecutionProvider}" and cannot honor the sandbox. Choose a sandbox-compatible (embedded/API) model for the child, or change the agent's sandbox policy explicitly.`);
+	}
+	if (params.swarmEnabled && params.request.fastMode === void 0) {
+		const fastMode = resolveRequesterFastMode({
+			...params,
+			requesterModel: params.ctx.requesterModel,
+			childModel: resolvedModel
+		});
+		if (fastMode !== void 0) modelPlan.initialSessionPatch.fastMode = fastMode;
+	}
+	const cyberAccessProgram = resolveSubagentCyberAccessProgram({
+		...params,
+		requested: params.request.cyberAccessProgram,
+		requesterModel: params.ctx.requesterModel,
+		childModel: resolvedModel
+	});
+	if (cyberAccessProgram !== void 0) modelPlan.initialSessionPatch.cyberAccessProgram = cyberAccessProgram;
+	const resolvedModelMetadata = {
+		resolvedModel,
+		resolvedProvider: modelPlan.modelRef.provider
+	};
+	const billingRoute = await resolveSpawnBillingRoute({
+		cfg: params.cfg,
+		agentId: params.targetAgentId,
+		workspaceDir: spawnedWorkspaceDir,
+		provider: modelPlan.modelRef.provider,
+		model: modelPlan.modelRef.model,
+		authProfileId: modelPlan.initialSessionPatch.authProfileOverride
+	});
+	params.ctx.assertActive?.();
+	if (params.operatorAuthority?.participationCeiling && billingRoute.resolvedRuntime !== "openclaw") return rejectSubagentSpawnRequest("forbidden", "Participating helpers require the OpenClaw runtime. Select an OpenClaw model for the child.");
+	const launchAuthorization = params.request.model?.trim() ? { modelOverride: modelPlan.modelRef } : void 0;
+	return {
+		ok: true,
+		resolved: {
+			spawnedCwd,
+			toolSpawnMetadata,
+			spawnedWorkspaceDir,
+			requesterOrigin,
+			childSessionOrigin,
+			firstAdmission: params.request.context === "isolated" && !incognito && !params.request.collect && !params.request.thread && params.requesterAgentId === params.targetAgentId ? {
+				delivery: childSessionOrigin,
+				group: toolSpawnMetadata
+			} : void 0,
+			incognito,
+			childSessionKey,
+			childRuntimeSandboxed,
+			creationPolicy,
+			targetAgentDir,
+			projectRequester: resolveRunProjectRequester(params.cfg, params.spawnedBy ?? {}),
+			modelPlan,
+			launchAuthorization,
+			resolvedModelMetadata,
+			acceptedModelFields: {
+				...resolvedModelMetadata,
+				...billingRoute,
+				modelApplied: modelPlan.modelApplied || void 0,
+				cyberAccessProgram
+			}
+		}
+	};
+}
+
+//#region src/agents/subagents/spawn/subagent-spawn-collector.ts
+function createCollectorPreparationHold(params) {
+	const { reservation } = params;
+	const removal = reservation ? createDeferredCore() : void 0;
+	if (reservation && removal) reservation.bindPreparation({
+		onRemoved: removal.promise,
+		lifecycleOwner: params.gatewayContextResolver ? getCanonicalGatewayContextResolver(params.gatewayContextResolver) : void 0
+	});
+	let handedOff = false;
+	let releaseAuthority;
+	const release = () => {
+		const retained = releaseAuthority;
+		releaseAuthority = void 0;
+		retained?.();
+	};
+	return {
+		retainAuthority: (retained) => {
+			releaseAuthority = retained;
+		},
+		releaseAuthority: release,
+		prepared(preparation, isCurrent) {
+			if (!removal) return;
+			handedOff = true;
+			removal.resolve(async (reason) => {
+				try {
+					if (reason === "shutdown" || !isCurrent()) await preparation?.dispose();
+					else await preparation?.rollback();
+				} finally {
+					release();
+				}
+			});
+		},
+		finish() {
+			if (!handedOff) {
+				release();
+				removal?.resolve(void 0);
+			}
+		}
+	};
+}
+function createCollectorLaunchCallbacks(params) {
+	const { childRunId, childSessionKey, gatewayContextResolver, registrationScope, preparation, provisionalSessionIdentity } = params;
+	const canLaunchQueuedRegistration = registrationScope?.canLaunch;
+	const canCleanupCreatedSession = params.cleanupOwner?.isCurrent ?? registrationScope?.canCleanupSession;
+	const callCleanupGateway = params.cleanupOwner?.callGateway;
+	let releaseOperatorAuthority = params.releaseOperatorAuthority;
+	const releaseAuthority = () => {
+		const release = releaseOperatorAuthority;
+		releaseOperatorAuthority = void 0;
+		release?.();
+	};
+	let launchTerminationConfirmed = false;
+	let pendingLaunchTermination;
+	let dispatchAttempted = false;
+	let launchRegistered = false;
+	const startOnce = async () => {
+		await runWithGatewayIndependentRootWorkContinuation(async () => {
+			for (let claim = registrationScope?.waitForClaim(); claim; claim = registrationScope?.waitForClaim()) await claim;
+			const assertLaunchCurrent = () => {
+				if (canLaunchQueuedRegistration?.() === false) throw new Error("Collector registration no longer owns this launch");
+			};
+			assertLaunchCurrent();
+			dispatchAttempted = true;
+			const launch = await params.launchChildRun(assertLaunchCurrent);
+			const gatewayRunId = readGatewayRunId(launch.response) ?? childRunId;
+			if (registrationScope?.canAcceptLaunch() === false) {
+				await terminateAcceptedCollectorRun({
+					childSessionKey,
+					gatewayRunId,
+					...provisionalSessionIdentity,
+					isCurrent: canCleanupCreatedSession,
+					...callCleanupGateway ? { callGateway: callCleanupGateway } : {},
+					sessionCleanup: "preserve"
+				});
+				launchTerminationConfirmed = true;
+				throw new Error("Collector registration changed during launch");
+			}
+			params.recordParticipant();
+			try {
+				if (!(gatewayContextResolver ? await startQueuedSubagentRun(childRunId, gatewayRunId, void 0, gatewayContextResolver) : await startQueuedSubagentRun(childRunId, gatewayRunId))) throw new Error("collector registry row could not transition from queued to running");
+				launchRegistered = true;
+			} catch (error) {
+				pendingLaunchTermination = gatewayRunId;
+				throw error;
+			}
+			await params.emitSpawnLifecycleHooks(gatewayRunId);
+		}, "subagents:spawn");
+		await disposeFailedPreparation();
+		releaseAuthority();
+	};
+	const cleanupOnce = async () => await Promise.allSettled([Promise.resolve().then(() => preparation?.rollback()), params.cleanupFailedSpawn({
+		waitForSessionDeletion: !launchTerminationConfirmed,
+		waitForCleanup: () => registrationScope?.waitForClaim() ?? registrationScope?.waitForRetirementPublication()
+	})]);
+	let cleanupAttempt;
+	const cleanupSucceeded = ([contextRollback, sessionCleanup]) => contextRollback.status === "fulfilled" && sessionCleanup.status === "fulfilled" && sessionCleanup.value.attachmentsRemoved && sessionCleanup.value.sessionDeleted;
+	const publishCleanupCompletion = async (cleanup) => {
+		if (cleanupSucceeded(cleanup) && canCleanupCreatedSession?.() !== false) {
+			emitSessionLifecycleEvent({
+				sessionKey: childSessionKey,
+				reason: "delete",
+				parentSessionKey: params.requesterSessionKey
+			});
+			await completeCollectorLaunchCleanup(childRunId);
+		}
+	};
+	const disposeFailedPreparation = async () => {
+		try {
+			await preparation?.dispose();
+		} catch (error) {
+			if (hasRetainedPluginRuntimeCloseError(error)) throw error;
+		}
+	};
+	const settleLaunchFailure = async (error) => {
+		if (launchRegistered && hasRetainedPluginRuntimeCloseError(error)) throw error;
+		if (error instanceof GatewayDrainingError) return false;
+		const callerSignal = getAsyncWorkSignal();
+		if (!dispatchAttempted && callerSignal?.aborted) return false;
+		return await runWithGatewayDetachedWorkContinuation(async () => {
+			for (;;) {
+				if (!dispatchAttempted && callerSignal?.aborted) return false;
+				const claim = registrationScope?.waitForClaim();
+				if (!claim) break;
+				await claim;
+			}
+			for (let publication = registrationScope?.waitForRetirementPublication(); publication; publication = registrationScope?.waitForRetirementPublication()) await publication;
+			if (pendingLaunchTermination && !launchTerminationConfirmed) {
+				await terminateAcceptedCollectorRun({
+					childSessionKey,
+					gatewayRunId: pendingLaunchTermination,
+					...provisionalSessionIdentity,
+					isCurrent: canCleanupCreatedSession,
+					...callCleanupGateway ? { callGateway: callCleanupGateway } : {}
+				});
+				launchTerminationConfirmed = true;
+			}
+			const launchError = summarizeSpawnError(error);
+			const settleFailure = async () => {
+				if (registrationScope) {
+					await registrationScope.settleFailedLaunch(launchError);
+					return;
+				}
+				await settleFailedQueuedSubagentLaunch(childRunId, launchError);
+			};
+			if (!dispatchAttempted && registrationScope) await settleFailure();
+			const ownsSessionCleanup = canCleanupCreatedSession?.() !== false;
+			if (!ownsSessionCleanup) await disposeFailedPreparation();
+			const cleanup = ownsSessionCleanup ? await (cleanupAttempt ??= cleanupOnce()) : void 0;
+			if (dispatchAttempted || !registrationScope) await settleFailure();
+			const completedCleanup = cleanup ?? (cleanupAttempt && await cleanupAttempt);
+			if (completedCleanup) await publishCleanupCompletion(completedCleanup);
+			if (ownsSessionCleanup) await disposeFailedPreparation();
+			releaseAuthority();
+			return true;
+		}, "subagents:spawn-cleanup");
+	};
+	return {
+		signal: params.operatorAuthority?.signal,
+		start: startOnce,
+		onStartFailure: settleLaunchFailure,
+		onRemoved: async (reason) => {
+			try {
+				if (launchRegistered) await preparation?.dispose();
+				else if (reason === "cancelled" && params.operatorAuthority?.signal?.aborted) {
+					const [settlement] = await Promise.allSettled([settleLaunchFailure(params.operatorAuthority.signal.reason)]);
+					try {
+						await preparation?.dispose();
+					} catch (error) {
+						if (settlement.status === "rejected" && settlement.reason !== error) throw new AggregateError([settlement.reason, error], "Collector source revocation settlement and disposal failed", { cause: error });
+						throw error;
+					}
+					if (settlement.status === "rejected") throw settlement.reason;
+					if (!settlement.value) throw new Error("Collector source revocation settlement is pending");
+					const cleanup = cleanupAttempt && await cleanupAttempt;
+					if (!cleanup || !cleanupSucceeded(cleanup)) {
+						const failed = cleanup?.find((result) => result.status === "rejected");
+						if (failed) throw failed.reason;
+						throw new Error("Collector source revocation cleanup is incomplete");
+					}
+				} else if (canCleanupCreatedSession?.() === false) await preparation?.dispose();
+				else await preparation?.rollback();
+			} finally {
+				releaseAuthority();
+			}
+		}
+	};
+}
+
+//#region src/agents/subagents/spawn/subagent-spawn-context.ts
+async function prepareSubagentSessionContext(params) {
+	if (params.contextMode === "isolated") return {
+		status: "ok",
+		mode: "isolated"
+	};
+	try {
+		const childTarget = await resolveGatewaySessionStoreTargetInWorker({
+			cfg: params.cfg,
+			key: params.childSessionKey,
+			agentId: params.targetAgentId,
+			assertActive: params.assertActive
+		});
+		const parentTarget = await resolveGatewaySessionStoreTargetInWorker({
+			cfg: params.cfg,
+			key: params.requesterInternalKey,
+			agentId: params.requesterAgentId,
+			assertActive: params.assertActive
+		});
+		if (params.targetAgentId !== params.requesterAgentId) throw new Error("context=\"fork\" currently requires the same target agent as the requester; use context=\"isolated\" for cross-agent spawns.");
+		params.assertActive?.();
+		const requester = captureGatewayForkRequester(parentTarget.canonicalKey, params.requesterAgentId);
+		const forkedResult = await forkSessionEntryFromParent({
+			commitGuard: params.assertActive,
+			storePath: childTarget.readSource?.path ?? childTarget.storePath,
+			parentSessionKey: parentTarget.canonicalKey,
+			parentStoreKeys: parentTarget.storeKeys,
+			sessionKey: childTarget.canonicalKey,
+			sessionStoreKeys: childTarget.storeKeys,
+			agentId: params.requesterAgentId,
+			entryPatch: {
+				preserveVisibility: true,
+				forked: { forkRequesterUserEntryId: requester?.userEntryId }
+			}
+		});
+		if (forkedResult.status === "missing-parent") throw new Error("context=\"fork\" requested but the requester session transcript is not available.");
+		if (forkedResult.status === "failed" || forkedResult.status === "missing-entry") throw new Error("context=\"fork\" requested but OpenClaw could not fork the requester transcript.");
+		if (forkedResult.status === "skipped") {
+			const forkFallbackNote = forkedResult.decision?.status === "skip" ? forkedResult.decision.message : void 0;
+			if (!forkFallbackNote) throw new Error("context=\"fork\" requested but OpenClaw could not prepare forked context.");
+			return {
+				status: "ok",
+				mode: "isolated",
+				parentEntry: forkedResult.parentEntry,
+				childEntry: forkedResult.sessionEntry,
+				forkFallbackNote
+			};
+		}
+		rememberCliForkRequester(childTarget, forkedResult.sessionEntry, requester);
+		return {
+			status: "ok",
+			mode: "fork",
+			parentEntry: forkedResult.parentEntry,
+			childEntry: forkedResult.sessionEntry,
+			forked: forkedResult.fork
+		};
+	} catch (err) {
+		return {
+			status: "error",
+			error: summarizeSpawnError(err)
+		};
+	}
+}
+async function prepareContextEngineSubagentSpawn(params) {
+	let engine;
+	let disposal;
+	const dispose = () => disposal ??= (async () => {
+		try {
+			await engine?.dispose?.();
+		} catch (error) {
+			console.warn(`[context-engine] Failed subagent preparation cleanup: ${sanitizeForLog(String(error))}`);
+			throw error;
+		}
+	})();
+	try {
+		engine = await resolveContextEngine(params.cfg, { initialize: registerLegacyContextEngine });
+		params.assertActive?.();
+		const preparation = await engine.prepareSubagentSpawn?.({
+			parentSessionKey: params.requesterInternalKey,
+			childSessionKey: params.childSessionKey,
+			contextMode: params.context.mode,
+			parentSessionId: params.context.parentEntry?.sessionId,
+			parentSessionFile: params.requesterInternalKey,
+			childSessionId: params.context.childEntry?.sessionId,
+			childSessionFile: params.context.mode === "fork" ? params.context.forked.sessionFile : params.childSessionKey,
+			ttlMs: finiteSecondsToTimerSafeMilliseconds(params.runTimeoutSeconds, { floorSeconds: true })
+		});
+		let rollback;
+		return {
+			rollback: () => rollback ??= (async () => {
+				try {
+					await preparation?.rollback();
+				} finally {
+					await dispose();
+				}
+			})(),
+			async dispose() {
+				await rollback?.catch(() => {});
+				await dispose();
+			}
+		};
+	} catch (err) {
+		await dispose().catch(() => {});
+		throw new Error(`Context engine subagent preparation failed: ${summarizeSpawnError(err)}`, { cause: err });
+	}
+}
+async function rollbackPreparedContextEngine(preparation) {
+	try {
+		await preparation?.rollback();
+		return true;
+	} catch {
+		return false;
+	}
+}
+function resolveSubagentContextMode(params) {
+	if (params.requestedContext === "fork" || params.requestedContext === "isolated") return params.requestedContext;
+	if (!params.threadRequested || !params.requester.channel) return "isolated";
+	return resolveThreadBindingSpawnPolicy({
+		cfg: params.cfg,
+		channel: params.requester.channel,
+		accountId: params.requester.accountId,
+		kind: "subagent"
+	}).defaultSpawnContext;
+}
+
+//#region src/agents/subagents/spawn/subagent-spawn-launch-request.ts
+function buildSubagentLaunchRequest(params) {
+	const bootstrapContextMode = params.lightContext ? "lightweight" : void 0;
+	const collect = params.completionMode === "collector";
+	const spawnedMetadata = normalizeSpawnedRunMetadata({
+		spawnedBy: params.spawnedByKey,
+		...params.toolSpawnMetadata,
+		workspaceDir: params.spawnedWorkspaceDir
+	});
+	const { spawnedBy: _spawnedBy, workspaceDir: _workspaceDir, ...publicSpawnedMetadata } = spawnedMetadata;
+	const childLaunch = {
+		request: {
+			message: params.message,
+			sessionKey: params.childSessionKey,
+			...collect ? {} : {
+				channel: params.childSessionOrigin?.channel,
+				to: params.childSessionOrigin?.to,
+				accountId: params.childSessionOrigin?.accountId,
+				threadId: params.childSessionOrigin?.threadId != null ? normalizeOptionalStringifiedId(params.childSessionOrigin.threadId) : void 0
+			},
+			idempotencyKey: params.childIdem,
+			deliver: params.completionMode === "thread-direct",
+			lane: AGENT_LANE_SUBAGENT,
+			disableMessageTool: true,
+			swarmCollector: collect,
+			swarmOutputSchema: params.outputSchema,
+			cleanupBundleMcpOnRunEnd: params.spawnMode !== "session",
+			extraSystemPrompt: params.childSystemPrompt,
+			timeout: params.runTimeoutSeconds,
+			...bootstrapContextMode ? {
+				bootstrapContextMode,
+				bootstrapContextRunKind: "default"
+			} : {},
+			...publicSpawnedMetadata
+		},
+		...params.launchAuthorization ? { authorization: params.launchAuthorization } : {},
+		timeoutMs: resolveSubagentAgentGatewayTimeoutMs(params.runTimeoutSeconds)
+	};
+	const childEntry = params.childSession.entry;
+	return {
+		childLaunch,
+		preparedLaunch: childEntry?.sessionId && childEntry.lifecycleRevision ? {
+			sessionKey: params.childSessionKey,
+			sessionId: childEntry.sessionId,
+			lifecycleRevision: childEntry.lifecycleRevision,
+			runId: params.childIdem,
+			freshChild: params.childSession.freshChild
+		} : void 0,
+		progressOrigin: {
+			channel: params.requesterOrigin?.channel,
+			accountId: params.requesterOrigin?.accountId,
+			to: params.currentMessagingTarget ?? params.requesterOrigin?.to,
+			threadId: params.requesterOrigin?.threadId,
+			channelId: params.currentChannelId,
+			messageId: params.currentMessageId
+		},
+		spawnedMetadata
+	};
+}
+
+//#region src/agents/subagents/spawn/subagent-spawn-lifecycle.ts
+async function recordSubagentSessionSetup(params) {
+	if (params.childEntry) await recordSessionCreated(params.cfg, {
+		sessionKey: params.childSessionKey,
+		agentId: params.targetAgentId,
+		entry: params.childEntry,
+		spawned: {
+			runId: params.childRunId,
+			requesterSessionKey: params.requesterSessionKey
+		}
+	});
+	else await recordSubagentSpawned({
+		childSessionKey: params.childSessionKey,
+		childRunId: params.childRunId,
+		requesterSessionKey: params.requesterSessionKey,
+		agentId: params.targetAgentId
+	});
+	return () => recordSessionParticipantBestEffort({
+		promptedAt: params.promptedAt,
+		identity: {
+			type: "agent",
+			id: params.requesterAgentId
+		},
+		agentId: params.targetAgentId,
+		sessionKey: params.childSessionKey,
+		storePath: resolveSessionStorePathCore(params.cfg.session?.store, { agentId: params.targetAgentId })
+	});
+}
+function createSubagentSpawnLifecycleEmitter(params) {
+	const hookContext = (runId) => ({
+		runId,
+		childSessionKey: params.childSessionKey,
+		requesterSessionKey: params.requesterInternalKey
+	});
+	return {
+		async spawned(hookRunId) {
+			if (params.hookRunner?.hasHooks("subagent_progress")) try {
+				await params.hookRunner.runSubagentProgress({
+					phase: "started",
+					runId: hookRunId,
+					childSessionKey: params.childSessionKey,
+					requester: params.progressOrigin
+				}, hookContext(hookRunId));
+			} catch {}
+			if (params.hookRunner?.hasHooks("subagent_spawned")) try {
+				await params.hookRunner.runSubagentSpawned({
+					runId: hookRunId,
+					childSessionKey: params.childSessionKey,
+					agentId: params.targetAgentId,
+					label: params.label,
+					requester: {
+						channel: params.requesterOrigin?.channel,
+						accountId: params.requesterOrigin?.accountId,
+						to: params.requesterOrigin?.to,
+						threadId: params.requesterOrigin?.threadId
+					},
+					threadRequested: params.requestThreadBinding,
+					mode: params.spawnMode,
+					...params.resolvedModelMetadata
+				}, hookContext(hookRunId));
+			} catch {}
+		},
+		async failed(hookRunId) {
+			if (!params.hookRunner?.hasHooks("subagent_ended")) return false;
+			try {
+				await params.hookRunner.runSubagentEnded({
+					targetSessionKey: params.childSessionKey,
+					targetKind: "subagent",
+					reason: "spawn-failed",
+					sendFarewell: true,
+					accountId: params.childSessionOrigin?.accountId,
+					runId: hookRunId,
+					outcome: "error",
+					error: "Session failed to start"
+				}, hookContext(hookRunId));
+				return true;
+			} catch {
+				return false;
+			}
+		}
+	};
+}
+
+//#region src/agents/subagents/spawn/subagent-spawn-profile.ts
+function applySubagentProfile(input, context) {
+	const profile = context.subagentProfile;
+	return {
+		ctx: profile ? {
+			...context,
+			inheritedToolDenylist: [...context.inheritedToolDenylist ?? [], ...profile.deny],
+			...context.delegatedToolDenyFloor ? { delegatedToolDenyFloor: {
+				...context.delegatedToolDenyFloor,
+				deny: [...context.delegatedToolDenyFloor.deny, ...profile.deny]
+			} } : {}
+		} : context,
+		params: profile?.outputSchema ? {
+			...input,
+			outputSchema: profile.outputSchema
+		} : input,
+		profileReceipt: profile ? {
+			pluginId: profile.pluginId,
+			id: profile.id,
+			instructionsFile: profile.instructionsFile,
+			instructionsSha256: profile.instructionsSha256
+		} : void 0,
+		systemPrompt: (base) => profile ? `${base}\n\n${profile.instructions}` : base
+	};
+}
+
+//#region src/agents/subagents/spawn/subagent-spawn-request.ts
+const BLIND_FORK_ERROR = "Blind spawns require context=\"isolated\"; a forked transcript carries the requester conversation.";
+async function resolveSubagentSpawnRequest(params, inputContext) {
+	const gateway = captureSubagentSpawnGatewayContext();
+	if (gateway.operatorAuthority?.participationCeiling) gateway.operatorAuthority = deriveGatewayOperatorAuthorityForDelegation(gateway.operatorAuthority, {
+		permission: inputContext.sessionPermissionPolicy?.mode,
+		execPolicy: inputContext.sessionPermissionPolicy?.execPolicy
+	});
+	const ctx = inputContext;
+	if (gateway.operatorAuthority?.participationCeiling && (!ctx.assertActive || !gateway.gatewayContextResolver && !hasInProcessGatewayContext())) return rejectSubagentSpawnRequest("forbidden", "Participating helpers require a current Gateway-local spawn invocation.");
+	ctx.assertActive?.();
+	if (params.worktreeName !== void 0) try {
+		validateName(params.worktreeName);
+	} catch (error) {
+		return rejectSubagentSpawnRequest("error", summarizeSpawnError(error));
+	}
+	const requestedAgentId = params.agentId?.trim();
+	const taskNameResult = normalizeSubagentTaskName(params.taskName);
+	if (taskNameResult.error) return rejectSubagentSpawnRequest("error", taskNameResult.error);
+	const taskName = taskNameResult.taskName;
+	if (requestedAgentId && !isValidAgentId(requestedAgentId)) return rejectSubagentSpawnRequest("error", `Invalid agentId "${requestedAgentId}". Agent IDs must match [a-z0-9][a-z0-9_-]{0,63}.`);
+	const requestThreadBinding = params.thread === true;
+	const spawnMode = resolveSpawnMode({
+		requestedMode: params.mode,
+		threadRequested: requestThreadBinding
+	});
+	if (params.completionTarget === "parent" && (params.collect || requestThreadBinding || spawnMode !== "run" || params.expectsCompletionMessage === false)) return rejectSubagentSpawnRequest("error", "sessions_spawn completionTarget=\"parent\" requires mode=\"run\", thread=false, collect=false, and completion notifications enabled.");
+	if (params.collect && (requestThreadBinding || spawnMode === "session")) return rejectSubagentSpawnRequest("error", "sessions_spawn collect=true requires mode=run and thread=false.");
+	if (spawnMode === "session" && !requestThreadBinding) return rejectSubagentSpawnRequest("error", "sessions_spawn(mode=\"session\") requires thread=true so the subagent can stay bound to a channel thread. Retry with { mode: \"session\", thread: true } on a channel that supports threads, or use mode=\"run\" for one-shot work.");
+	const cleanup = spawnMode !== "session" && params.cleanup === "delete" ? "delete" : "keep";
+	const expectsCompletionMessage = !params.collect && params.expectsCompletionMessage !== false;
+	const hookRunner = getGlobalHookRunner();
+	const cfg = readRuntimeConfig();
+	const runTimeoutSeconds = resolveConfiguredSubagentRunTimeoutSeconds({
+		cfg,
+		runTimeoutSeconds: params.runTimeoutSeconds
+	});
+	const contextMode = resolveSubagentContextMode({
+		requestedContext: params.context,
+		threadRequested: requestThreadBinding,
+		cfg,
+		requester: {
+			channel: ctx.agentChannel,
+			accountId: ctx.agentAccountId
+		}
+	});
+	if (params.blind === true && contextMode === "fork") return rejectSubagentSpawnRequest("error", BLIND_FORK_ERROR);
+	const ownership = resolveSubagentSpawnOwnership({
+		cfg,
+		agentSessionKey: ctx.agentSessionKey,
+		completionOwnerKey: ctx.completionOwnerKey
+	});
+	const requesterInternalKey = ownership.controllerSessionKey;
+	const captureRequester = async () => {
+		try {
+			const requesterAgentId = resolveSessionAgentId({
+				config: cfg,
+				sessionKey: requesterInternalKey,
+				agentId: ctx.requesterAgentIdOverride
+			});
+			await waitForSessionParticipantRecording({
+				agentId: requesterAgentId,
+				sessionKey: requesterInternalKey,
+				storePath: resolveSessionStorePathCore(cfg.session?.store, { agentId: requesterAgentId })
+			});
+			const target = await resolveGatewaySessionStoreTargetInWorker({
+				cfg,
+				key: ownership.completionRequesterSessionKey,
+				agentId: ctx.requesterAgentIdOverride,
+				assertActive: ctx.assertActive,
+				projection: requesterInternalKey === ownership.completionRequesterSessionKey ? "full" : "list"
+			});
+			const completionEntry = target.store[target.canonicalKey];
+			const requesterTarget = requesterInternalKey === ownership.completionRequesterSessionKey ? target : await resolveGatewaySessionStoreTargetInWorker({
+				cfg,
+				key: requesterInternalKey,
+				agentId: ctx.requesterAgentIdOverride,
+				assertActive: ctx.assertActive,
+				projection: "full"
+			});
+			ctx.assertActive?.();
+			if (params.completionTarget === "parent" && !completionEntry?.sessionId) return rejectSubagentSpawnRequest("error", "Private completion requires an existing requester session. Retry from an active session.");
+			const requesterEntry = requesterTarget.store[requesterTarget.canonicalKey];
+			if (contextMode === "fork" && requesterEntry?.blindPrompt) return rejectSubagentSpawnRequest("error", BLIND_FORK_ERROR);
+			return {
+				ok: true,
+				requesterTarget,
+				requesterEntry,
+				completionRequesterSessionId: completionEntry?.sessionId,
+				completionRequesterLifecycleRevision: completionEntry?.lifecycleRevision
+			};
+		} catch (error) {
+			return rejectSubagentSpawnRequest("error", `sessions_spawn could not read the requester session: ${summarizeSpawnError(error)}`);
+		}
+	};
+	const earlyRequester = !params.collect || gateway.operatorAuthority?.participationCeiling ? await captureRequester() : void 0;
+	if (earlyRequester && !earlyRequester.ok) return earlyRequester;
+	const requesterAgentId = resolveSessionAgentId({
+		config: cfg,
+		sessionKey: requesterInternalKey,
+		agentId: ctx.requesterAgentIdOverride
+	});
+	const swarmConfig = resolveSwarmConfig(cfg, requesterAgentId);
+	if ((params.collect !== void 0 || params.outputSchema !== void 0 || params.fastMode !== void 0 || params.groupId !== void 0) && !swarmConfig.enabled) return rejectSubagentSpawnRequest("forbidden", "sessions_spawn swarm parameters require tools.swarm.enabled=true.");
+	if (params.outputSchema && !params.collect) return rejectSubagentSpawnRequest("error", "sessions_spawn outputSchema requires collect=true.");
+	if (params.groupId !== void 0 && !params.collect) return rejectSubagentSpawnRequest("error", "sessions_spawn groupId requires collect=true.");
+	if (params.outputSchema) {
+		const schemaError = validateStructuredOutputSchema(params.outputSchema);
+		if (schemaError) return rejectSubagentSpawnRequest("error", schemaError);
+	}
+	const usingDefaultAgentId = params.collect === true && !requestedAgentId && Boolean(swarmConfig.defaultAgentId);
+	const effectiveRequestedAgentId = usingDefaultAgentId ? swarmConfig.defaultAgentId : requestedAgentId;
+	if (usingDefaultAgentId && !isValidAgentId(effectiveRequestedAgentId)) return rejectSubagentSpawnRequest("error", `tools.swarm.defaultAgentId contains invalid agentId "${effectiveRequestedAgentId}".`);
+	const targetAgentId = effectiveRequestedAgentId ? normalizeAgentId(effectiveRequestedAgentId) : requesterAgentId;
+	const participationError = resolveParticipationSpawnError({
+		...params,
+		agentId: targetAgentId
+	}, ctx, requesterAgentId);
+	if (participationError) return rejectSubagentSpawnRequest("forbidden", participationError);
+	const participationChildPlan = gateway.operatorAuthority?.participationCeiling && earlyRequester ? await resolveSubagentChildPlan({
+		request: {
+			...params,
+			context: contextMode
+		},
+		ctx,
+		operatorAuthority: gateway.operatorAuthority,
+		cfg,
+		requesterInternalKey,
+		requesterAgentId,
+		targetAgentId,
+		requesterEntry: earlyRequester.requesterEntry,
+		sandboxMode: params.sandbox === "require" ? "require" : "inherit",
+		swarmEnabled: swarmConfig.enabled,
+		requesterSandboxed: ctx.sandboxed,
+		spawnedBy: {
+			profileId: gateway.creatorProfileId,
+			operatorAuthority: gateway.operatorAuthority
+		}
+	}) : void 0;
+	if (participationChildPlan && !participationChildPlan.ok) return participationChildPlan;
+	const configuredAgentIds = listAgentIds(cfg);
+	const explicitSwarmGroupId = normalizeOptionalString(params.groupId);
+	const requesterRunId = normalizeOptionalString(ctx.requesterRunId);
+	const swarmGroupId = params.collect ? explicitSwarmGroupId ?? (requesterRunId ? `swarm:${requesterInternalKey}:${requesterRunId}` : void 0) : void 0;
+	const swarmSchedulerGroupKey = swarmGroupId ? JSON.stringify([
+		requesterAgentId,
+		requesterInternalKey,
+		swarmGroupId
+	]) : void 0;
+	try {
+		ctx.assertActive?.();
+		await prepareSubagentSessionListReadCache();
+		ctx.assertActive?.();
+	} catch (error) {
+		return rejectSubagentSpawnRequest("error", `sessions_spawn could not read the requester session: ${summarizeSpawnError(error)}`);
+	}
+	if (params.collect && !swarmGroupId) return rejectSubagentSpawnRequest("error", "sessions_spawn collect=true requires a requesting run id when groupId is omitted.");
+	const swarmLaunchReplayKey = normalizeOptionalString(params.swarmLaunchReplayKey);
+	const childIdem = swarmLaunchReplayKey ? `swarm_${crypto.createHash("sha256").update(JSON.stringify([requesterInternalKey, swarmLaunchReplayKey])).digest("hex").slice(0, 32)}` : crypto.randomUUID();
+	let reservationPending = false;
+	let soleImplicitMember = false;
+	if (params.collect && swarmGroupId && swarmSchedulerGroupKey) {
+		const groupRuns = listSwarmRunsForGroup(swarmGroupId, requesterInternalKey, requesterAgentId);
+		soleImplicitMember = !explicitSwarmGroupId && !swarmLaunchReplayKey && groupRuns.length === 0;
+		try {
+			if (!reserveSwarmRun({
+				groupId: swarmSchedulerGroupKey,
+				runId: childIdem,
+				maxConcurrent: swarmConfig.maxConcurrent,
+				activeRunIds: groupRuns.filter((entry) => entry.execution.status === "running" || entry.execution.status === "interrupted").map((entry) => entry.schedulerSlotId ?? entry.runId)
+			})) return rejectSubagentSpawnRequest("error", "sessions_spawn could not reserve swarm FIFO order.");
+			reservationPending = true;
+		} finally {
+			if (!reservationPending) ctx.onSpawnEffectsStart?.();
+		}
+	}
+	const reservation = reservationPending ? holdQueuedSwarmRun(childIdem) : void 0;
+	let prepared = false;
+	try {
+		const result = await (async () => {
+			const callerDepth = await getSubagentDepthFromSessionStoreInWorker(requesterInternalKey, {
+				cfg,
+				agentId: requesterAgentId,
+				store: earlyRequester?.requesterEntry ? createSubagentSessionStore(earlyRequester.requesterTarget.readSource?.path ?? earlyRequester.requesterTarget.storePath, requesterAgentId, {
+					sessionKey: requesterInternalKey,
+					entry: earlyRequester.requesterEntry
+				}) : void 0
+			});
+			const resolveAdmission = createSpawnAdmission({
+				cfg,
+				callerDepth,
+				inheritedToolPolicySource: ctx.inheritedToolPolicySource,
+				requesterSessionKey: requesterInternalKey,
+				requesterAgentId,
+				targetAgentId,
+				requestedAgentId: effectiveRequestedAgentId,
+				configuredAgentIds,
+				readCollector: params.collect ? () => {
+					const runs = swarmGroupId ? listSwarmRunsForGroup(swarmGroupId, requesterInternalKey, requesterAgentId) : [];
+					return {
+						liveChildren: runs.filter((entry) => !entry.collectorCompletion).length,
+						totalChildren: runs.length,
+						maxChildrenPerGroup: swarmConfig.maxChildrenPerGroup,
+						maxTotalPerGroup: swarmConfig.maxTotalPerGroup
+					};
+				} : void 0
+			});
+			const admissionReservation = params.collect ? void 0 : reserveChildAdmissionSlot({
+				controllerSessionKey: ownership.controllerSessionKey,
+				resolveAdmission
+			});
+			const admission = admissionReservation ?? resolveAdmission();
+			if (admissionReservation?.ok) ctx.onSpawnEffectsStart?.();
+			if (!admission.ok) return rejectSubagentSpawnRequest("forbidden", usingDefaultAgentId && !admission.governingCap?.startsWith("tools.swarm.") ? `tools.swarm.defaultAgentId is unavailable: ${admission.error}` : admission.error);
+			const childDepth = admission.childSessionPatch?.spawnDepth ?? 1;
+			const maxSpawnDepth = admission.maxSpawnDepth ?? childDepth;
+			const requester = earlyRequester ?? await captureRequester();
+			if (!requester.ok) return requester;
+			return {
+				ok: true,
+				resolved: {
+					gateway,
+					taskName,
+					spawnMode,
+					cleanup,
+					expectsCompletionMessage,
+					completionRequesterSessionId: requester.completionRequesterSessionId,
+					completionRequesterLifecycleRevision: requester.completionRequesterLifecycleRevision,
+					hookRunner,
+					cfg,
+					runTimeoutSeconds,
+					contextMode,
+					requesterInternalKey,
+					ownership,
+					requesterEntry: requester.requesterEntry,
+					requesterTarget: requester.requesterTarget,
+					participationChildPlan,
+					blind: params.blind === true || requester.requesterEntry?.blindPrompt === true,
+					requesterAgentId,
+					targetAgentId,
+					swarmConfig,
+					swarmGroupId,
+					swarmSchedulerGroupKey,
+					swarmLaunchReplayKey,
+					soleImplicitMember,
+					reservationPending,
+					swarmReservation: reservation,
+					resolveAdmission,
+					admission,
+					admissionReservation: admissionReservation?.ok ? admissionReservation : void 0,
+					childDepth,
+					maxSpawnDepth,
+					childIdem
+				}
+			};
+		})().finally(() => {
+			if (reservationPending) ctx.onSpawnEffectsStart?.();
+		});
+		prepared = result.ok;
+		return result;
+	} finally {
+		if (!prepared) {
+			reservation?.withdraw();
+			await reservation?.release();
+		}
+	}
+}
+
+//#region src/agents/subagents/spawn/subagent-spawn-session-patch.ts
+async function createInitialSubagentSession(input) {
+	const params = {
+		...input,
+		assertActive: composeSessionSourceAssertion([input.assertActive, captureDelegatedToolPolicyAssertion(input.cfg, input.delegatedToolPolicy)])
+	};
+	const { subagentRole, ...admissionPatch } = params.admissionPatch ?? {};
+	const initialChildSessionPatch = {
+		...admissionPatch,
+		...subagentRole ? { subagentRole } : {},
+		blindPrompt: params.blind ? true : void 0,
+		inheritedToolPolicyVersion: 1,
+		...params.delegatedToolPolicy ? { delegatedToolPolicy: params.delegatedToolPolicy } : {},
+		...params.inheritedToolPolicySource ? { inheritedToolPolicySource: params.inheritedToolPolicySource } : {},
+		...inheritedToolAllowPatch(params.inheritedToolAllowlist),
+		...inheritedToolDenyPatch(params.inheritedToolDenylist),
+		...params.modelPatch,
+		...params.operatorAuthority?.participationCeiling ? { delegatedOperatorSource: captureQueuedOperatorRecoverySource(params.operatorAuthority) } : {},
+		...params.collect ? { swarmCollector: true } : {},
+		...params.outputSchema ? { swarmOutputSchema: params.outputSchema } : {},
+		...params.incognito ? { incognito: true } : {}
+	};
+	for (const [key, raw] of [
+		["spawnedBy", params.requesterInternalKey],
+		["completionOwnerSessionKey", params.completionOwnerSessionKey],
+		["parentSessionKey", params.requesterInternalKey],
+		["spawnedWorkspaceDir", params.worktree ? void 0 : params.spawnedWorkspaceDir],
+		["spawnedCwd", params.worktree ? void 0 : params.spawnedCwd],
+		["swarmGroupId", params.swarmGroupId]
+	]) {
+		const value = normalizeOptionalString(raw);
+		if (value) initialChildSessionPatch[key] = value;
+	}
+	try {
+		return await withSubagentSessionSource({
+			agentId: params.requesterAgentId,
+			sessionKey: params.requesterInternalKey,
+			assertCurrent: params.assertActive
+		}, async (parentMemory) => {
+			let childMemory;
+			try {
+				const parentTarget = params.parentTarget;
+				const parentEntry = parentTarget.store[parentTarget.canonicalKey];
+				const toolUsageRankingSeed = params.cfg.agents?.defaults?.experimental?.usageRankedToolIndex === true && parentEntry ? getSessionToolUsageRanking(parentEntry.sessionId) ?? await readSessionToolUsageRankingSnapshot({
+					agentId: params.requesterAgentId,
+					sessionKey: params.requesterInternalKey,
+					config: params.cfg,
+					assertCurrent: () => params.assertActive?.()
+				}) : void 0;
+				const assertDraftCreationAllowed = () => {
+					if (parentEntry?.visibility === "draft" && !isSessionVisibilityAllowed(readRuntimeConfig(), "draft")) throw new Error("session visibility is disabled: draft. Continue in the existing Draft or ask an administrator to enable Draft creation.");
+				};
+				if (params.firstAdmission) {
+					const group = resolveAgentSessionGroup({
+						sessionKey: params.childSessionKey,
+						spawnedBy: params.requesterInternalKey,
+						stored: {},
+						inherited: normalizeTrustedGroupMetadata(parentEntry),
+						requested: params.firstAdmission.group
+					});
+					const now = Date.now();
+					Object.assign(initialChildSessionPatch, {
+						sessionStartedAt: now,
+						lastInteractionAt: now,
+						delivery: normalizeSessionDeliveryState({ context: params.firstAdmission.delivery }),
+						groupId: group.groupId,
+						groupChannel: group.groupChannel,
+						space: group.groupSpace
+					});
+				}
+				const parentLineage = captureSpawnParentLineage({
+					parentEntry,
+					expectedParentSessionId: params.expectedParentSessionId,
+					senderIsOwner: params.senderIsOwner
+				});
+				assertDraftCreationAllowed();
+				if (params.incognito) {
+					const assertCurrent = () => {
+						params.assertActive?.();
+						parentMemory?.actor.assertReadable();
+						parentMemory?.authority.assertCurrent();
+					};
+					childMemory = await acquireSessionActorStorage({
+						agentId: params.targetAgentId,
+						sessionKey: params.childSessionKey,
+						sessionActor: parentMemory
+					}, {
+						create: true,
+						lifetime: {
+							assertCurrent,
+							assertReadable: assertCurrent
+						},
+						authority: {
+							assertCurrent,
+							authorize() {}
+						}
+					});
+					if (!childMemory) throw new Error("Incognito child actor is unavailable");
+				}
+				const childSessionIdentity = {
+					sessionId: randomUUID(),
+					lifecycleRevision: randomUUID()
+				};
+				const childScope = {
+					agentId: params.targetAgentId,
+					sessionKey: params.childSessionKey
+				};
+				const storePath = params.incognito ? childMemory?.path ?? resolveIncognitoOpenClawAgentSqlitePath(childScope) : resolveSessionStorePathForScope(childScope, params.cfg);
+				const physicalStorePath = params.incognito ? storePath : await preparePhysicalSessionStorePath(childScope, params.cfg);
+				params.assertActive?.();
+				let preparedWorktree;
+				if (params.worktree) {
+					const projectId = params.worktree.projectId;
+					if (projectId && params.spawnedCwd) throw new Error("projectId cannot be combined with cwd");
+					const project = projectId ? await resolveSessionProjectRoot(params.cfg, projectId, true, params.projectRequester) : void 0;
+					params.assertActive?.();
+					if (project && !project.ok) throw new Error(project.error.message);
+					const prepared = await prepareSessionWorktreeCreation({
+						cfg: params.cfg,
+						target: {
+							agentId: params.targetAgentId,
+							key: params.childSessionKey,
+							storePath: physicalStorePath,
+							projectId,
+							sandboxRequired: params.creationPolicy.sandbox === "required"
+						},
+						workspace: project?.value ?? params.spawnedCwd,
+						inheritParentKey: !projectId && !params.spawnedCwd && parentTarget.agentId === params.targetAgentId ? params.requesterInternalKey : void 0,
+						projectRequester: params.projectRequester,
+						name: params.worktree.worktreeName,
+						baseRef: params.worktree.worktreeBaseRef,
+						deferWorktree: true,
+						label: params.label,
+						titleSource: buildDashboardSessionTitleSource({ message: params.worktree.task }),
+						useRequestedTitleSelection: false,
+						runSetupScript: false,
+						signal: params.signal,
+						commitGuard: composeSessionSourceAssertion([params.assertActive]),
+						onTitleError: (error) => console.warn("subagent worktree title failed", error),
+						onTitleStateChanged: () => emitSessionLifecycleEvent({
+							sessionKey: params.childSessionKey,
+							reason: "title"
+						})
+					});
+					if (!prepared.ok) throw new Error(prepared.error.message);
+					preparedWorktree = prepared.value;
+					initialChildSessionPatch.projectId = projectId ?? preparedWorktree.projectId;
+					initialChildSessionPatch.pendingWorktree = preparedWorktree.pendingWorktree;
+				} else if (!params.label && params.task) initialChildSessionPatch.displayName = deriveTaskSessionTitle(params.task);
+				const commit = async (assertSourceCurrent) => {
+					const write = () => upsertSessionEntryCore({
+						storePath: physicalStorePath,
+						sessionKey: params.childSessionKey
+					}, {
+						...initialChildSessionPatch,
+						...params.label ? { label: params.label } : {},
+						...params.sessionPermissionPolicy ? {
+							permissionMode: params.sessionPermissionPolicy.mode,
+							...!params.worktree ? { sessionRoot: resolveUserPath(params.operatorAuthority?.participationCeiling?.source.root ?? (params.inheritedToolPolicySource === "sender" ? params.sessionPermissionPolicy.root : params.spawnedWorkspaceDir ?? params.sessionPermissionPolicy.root)) } : {}
+						} : {},
+						...childSessionIdentity,
+						...toolUsageRankingSeed ? { toolUsageRankingSeed } : {},
+						...parentLineage,
+						...parentEntry?.visibility === "draft" ? { visibility: "draft" } : {},
+						...parentEntry?.skillLibrarySelections ? { skillLibrarySelections: parentEntry.skillLibrarySelections } : {},
+						...buildSessionCreationStamp({
+							via: "spawn",
+							...params.creationPolicy,
+							...!params.incognito ? { inheritedGitContributorProfileIds: inheritSessionGitContributorProfileIds(parentEntry, {
+								config: params.cfg,
+								agentId: params.requesterAgentId,
+								sessionKey: params.requesterInternalKey,
+								requesterProfileId: params.gitContributorProfileId
+							}) } : {}
+						})
+					}, sessionEntryCommitGuardOptions(composeSessionSourceAssertion([
+						params.assertActive,
+						assertSourceCurrent,
+						assertDraftCreationAllowed
+					])));
+					const entry = childMemory ? await runWithSessionActorStorage(childMemory, write) : await write();
+					const session = {
+						status: "ok",
+						storePath: physicalStorePath,
+						controllerTarget: captureSessionTarget({
+							storeScope: storePath,
+							sessionKey: params.childSessionKey,
+							agentId: params.targetAgentId,
+							incarnation: entry?.sessionId
+						}),
+						entry: entry ?? void 0,
+						...params.firstAdmission && entry ? { freshChild: {
+							agentId: params.targetAgentId,
+							storePath,
+							entry
+						} } : {}
+					};
+					params.onCreated?.(session);
+					return session;
+				};
+				return preparedWorktree?.withCommit ? await preparedWorktree.withCommit(commit) : await commit();
+			} finally {
+				await childMemory?.actor.release();
+			}
+		});
+	} catch (err) {
+		return {
+			status: "error",
+			error: `child session patch failed: ${err instanceof Error ? err.message : typeof err === "string" ? err : "error"}`
+		};
+	}
+}
+
+//#region src/agents/subagents/spawn/subagent-spawn-thread-binding.ts
+async function bindThreadForSubagentSpawn(params) {
+	try {
+		const prepared = await prepareSpawnThreadBinding({
+			cfg: params.cfg,
+			kind: "subagent",
+			mode: params.mode,
+			bindingService: {
+				...getSessionBindingService(),
+				listBySession: listSessionBindingsBySessionAsync
+			},
+			requesterSessionKey: params.requesterSessionKey,
+			channel: params.requester.channel,
+			accountId: params.requester.accountId,
+			to: params.requester.to,
+			threadId: params.requester.threadId
+		});
+		if (!prepared.ok) return {
+			status: "error",
+			error: prepared.error
+		};
+		params.assertActive?.();
+		const binding = await getSessionBindingService().bind(buildSpawnThreadBinding({
+			cfg: params.cfg,
+			sessionKey: params.childSessionKey,
+			targetKind: "subagent",
+			agentId: params.agentId,
+			label: params.label,
+			binding: prepared.binding
+		}));
+		if (!binding.conversation.conversationId) return {
+			status: "error",
+			error: "Unable to create or bind a thread for this subagent session. Session mode is unavailable for this target."
+		};
+		const deliveryOrigin = deliveryContextFromConversation(binding.conversation);
+		return {
+			status: "ok",
+			...deliveryOrigin ? { deliveryOrigin } : {}
+		};
+	} catch (err) {
+		return {
+			status: "error",
+			error: `Thread bind failed: ${summarizeSpawnError(err)}`
+		};
+	}
+}
+
+//#region src/agents/subagents/spawn/subagent-spawn.ts
+const STRUCTURED_OUTPUT_INSTRUCTION = "Call structured_output with {\"result\": <your final result>} until one payload is accepted, with at most one retry after a rejected attempt. The result value must match the requested JSON Schema. Do not call structured_output again after acceptance.";
+async function spawnSubagentDirect(input, context) {
+	const { params, ctx, profileReceipt, systemPrompt } = applySubagentProfile(input, context);
+	let assertDelegationCurrent;
+	const assertActive = composeSessionSourceAssertion([ctx.assertActive], (assertSource) => {
+		assertSource();
+		assertDelegationCurrent?.();
+	});
+	const promptedAt = Date.now();
+	const label = params.label?.trim() || "";
+	const requestThreadBinding = params.thread === true;
+	const sandboxMode = params.sandbox === "require" ? "require" : "inherit";
+	const requestResolution = await resolveSubagentSpawnRequest(params, ctx);
+	if (!requestResolution.ok) return requestResolution.result;
+	const { gatewayContextResolver, operatorAuthority, requester, creatorProfileId } = requestResolution.resolved.gateway;
+	const withOperatorAuthority = bindSubagentSpawnOperatorAuthority(requestResolution.resolved.gateway);
+	const { taskName, spawnMode, cleanup, expectsCompletionMessage, completionRequesterSessionId, completionRequesterLifecycleRevision, hookRunner, cfg, runTimeoutSeconds, contextMode, requesterInternalKey, ownership, requesterAgentId, targetAgentId, swarmConfig, swarmGroupId, swarmSchedulerGroupKey, swarmLaunchReplayKey, soleImplicitMember, reservationPending, swarmReservation, resolveAdmission, admission, admissionReservation, childDepth, maxSpawnDepth, childIdem, blind } = requestResolution.resolved;
+	let threadBindingReady = false;
+	let hasBoundThreadDeliveryOrigin = false;
+	let swarmReservationPending = reservationPending;
+	const preparationHold = createCollectorPreparationHold({
+		reservation: swarmReservation,
+		gatewayContextResolver
+	});
+	let canCleanupCreatedSession;
+	let canAbortRegisteredRun;
+	let canRetireReservation;
+	let provisionalCleanupOpen = true;
+	let cleanupUnlaunchedSession;
+	let contextEnginePreparation;
+	try {
+		const delegation = prepareNativeDelegatedToolPolicy({
+			config: cfg,
+			requesterAgentId,
+			targetAgentId,
+			requesterSessionKey: requesterInternalKey,
+			context: ctx
+		});
+		const delegatedToolPolicy = delegation.policy;
+		assertDelegationCurrent = delegation.assertCurrent;
+		if (reservationPending && !swarmReservation?.isCurrent()) return {
+			status: "error",
+			error: "Collector FIFO reservation is no longer current"
+		};
+		if (operatorAuthority && !gatewayContextResolver) throw new Error("Operator subagent spawn requires its current Gateway binding");
+		if (params.collect && operatorAuthority) preparationHold.retainAuthority(operatorAuthority.retain?.());
+		const childPlan = requestResolution.resolved.participationChildPlan ?? await resolveSubagentChildPlan({
+			request: {
+				...params,
+				context: contextMode
+			},
+			ctx: {
+				...ctx,
+				assertActive
+			},
+			operatorAuthority,
+			cfg,
+			requesterInternalKey,
+			requesterAgentId,
+			targetAgentId,
+			requesterEntry: requestResolution.resolved.requesterEntry,
+			sandboxMode,
+			swarmEnabled: swarmConfig.enabled,
+			requesterSandboxed: ctx.sandboxed,
+			spawnedBy: {
+				profileId: creatorProfileId,
+				operatorAuthority
+			}
+		});
+		if (!childPlan.ok) return childPlan.result;
+		const { spawnedCwd, toolSpawnMetadata, spawnedWorkspaceDir, requesterOrigin, incognito, childSessionKey, childRuntimeSandboxed, creationPolicy, targetAgentDir, modelPlan: plan, launchAuthorization, resolvedModelMetadata, acceptedModelFields } = childPlan.resolved;
+		let { childSessionOrigin } = childPlan.resolved;
+		const sessionError = (error) => ({
+			status: "error",
+			error,
+			childSessionKey
+		});
+		let provisionalSessionIdentity = captureSubagentSessionCleanupIdentity();
+		let cleanupOwner;
+		const ownsCleanup = () => canCleanupCreatedSession?.() ?? provisionalCleanupOpen;
+		const ownsAcceptedRun = () => ownsCleanup() || !params.collect && canAbortRegisteredRun?.() === true;
+		const isCleanupCurrent = () => cleanupOwner?.isCurrent() ?? ownsCleanup();
+		const isAbortCurrent = () => cleanupOwner?.isCurrent("chat.abort") ?? ownsAcceptedRun();
+		const cleanupCreatedSession = (emitLifecycleHooks = false) => cleanupProvisionalSession(childSessionKey, {
+			emitLifecycleHooks,
+			...provisionalSessionIdentity,
+			isCurrent: isCleanupCurrent,
+			...cleanupOwner ? { callGateway: cleanupOwner.callGateway } : {}
+		});
+		const initialSession = await runWithAgentToolSourceExecutionScope(assertActive, () => createInitialSubagentSession({
+			assertActive,
+			signal: ctx.signal,
+			onCreated: (session) => {
+				provisionalSessionIdentity = captureSubagentSessionCleanupIdentity(session.entry);
+				const cleanupContext = gatewayContextResolver?.();
+				cleanupOwner = gatewayContextResolver && (operatorAuthority || !params.collect && cleanupContext && cleanupContext.localEmbedded !== true) ? bindSubagentSpawnCleanup({
+					childSessionKey,
+					target: session.controllerTarget,
+					resolveGatewayContext: gatewayContextResolver,
+					isCurrent: ownsCleanup,
+					canAbortAcceptedRun: ownsAcceptedRun,
+					getSessionIdentity: () => provisionalSessionIdentity
+				}) : void 0;
+				cleanupUnlaunchedSession = () => cleanupCreatedSession(threadBindingReady);
+			},
+			cfg,
+			projectRequester: childPlan.resolved.projectRequester,
+			requesterAgentId,
+			targetAgentId,
+			childSessionKey,
+			label: label || void 0,
+			task: params.task,
+			incognito,
+			requesterInternalKey,
+			parentTarget: requestResolution.resolved.requesterTarget,
+			senderIsOwner: ctx.senderIsOwner,
+			gitContributorProfileId: ctx.gitContributorProfileId,
+			expectedParentSessionId: ctx.expectedParentSessionId,
+			creationPolicy,
+			completionOwnerSessionKey: ownership.completionRequesterSessionKey,
+			spawnedWorkspaceDir,
+			spawnedCwd,
+			sessionPermissionPolicy: ctx.sessionPermissionPolicy,
+			operatorAuthority,
+			worktree: params.worktree ? params : void 0,
+			admissionPatch: admission.childSessionPatch,
+			inheritedToolAllowlist: ctx.inheritedToolAllowlist,
+			inheritedToolDenylist: delegation.inheritedToolDenylist,
+			inheritedToolPolicySource: ctx.inheritedToolPolicySource,
+			delegatedToolPolicy,
+			modelPatch: plan.initialSessionPatch,
+			swarmGroupId,
+			collect: params.collect === true,
+			blind,
+			outputSchema: params.outputSchema,
+			firstAdmission: childPlan.resolved.firstAdmission
+		}));
+		if (initialSession.status === "error") return sessionError(initialSession.error);
+		const preparedSpawnContext = await runWithAgentToolSourceExecutionScope(assertActive, () => prepareSubagentSessionContext({
+			assertActive,
+			cfg,
+			contextMode,
+			requesterAgentId,
+			targetAgentId,
+			requesterInternalKey,
+			childSessionKey
+		}));
+		if (preparedSpawnContext.status === "error") return sessionError(preparedSpawnContext.error);
+		const childEntry = preparedSpawnContext.childEntry ?? initialSession.entry;
+		if (childEntry) provisionalSessionIdentity = captureSubagentSessionCleanupIdentity(childEntry);
+		if (requestThreadBinding) {
+			const bindResult = await runWithAgentToolSourceExecutionScope(assertActive, () => bindThreadForSubagentSpawn({
+				assertActive,
+				cfg,
+				childSessionKey,
+				agentId: targetAgentId,
+				label: label || void 0,
+				mode: spawnMode,
+				requesterSessionKey: ownership.controllerSessionKey,
+				requester: {
+					channel: childSessionOrigin?.channel,
+					accountId: childSessionOrigin?.accountId,
+					to: childSessionOrigin?.to,
+					threadId: childSessionOrigin?.threadId
+				}
+			}));
+			if (bindResult.status === "error") return sessionError(bindResult.error);
+			threadBindingReady = true;
+			hasBoundThreadDeliveryOrigin = hasDeliveryTargetFields(bindResult.deliveryOrigin);
+			childSessionOrigin = mergeDeliveryContext(bindResult.deliveryOrigin, childSessionOrigin) ?? childSessionOrigin;
+		}
+		const completionMode = params.collect ? "collector" : requestThreadBinding && spawnMode === "session" && hasBoundThreadDeliveryOrigin ? "thread-direct" : expectsCompletionMessage ? "announce" : "quiet";
+		const envelope = buildSubagentSpawnEnvelope({
+			completionMode,
+			completionTarget: params.completionTarget,
+			soleCollectorChild: soleImplicitMember,
+			spawnMode,
+			task: params.task,
+			requesterSessionKey: ctx.agentSessionKey,
+			requesterOrigin: childSessionOrigin,
+			childSessionKey,
+			label: label || void 0,
+			childDepth,
+			maxSpawnDepth,
+			blind,
+			acpEnabled: isAcpRuntimeSpawnAvailable({
+				config: cfg,
+				sandboxed: childRuntimeSandboxed
+			}),
+			nativeCommandGuidanceLines: listRegisteredPluginAgentPromptGuidance({ surface: "subagent" })
+		});
+		const profiledSystemPrompt = systemPrompt(envelope.systemPrompt);
+		let childSystemPrompt = params.outputSchema ? `${profiledSystemPrompt}\n\n${STRUCTURED_OUTPUT_INSTRUCTION}` : profiledSystemPrompt;
+		const materializedAttachments = await runWithAgentToolSourceExecutionScope(assertActive, () => materializeSubagentAttachments({
+			assertActive,
+			config: cfg,
+			childSessionKey,
+			targetAgentId,
+			sandboxed: childRuntimeSandboxed,
+			attachments: params.attachments,
+			mountPathHint: params.attachMountPath
+		}));
+		if (materializedAttachments && materializedAttachments.status !== "ok") return materializedAttachments;
+		const attachmentId = materializedAttachments?.attachmentId;
+		if (materializedAttachments) childSystemPrompt = `${childSystemPrompt}\n\n${materializedAttachments.systemPromptSuffix}`;
+		const launchContext = buildSubagentLaunchRequest({
+			completionMode,
+			spawnMode,
+			message: envelope.message,
+			spawnedByKey: requesterInternalKey,
+			toolSpawnMetadata,
+			spawnedWorkspaceDir: params.worktree ? void 0 : spawnedWorkspaceDir,
+			childSessionKey,
+			childSession: {
+				entry: childEntry,
+				freshChild: initialSession.freshChild
+			},
+			childSessionOrigin,
+			childIdem,
+			outputSchema: params.outputSchema,
+			childSystemPrompt,
+			runTimeoutSeconds,
+			lightContext: params.lightContext === true,
+			requesterOrigin,
+			currentMessagingTarget: ctx.currentMessagingTarget,
+			currentChannelId: ctx.currentChannelId,
+			currentMessageId: ctx.currentMessageId,
+			launchAuthorization,
+			requesterFacts: requester?.requesterOrigin,
+			operatorAuthority,
+			swarmSchedulerGroupKey,
+			swarmMaxConcurrent: swarmConfig.maxConcurrent
+		});
+		const { childLaunch, progressOrigin, spawnedMetadata } = launchContext;
+		const recordRequesterParticipation = await recordSubagentSessionSetup({
+			cfg,
+			childEntry,
+			childSessionKey,
+			childRunId: childIdem,
+			requesterSessionKey: requesterInternalKey,
+			requesterAgentId,
+			targetAgentId,
+			promptedAt
+		});
+		let acceptedChildRunId;
+		const launchChildRun = async (assertDispatchCurrent) => {
+			const launch = await withOperatorAuthority(() => runWithAgentToolSourceExecutionScope(assertDispatchCurrent, () => callNativeSubagentGateway(withSubagentGatewayExecutionIdentity({
+				method: "agent",
+				assertDispatchCurrent,
+				params: childLaunch.request,
+				timeoutMs: childLaunch.timeoutMs
+			}, {
+				sessionSpawnContext: buildSubagentExecutionSessionSpawnContext({
+					enabled: isExecutionIdentityCollectionEnabled(cfg),
+					backend: "subagent",
+					parentAgentId: requesterAgentId,
+					requesterRef: requesterInternalKey,
+					controllerRef: ownership.controllerSessionKey,
+					depth: childDepth,
+					maxDepth: maxSpawnDepth,
+					targetAgentId,
+					sandbox: sandboxMode,
+					inheritedToolAllowlist: ctx.inheritedToolAllowlist,
+					inheritedToolDenylist: delegation.inheritedToolDenylist
+				}),
+				parentExecutionIdentityToken: readParentExecutionIdentity(ctx)
+			}), {
+				authorization: childLaunch.authorization,
+				gatewayContextResolver,
+				requester,
+				preparedLaunch: launchContext.preparedLaunch
+			})));
+			acceptedChildRunId = readGatewayRunId(launch.response) ?? childIdem;
+			cleanupOwner?.bindAcceptedRun(acceptedChildRunId);
+			return launch;
+		};
+		const spawnLifecycle = createSubagentSpawnLifecycleEmitter({
+			hookRunner,
+			childSessionKey,
+			childSessionOrigin,
+			requesterInternalKey,
+			progressOrigin,
+			targetAgentId,
+			label: label || void 0,
+			requesterOrigin,
+			requestThreadBinding,
+			spawnMode,
+			resolvedModelMetadata
+		});
+		const childTarget = {
+			childSessionKey,
+			childAgentId: targetAgentId
+		};
+		const cleanupFailedSpawn = (options) => cleanupFailedSpawnBeforeAgentStart({
+			...childTarget,
+			attachmentId,
+			emitLifecycleHooks: threadBindingReady,
+			...provisionalSessionIdentity,
+			...options,
+			isCurrent: isCleanupCurrent,
+			...cleanupOwner ? { callGateway: cleanupOwner.callGateway } : {}
+		});
+		let registrationRequired = true;
+		let acceptedRunCleanupError;
+		const adapter = {
+			retainRegistrationScope(scope) {
+				canCleanupCreatedSession = scope.canCleanupSession;
+				canAbortRegisteredRun = scope.canAbortAcceptedRun;
+				canRetireReservation = scope.canRetireReservation;
+			},
+			async initialize() {
+				const preparation = params.lightContext && preparedSpawnContext.mode === "isolated" ? void 0 : await runWithAgentToolSourceExecutionScope(assertActive, () => prepareContextEngineSubagentSpawn({
+					assertActive,
+					cfg,
+					context: preparedSpawnContext,
+					requesterInternalKey,
+					childSessionKey,
+					runTimeoutSeconds
+				}));
+				contextEnginePreparation = preparation;
+				preparationHold.prepared(preparation, isCleanupCurrent);
+				return { contextEnginePreparation };
+			},
+			async dispatchTurn() {
+				if (params.collect) return { runId: childIdem };
+				const launch = await launchChildRun(assertActive);
+				registrationRequired = launch.registrationRequired;
+				recordRequesterParticipation();
+				return { runId: readGatewayRunId(launch.response) ?? childIdem };
+			},
+			async cleanupOnFailure({ phase, state }) {
+				if (phase === "initialize") {
+					await cleanupFailedSpawn();
+					return;
+				}
+				if (phase === "register" && acceptedChildRunId && registrationRequired && isAbortCurrent()) acceptedRunCleanupError = await terminateFailedRegistrationRun({
+					childSessionKey,
+					gatewayRunId: acceptedChildRunId,
+					...provisionalSessionIdentity,
+					isCleanupCurrent,
+					isAbortCurrent,
+					cleanupOwner
+				});
+				if (!isCleanupCurrent()) await state?.contextEnginePreparation?.dispose().catch(() => {});
+				else await rollbackPreparedContextEngine(state?.contextEnginePreparation);
+				if (attachmentId && isCleanupCurrent()) await cleanupMaterializedSubagentAttachments({
+					...childTarget,
+					attachmentId,
+					isCurrent: isCleanupCurrent
+				}).catch(() => {});
+				let emitLifecycleHooks = threadBindingReady;
+				if (phase === "dispatch" && threadBindingReady) emitLifecycleHooks = !await spawnLifecycle.failed(childIdem);
+				await cleanupCreatedSession(emitLifecycleHooks);
+			}
+		};
+		cleanupUnlaunchedSession = void 0;
+		const runPipeline = () => runSpawnPipeline({
+			...withExecRequestOwners({}, readExecRequestOwners(ctx)),
+			adapter,
+			assertActive,
+			admissionReservation,
+			progressOrigin,
+			progressSessionKey: requesterInternalKey,
+			buildRegistration: (_state, runId) => {
+				if (params.collect) {
+					const latestAdmission = resolveAdmission();
+					if (!latestAdmission.ok) throw Object.assign(new Error(latestAdmission.error), { spawnStatus: "forbidden" });
+				}
+				return {
+					runId,
+					requesterTurnRunId: ctx.requesterTurnRunId,
+					nativePluginOwner: params.collect ? ctx.nativePluginOwner : void 0,
+					subagentProfile: profileReceipt,
+					...childTarget,
+					controllerSessionKey: ownership.controllerSessionKey,
+					sessionEntry: childEntry,
+					requiresCompletionAuthority: childEntry?.delegatedOperatorSource ? true : void 0,
+					requesterSessionKey: ownership.completionRequesterSessionKey,
+					requesterOrigin,
+					progressOrigin,
+					requesterDisplayKey: ownership.completionRequesterDisplayKey,
+					task: params.task,
+					taskName,
+					requesterAgentId,
+					cleanup,
+					label: label || void 0,
+					model: plan.resolvedModel,
+					agentDir: targetAgentDir,
+					workspaceDir: spawnedMetadata.workspaceDir,
+					runTimeoutSeconds,
+					expectsCompletionMessage: completionMode === "announce",
+					completionTarget: params.completionTarget,
+					completionRequesterSessionId,
+					completionRequesterLifecycleRevision,
+					spawnMode,
+					collect: params.collect === true,
+					swarmRequesterSessionKey: params.collect ? requesterInternalKey : void 0,
+					swarmLaunchIdempotencyKey: params.collect ? childIdem : void 0,
+					swarmLaunchReplayKey: params.collect ? swarmLaunchReplayKey : void 0,
+					swarmLaunchRequestFingerprint: params.collect ? params.swarmLaunchRequestFingerprint : void 0,
+					outputSchema: params.outputSchema,
+					groupId: swarmGroupId,
+					queued: params.collect === true,
+					...gatewayContextResolver ? { gatewayContextResolver } : {},
+					attachmentId,
+					retainAttachmentsOnKeep: materializedAttachments?.retainOnSessionKeep ?? false
+				};
+			}
+		});
+		const pipelineResult = await withOperatorAuthority(runPipeline);
+		if (!pipelineResult.ok) return buildSubagentSpawnFailureResult({
+			failure: pipelineResult,
+			childSessionKey,
+			childIdem,
+			acceptedRunCleanupError
+		});
+		const childRunId = pipelineResult.runId;
+		let collectorSessionKey;
+		if (params.collect && swarmGroupId && swarmSchedulerGroupKey) {
+			for (let claim = pipelineResult.registrationScope?.waitForClaim(); claim; claim = pipelineResult.registrationScope?.waitForClaim()) await claim;
+			const canLaunch = pipelineResult.registrationScope?.canLaunch() !== false;
+			if (swarmReservation?.isCurrent() !== false) {
+				const selection = {
+					operatorAuthority,
+					requesterOrigin: requester?.requesterOrigin
+				};
+				withGatewayToolOperatorContinuation(selection, () => activateSwarmRun({
+					groupId: swarmSchedulerGroupKey,
+					runId: childRunId,
+					lifecycleOwner: gatewayContextResolver ? getCanonicalGatewayContextResolver(gatewayContextResolver) : void 0,
+					...createCollectorLaunchCallbacks({
+						childRunId,
+						childSessionKey,
+						requesterSessionKey: requesterInternalKey,
+						gatewayContextResolver,
+						operatorAuthority,
+						releaseOperatorAuthority: preparationHold.releaseAuthority,
+						cleanupOwner,
+						registrationScope: pipelineResult.registrationScope,
+						preparation: pipelineResult.state.contextEnginePreparation,
+						provisionalSessionIdentity,
+						launchChildRun,
+						recordParticipant: recordRequesterParticipation,
+						emitSpawnLifecycleHooks: spawnLifecycle.spawned,
+						cleanupFailedSpawn
+					})
+				}));
+			} else {
+				if (canRetireReservation?.() !== false) swarmReservation?.withdraw();
+				if (!canLaunch && canCleanupCreatedSession?.() !== false) await rollbackPreparedContextEngine(contextEnginePreparation);
+				else await contextEnginePreparation?.dispose().catch(() => {});
+			}
+			contextEnginePreparation = void 0;
+			swarmReservationPending = false;
+			collectorSessionKey = childSessionKey;
+		} else await spawnLifecycle.spawned(childRunId);
+		await swarmReservation?.release();
+		emitSessionLifecycleEvent({
+			sessionKey: childSessionKey,
+			reason: "create",
+			parentSessionKey: requesterInternalKey,
+			label: label || void 0
+		});
+		return {
+			status: "accepted",
+			childSessionKey,
+			...label ? { label } : {},
+			...swarmGroupId ? { groupId: swarmGroupId } : {},
+			...collectorSessionKey ? { sessionKey: collectorSessionKey } : {},
+			runId: childRunId,
+			mode: spawnMode,
+			expectsCompletionMessage: completionMode === "announce",
+			completionTarget: params.completionTarget,
+			context: preparedSpawnContext.mode,
+			taskName,
+			note: [envelope.acceptedNote, preparedSpawnContext.forkFallbackNote].filter(Boolean).join(" ") || void 0,
+			...acceptedModelFields,
+			attachments: materializedAttachments?.receipt
+		};
+	} finally {
+		await cleanupUnlaunchedSession?.();
+		provisionalCleanupOpen = false;
+		preparationHold.finish();
+		admissionReservation?.release();
+		if (swarmReservationPending && canRetireReservation?.() !== false) swarmReservation?.withdraw();
+		try {
+			if (params.collect && contextEnginePreparation && canCleanupCreatedSession?.() !== false) await rollbackPreparedContextEngine(contextEnginePreparation);
+			else await contextEnginePreparation?.dispose().catch(() => {});
+		} finally {
+			await swarmReservation?.release();
+		}
+	}
+}
+
+export { SUBAGENT_SPAWN_CONTEXT_MODES, SUBAGENT_SPAWN_MODES, spawnSubagentDirect };

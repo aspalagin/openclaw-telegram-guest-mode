@@ -1,0 +1,392 @@
+import "./src-0ci69Prg.mjs";
+import { l as normalizeOptionalString } from "./string-coerce-CpTFcSwY.mjs";
+import { a as resolveRequesterPrincipalKey } from "./requester-origin-D14vAs4b.mjs";
+import { t as expectDefined } from "./expect-DkJCbmLj.mjs";
+import { t as stableStringify } from "./stable-stringify-Cy0VZ0ci.mjs";
+import { r as readSandboxRuntimeStatusesForDelivery } from "./runtime-status-D9k3E0oU.mjs";
+import { f as readToolAllowlistIntersection } from "./tool-policy-shared-FE4Neh8l.mjs";
+import { s as withPreparedSessionCapabilityRead } from "./subagent-session-store-RpZ4iGhH.mjs";
+import { n as normalizeMessageChannel } from "./message-channel-core-VKEeJ2wM.mjs";
+import "./tool-policy-C3S7M_on.mjs";
+import { t as normalizeChatType } from "./chat-type-BzCV5nTQ.mjs";
+import { n as combineChannelAdmissionEvidence } from "./admission-evidence-BHdS67mZ.mjs";
+import { n as combineGatewayLocalUserIngress } from "./local-user-ingress-CByx478N.mjs";
+import { n as channelRouteDedupeKey } from "./channel-route-C0_dHzX-.mjs";
+import { o as resolveGlobalSingleton } from "./global-singleton-DolL9xGt.mjs";
+import "./message-channel-BEGqjmZ5.mjs";
+import { t as replyCallbackCustody } from "./reply-callback-custody-HLqN_TWY.mjs";
+import { a as resolveReplyPersonalToolTargets, i as resolveReplyOperatorAuthorityKey, o as resolveReplyToolAuthorityContext } from "./reply-tool-authority-DRvWtE_f.mjs";
+import { t as _usingCtx } from "./usingCtx-D9yZzTmL.mjs";
+
+//#region src/auto-reply/reply/queue/types.ts
+var FollowupRunDeferredError = class extends Error {
+	constructor(message = "Follow-up run deferred") {
+		super(message);
+		this.name = "FollowupRunDeferredError";
+	}
+};
+function bindReplyOperationQueueDisposition(run, state) {
+	const observe = run.onQueueDisposition;
+	run.onQueueDisposition = (disposition) => {
+		if (state) state.followupQueueDisposition = disposition;
+		observe?.(disposition);
+		if (state && (disposition !== "queue-cap-old" || state.admission?.status !== "accepted")) state.admission = {
+			status: "skipped",
+			reason: "queue-cap"
+		};
+	};
+}
+function bindQueuedGroupHistory(run, history) {
+	if (history) Object.defineProperty(run, "pendingGroupHistory", { value: history });
+}
+function isFollowupRunAborted(run) {
+	return !run.controllerInput?.custody.cancellationRetired && (run.abortSignal?.aborted === true || run.controllerInput?.abortSignal.aborted === true) || run.queueAbortSignal?.aborted === true || run.operatorAuthority?.signal?.aborted === true;
+}
+function resolveFollowupAbortSignal(run) {
+	const signals = [
+		run.controllerInput?.custody.cancellationRetired ? void 0 : run.abortSignal,
+		run.controllerInput?.custody.cancellationRetired ? void 0 : run.controllerInput?.abortSignal,
+		run.queueAbortSignal,
+		run.operatorAuthority?.signal
+	].filter((signal) => signal !== void 0);
+	return signals.length > 1 ? AbortSignal.any(signals) : signals[0];
+}
+
+//#region src/auto-reply/reply/queue/delivery-context.ts
+function hasPreparedCurrentTurnImages(run) {
+	return run.currentTurnImagesPrepared === true;
+}
+const queuedAdmissionOwnerState = resolveGlobalSingleton(Symbol.for("openclaw.queuedAdmissionOwnerState"), () => ({
+	keys: /* @__PURE__ */ new WeakMap(),
+	nextId: 1
+}));
+function resolveTurnAdoptionLifecycleDeliveryKey(lifecycle) {
+	if (!lifecycle) return "";
+	const explicitOwnerKey = lifecycle.ownerKey ?? "";
+	if (lifecycle.admission !== "exclusive") return explicitOwnerKey;
+	let admissionOwnerKey = queuedAdmissionOwnerState.keys.get(lifecycle);
+	if (!admissionOwnerKey) {
+		admissionOwnerKey = `admission:${queuedAdmissionOwnerState.nextId++}`;
+		queuedAdmissionOwnerState.keys.set(lifecycle, admissionOwnerKey);
+	}
+	return JSON.stringify([explicitOwnerKey, admissionOwnerKey]);
+}
+function resolveFollowupAuthorizationKey(run) {
+	const execution = run.run;
+	return JSON.stringify([
+		resolveRequesterPrincipalKey({
+			...execution,
+			messageChannel: run.originatingChannel,
+			operatorAuthority: run.operatorAuthority
+		}),
+		resolveReplyOperatorAuthorityKey(run.operatorAuthority),
+		stableStringify(run.operatorAuthority?.participationCeiling ?? null),
+		execution.senderId ?? "",
+		execution.mcpRequesterProfileId ?? "",
+		JSON.stringify(execution.channelContext ?? null),
+		stableStringify(execution.conversationToolPolicy ?? null),
+		execution.senderE164 ?? "",
+		execution.senderIsOwner === true,
+		Boolean(run.createChannelCronAuthority),
+		Boolean(run.createPersonalCronEditor),
+		execution.execOverrides?.host ?? "",
+		execution.execOverrides?.security ?? "",
+		execution.execOverrides?.ask ?? "",
+		execution.execOverrides?.node ?? "",
+		execution.execOverrides?.nodeCwd ?? "",
+		execution.bashElevated?.enabled === true,
+		execution.bashElevated?.allowed === true,
+		execution.bashElevated?.defaultLevel ?? "",
+		execution.approvalReviewerDeviceId ?? ""
+	]);
+}
+function resolveFollowupReplyDeliveryKey(run) {
+	return JSON.stringify([
+		channelRouteDedupeKey({
+			channel: run.originatingChannel,
+			to: run.originatingTo,
+			accountId: run.originatingAccountId,
+			threadId: run.originatingThreadId
+		}),
+		run.originatingDeliveryTo ?? "",
+		resolveFollowupReplyAnchor(run) ?? "",
+		run.originatingReplyToMode ?? "",
+		run.originatingReplyThreading?.implicitCurrentMessage ?? "default",
+		normalizeMessageChannel(run.messageIdChannel ?? void 0) ?? "",
+		normalizeChatType(run.originatingChatType) ?? ""
+	]);
+}
+function resolveFollowupDeliveryStorageKey(run) {
+	const execution = run.run;
+	const provenance = execution.inputProvenance;
+	return JSON.stringify([
+		resolveFollowupReplyDeliveryKey(run),
+		hasPreparedCurrentTurnImages(run),
+		Boolean(run.userTurnTranscriptRecorder?.getPendingInputMessage?.()),
+		run.originatingChatId ?? "",
+		resolveFollowupAuthorizationKey(run),
+		run.turnAdoptionLifecycle?.ownerKey ?? "",
+		normalizeOptionalString(execution.runtimePolicySessionKey ?? execution.sessionKey) ?? "",
+		execution.provider,
+		execution.model,
+		execution.messageProvider ?? "",
+		JSON.stringify([...new Set(execution.clientCaps ?? [])].toSorted()),
+		stableStringify(execution.toolBindings ?? null),
+		execution.chatType ?? "",
+		execution.agentAccountId ?? "",
+		execution.conversationRoutePeerId ?? "",
+		execution.groupId ?? "",
+		execution.groupChannel ?? "",
+		execution.groupSpace ?? "",
+		JSON.stringify([...new Set(execution.memberRoleIds ?? [])].toSorted()),
+		execution.spawnedBy ?? "",
+		execution.traceAuthorized === true,
+		execution.traceLevelOverride ?? "",
+		execution.thinkLevel ?? "",
+		execution.thinkLevelOverride ?? "",
+		execution.fastMode ?? "",
+		execution.fastModeOverride === true,
+		execution.fastModeAutoOnSecondsOverride === true,
+		execution.fastModeAutoOnSeconds ?? "",
+		execution.verboseLevel ?? "",
+		execution.verboseLevelOverride ?? "",
+		execution.reasoningLevel ?? "",
+		execution.elevatedLevel ?? "",
+		provenance?.kind ?? "",
+		provenance?.originSessionId ?? "",
+		provenance?.sourceSessionKey ?? "",
+		provenance?.sourceChannel ?? "",
+		provenance?.sourceTool ?? "",
+		provenance?.internalPluginId ?? "",
+		stableStringify(execution.trustedInternalHandoff ?? null),
+		stableStringify(execution.scheduledToolPolicy ?? null),
+		stableStringify(execution.runtimePluginToolGrant ?? null),
+		stableStringify(run.toolsAllow ?? null),
+		stableStringify(run.toolsAllow ? readToolAllowlistIntersection(run.toolsAllow) ?? null : null),
+		run.disableTools === true,
+		execution.extraSystemPrompt ?? "",
+		execution.extraSystemPromptStatic ?? "",
+		execution.sourceReplyDeliveryMode ?? "",
+		execution.taskSuggestionDeliveryMode ?? "",
+		execution.silentReplyPromptMode ?? "",
+		execution.enforceFinalTag === true,
+		execution.skipProviderRuntimeHints === true,
+		execution.silentExpected === true,
+		run.currentInboundEventKind ?? "",
+		execution.terminalReplyExpectation ?? "",
+		execution.suppressNextUserMessagePersistence === true,
+		execution.suppressTranscriptOnlyAssistantPersistence === true,
+		execution.blockReplyBreak,
+		resolveTurnAdoptionLifecycleDeliveryKey(run.turnAdoptionLifecycle)
+	]);
+}
+async function prepareNextDeliveryGroup(readItems, assertDrainCurrent) {
+	const items = readItems().slice();
+	const assertCurrent = () => {
+		assertDrainCurrent();
+		for (const item of items) if (isFollowupRunAborted(item)) throw new FollowupRunDeferredError("Queued delivery source changed during preparation");
+	};
+	assertCurrent();
+	if (items.length <= 1) return {
+		items,
+		assertCurrent
+	};
+	const first = items[0].run;
+	const hasPersonalTools = (item) => Boolean(item.run.gatewayUiCommandTarget && !item.disableTools);
+	const statuses = items.some((item) => {
+		const { run } = item;
+		return hasPersonalTools(item) || run.agentId !== first.agentId || run.sessionKey !== first.sessionKey || run.runtimePolicySessionKey !== first.runtimePolicySessionKey || run.config.session !== first.config.session || run.config.agents !== first.config.agents || run.config.tools?.sandbox !== first.config.tools?.sandbox;
+	}) ? await readSandboxRuntimeStatusesForDelivery(items.map(({ run }) => ({
+		cfg: run.config,
+		agentId: run.agentId,
+		sessionKey: run.sessionKey,
+		classificationSessionKey: run.runtimePolicySessionKey ?? run.sessionKey
+	})), { ...process.env }, assertCurrent) : void 0;
+	return await withPreparedSessionCapabilityRead(() => {
+		const group = [];
+		let firstKey;
+		for (const [index, item] of items.entries()) {
+			const status = statuses && expectDefined(statuses[index], "prepared sandbox status");
+			const profile = status && hasPersonalTools(item) ? resolveReplyToolAuthorityContext(item, void 0, status).capabilityProfile : void 0;
+			const storageKey = resolveFollowupDeliveryStorageKey(item);
+			const personalTargets = profile ? resolveReplyPersonalToolTargets(item, profile) : void 0;
+			const key = JSON.stringify([
+				storageKey,
+				status?.deliveryPolicyKey,
+				personalTargets ? stableStringify(personalTargets.screenTarget ?? null) : void 0,
+				personalTargets?.themeProfileId ?? ""
+			]);
+			if (firstKey !== void 0 && key !== firstKey) break;
+			firstKey = key;
+			group.push(item);
+		}
+		assertCurrent();
+		return {
+			items: group,
+			assertCurrent
+		};
+	});
+}
+function resolveFollowupSourceMessageId(run) {
+	const origin = normalizeMessageChannel(run.originatingChannel);
+	const kind = run.run.inputProvenance?.kind;
+	return origin && origin === normalizeMessageChannel(run.run.messageProvider) && (kind === void 0 || kind === "external_user") ? run.messageId : void 0;
+}
+function resolveFollowupReplyAnchor(run) {
+	if (run.originatingReplyToMode === "off") return;
+	const replyToId = normalizeOptionalString(run.originatingReplyToId);
+	if (replyToId) return replyToId;
+	if (run.originatingReplyThreading?.implicitCurrentMessage === "allow") return resolveFollowupSourceMessageId(run);
+	if (normalizeMessageChannel(run.originatingChannel) !== "slack") return;
+	const threadId = run.originatingThreadId;
+	return (typeof threadId === "number" ? Number.isFinite(threadId) : normalizeOptionalString(threadId) !== void 0) ? void 0 : normalizeOptionalString(run.messageId);
+}
+function queuedContextLabel(index) {
+	return `Queued #${index + 1} context:`;
+}
+function collectCurrentInboundContext(items) {
+	const contexts = items.flatMap((item, index) => item.currentInboundContext ? [{
+		context: item.currentInboundContext,
+		index
+	}] : []);
+	if (items.length <= 1) return contexts[0]?.context;
+	const renderField = (field, assessed = false) => {
+		const blocks = contexts.flatMap(({ context, index }) => {
+			const value = assessed ? context.participationAssessed?.text ?? context.text : context[field];
+			return value ? [`${queuedContextLabel(index)}\n${value}`] : [];
+		});
+		return blocks.length > 0 ? blocks.join("\n\n") : void 0;
+	};
+	const text = renderField("text");
+	if (!text) return;
+	const resumableText = renderField("resumableText");
+	const injectedGoalContexts = [...new Set(contexts.flatMap(({ context }) => context.injectedGoalContexts ?? []))];
+	return {
+		text,
+		...resumableText ? { resumableText } : {},
+		...contexts.some(({ context }) => context.participationAssessed) ? { participationAssessed: {
+			text: renderField("text", true),
+			fragments: contexts.flatMap(({ context, index }) => [{
+				kind: "runtime-instruction",
+				text: queuedContextLabel(index)
+			}, ...context.participationAssessed?.fragments ?? context.fragments ?? [{
+				kind: "conversation-data",
+				text: context.text
+			}]])
+		} } : {},
+		fragments: contexts.flatMap(({ context, index }) => {
+			return [{
+				kind: "runtime-instruction",
+				text: queuedContextLabel(index)
+			}].concat(context.fragments ?? [{
+				kind: "conversation-data",
+				text: context.text
+			}]);
+		}),
+		promptJoiner: "\n\n",
+		...injectedGoalContexts.length > 0 ? { injectedGoalContexts } : {}
+	};
+}
+function collectReplyDisposition(items) {
+	const primary = items.at(-1)?.queuedFollowupReplyDisposition;
+	const terminalRecipients = items.slice(0, -1).flatMap((item) => {
+		const disposition = item.queuedFollowupReplyDisposition;
+		return disposition?.kind === "deliver" ? [disposition.deliver] : [];
+	});
+	if (terminalRecipients.length === 0) return primary;
+	const deliver = primary?.kind === "deliver" ? primary.deliver : void 0;
+	return {
+		kind: "deliver",
+		deliver: Object.assign(async (batch) => {
+			if (batch.completion.kind === "progress") {
+				await deliver?.(batch);
+				return;
+			}
+			const failure = (await Promise.allSettled([...terminalRecipients.map(async (recipient) => recipient({
+				...batch,
+				payloads: []
+			})), Promise.resolve().then(() => deliver?.(batch))])).find((result) => result.status === "rejected");
+			if (failure) throw failure.reason;
+		}, {
+			ownsCompletion: deliver?.ownsCompletion,
+			onYielded: deliver?.onYielded ? (runId) => Promise.all([...terminalRecipients, deliver].map(async (source) => source.onYielded?.(runId))) : void 0,
+			createSourceRetry: deliver?.createSourceRetry
+		})
+	};
+}
+function collectRuntimeMetadata(items, abortSignal) {
+	const currentTurnSource = items.find((item) => item.currentInboundEventKind === "room_event" || item.currentInboundAudio === true || Boolean(item.currentInboundContext));
+	const authoritySource = items.at(-1);
+	const terminalObservers = items.flatMap((item) => item.runObservers?.onAgentRunTerminalOutcome ? [item.runObservers.onAgentRunTerminalOutcome] : []);
+	const groupParticipation = items.length > 0 && items.every((item) => item.groupParticipation) ? items.at(-1)?.groupParticipation : void 0;
+	const deliveryCorrelations = items.flatMap((item) => item.deliveryCorrelations ?? []);
+	const callbackCustodies = items.flatMap((item) => {
+		const custody = item[replyCallbackCustody];
+		return custody ? [custody] : [];
+	});
+	const explicitSkillSelections = [...new Map(items.flatMap((item) => item.explicitSkillSelections ?? []).map((selection) => [selection.path, selection])).values()];
+	return {
+		groupParticipation,
+		sourceTurnId: authoritySource?.sourceTurnId,
+		createChannelCronAuthority: authoritySource?.createChannelCronAuthority,
+		createPersonalCronEditor: authoritySource?.createPersonalCronEditor,
+		readAdmissionConfig: authoritySource?.readAdmissionConfig,
+		operatorAuthority: authoritySource?.operatorAuthority,
+		personalBootstrapEligible: items.length > 0 && items.every((item) => item.personalBootstrapEligible === true) ? true : void 0,
+		currentInboundEventKind: currentTurnSource?.currentInboundEventKind,
+		currentInboundAudio: currentTurnSource?.currentInboundAudio,
+		currentInboundContext: collectCurrentInboundContext(items),
+		explicitSkillSelections: explicitSkillSelections.length > 0 ? explicitSkillSelections : void 0,
+		channelAdmissionEvidence: combineChannelAdmissionEvidence(items.map((item) => item.channelAdmissionEvidence)),
+		gatewayLocalUserIngress: combineGatewayLocalUserIngress(items.map((item) => item.gatewayLocalUserIngress)),
+		toolsAllow: authoritySource?.toolsAllow,
+		disableTools: authoritySource?.disableTools,
+		abortSignal,
+		queueAbortSignal: items.find((item) => item.queueAbortSignal)?.queueAbortSignal,
+		deliveryCorrelations: deliveryCorrelations.length > 0 ? deliveryCorrelations : void 0,
+		[replyCallbackCustody]: callbackCustodies.length > 0 ? { retain: () => {
+			try {
+				var _usingCtx$1 = _usingCtx();
+				const holds = _usingCtx$1.u(new DisposableStack());
+				for (const custody of callbackCustodies) holds.defer(custody.retain());
+				const retained = holds.move();
+				return () => retained.dispose();
+			} catch (_) {
+				_usingCtx$1.e = _;
+			} finally {
+				_usingCtx$1.d();
+			}
+		} } : void 0,
+		turnAdoptionLifecycle: items.length === 1 ? items[0]?.turnAdoptionLifecycle : void 0,
+		replyOperationRunStates: items.flatMap((item) => item.replyOperationRunStates ?? []),
+		queuedFollowupReplyDisposition: collectReplyDisposition(items),
+		runObservers: terminalObservers.length === 0 ? authoritySource?.runObservers : {
+			...authoritySource?.runObservers,
+			onAgentRunTerminalOutcome: (outcome) => {
+				const failures = [];
+				for (const observer of terminalObservers) try {
+					observer(outcome);
+				} catch (error) {
+					failures.push(error);
+				}
+				if (failures.length > 0) throw failures[0];
+			}
+		}
+	};
+}
+function getFollowupOriginRouting(source) {
+	return {
+		originatingChannel: source.originatingChannel,
+		originatingTo: source.originatingTo,
+		originatingDeliveryTo: source.originatingDeliveryTo,
+		originatingAccountId: source.originatingAccountId,
+		originatingThreadId: source.originatingThreadId,
+		originatingChatId: source.originatingChatId,
+		originatingReplyToId: source.originatingReplyToId,
+		originatingReplyToMode: source.originatingReplyToMode,
+		originatingReplyThreading: source.originatingReplyThreading,
+		originatingChatType: source.originatingChatType
+	};
+}
+
+export { queuedContextLabel as a, resolveFollowupReplyAnchor as c, FollowupRunDeferredError as d, bindQueuedGroupHistory as f, resolveFollowupAbortSignal as h, prepareNextDeliveryGroup as i, resolveFollowupReplyDeliveryKey as l, isFollowupRunAborted as m, getFollowupOriginRouting as n, resolveFollowupAuthorizationKey as o, bindReplyOperationQueueDisposition as p, hasPreparedCurrentTurnImages as r, resolveFollowupDeliveryStorageKey as s, collectRuntimeMetadata as t, resolveFollowupSourceMessageId as u };

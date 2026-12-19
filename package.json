@@ -1,6 +1,6 @@
 {
   "name": "openclaw-telegram-guest-mode",
-  "version": "1.5.5",
+  "version": "1.6.0-beta.1",
   "private": false,
   "description": "Telegram Bot API guest-query support for OpenClaw as a portable dist patch layer (placeholder/edit, rich replies, sub-agent finals with owner tool access, media via staging chat).",
   "type": "module",
@@ -33,7 +33,9 @@
     "CHANGELOG.md",
     "HOTFIX_NOTES.md",
     "LICENSE",
-    "tests/"
+    "tests/",
+    "modules-dec/",
+    "upstream/"
   ],
   "engines": {
     "node": ">=22"
@@ -47,7 +49,10 @@
     "test:child-followup": "node tests/guest-child-followup.test.mjs",
     "test:policy": "node tests/guest-policy.test.mjs",
     "test:unsupported": "node tests/unsupported.test.mjs",
-    "test:kit": "node tests/kit.test.mjs"
+    "test:kit": "node tests/kit.test.mjs",
+    "dry-run:12.15": "node scripts/guest-2026-12-15.mjs plan",
+    "apply:12.15": "node scripts/guest-2026-12-15.mjs apply",
+    "check:installed:12.15": "node scripts/guest-2026-12-15.mjs check"
   },
   "license": "MIT"
 }

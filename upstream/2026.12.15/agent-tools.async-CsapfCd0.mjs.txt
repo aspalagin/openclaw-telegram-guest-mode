@@ -1,0 +1,1150 @@
+import { i as messageToolOwnsVisibleReply } from "./source-reply-delivery-mode-DvlOlfLo.mjs";
+import { T as selectLiveRuntimeConfig, a as getRuntimeConfigSnapshot, n as createRuntimeConfigReader } from "./runtime-snapshot-DiEq4MFk.mjs";
+import { S as resolveSessionAgentId } from "./agent-scope-config-DfKcTXHF.mjs";
+import { a as readScheduledOccurrenceAutomationsScope, n as readScheduledAutomationsSelfJobId, r as readScheduledIngressAutomationsScope, u as readScheduledToolTargets } from "./execution-context-registry-MyNB5pBG.mjs";
+import { n as resolveEventSessionRoutingPolicy } from "./event-session-routing-BTsLWxy5.mjs";
+import { i as mergeGatewayAgentCliPath } from "./openclaw-cli-shim-D2nUr-TU.mjs";
+import { t as appendRuntimePluginToolGrant } from "./tool-grant-allowlist-lk2JbSEs.mjs";
+import { o as getPluginToolMeta } from "./tool-metadata-BPQgToU_.mjs";
+import { w as readSessionForkSource } from "./input-provenance-BIqYY_sR.mjs";
+import "./message-channel-BEGqjmZ5.mjs";
+import { i as isAgentToolRepeatGuardEnabled } from "./agent-scope-CSkFKJAN.mjs";
+import { A as isToolWrappedWithBeforeToolCallHook, a as bindAssembledAgentToolActionDescriptor, s as copyAgentToolMetadata, x as pinExecToolTarget } from "./agent-tool-metadata-ODwKpyT6.mjs";
+import { i as resolveGatewayMessageChannel } from "./message-channel-normalize-DhNiAvNf.mjs";
+import { t as bindAgentToolSourceExecutionGuard } from "./agent-tool-source-execution-guard-B2VioFvL.mjs";
+import { o as rewrapToolWithBeforeToolCallHook } from "./agent-tools.before-tool-call.wrapper-DKiwHqEr.mjs";
+import { a as resolveConversationToolPolicies, n as createDelegatedToolExecutionAssertion, r as isConversationToolAllowed, t as buildConversationToolPolicyPipelineSteps } from "./conversation-tool-policy-pipeline-BL3y8gNt.mjs";
+import { a as toolPolicyNames } from "./tool-operation-identity-CQBFTxWs.mjs";
+import { c as hasRestrictiveAllowPolicy, d as toolPolicyRestrictsTools, o as expandPolicyWithPluginGroups, r as buildPluginToolGroups, t as DEFAULT_PLUGIN_TOOLS_ALLOWLIST_ENTRY, u as replaceWithEffectiveToolAllowlist } from "./tool-policy-C3S7M_on.mjs";
+import { a as getGatewayToolCallerIdentity, v as wrapToolWithGatewayCallerIdentity } from "./gateway-caller-context-DweTcw3g.mjs";
+import { i as resolveSessionFullAccessConsent } from "./permission-selection-D5DSMgGk.mjs";
+import { o as prepareExecApprovalsCurrentRead, r as loadExecApprovals } from "./exec-approvals-store-8MA4j7nf.mjs";
+import "./exec-approvals-Ca4vczlq.mjs";
+import { r as captureOpenClawStateWorkerContext } from "./openclaw-state-worker-context-OLt2XU1k.mjs";
+import { t as prepareExecDefaults } from "./exec-defaults-CLcmrPu3.mjs";
+import { i as isGatewayToolAllowedWithoutAction, t as applyGatewayToolPolicy } from "./gateway-tool-policy-CRZzGhC3.mjs";
+import { n as resolveExecToolConfig, r as resolveModelExecCeilings } from "./lazy-exec-tool-nKPtDa_Z.mjs";
+import { d as withSandboxRuntimeStatusInWorker, o as resolveSandboxRuntimeStatus } from "./runtime-status-D9k3E0oU.mjs";
+import { a as resolveSessionPermissionCoreToolPolicy, i as resolveEffectiveSessionReadOnly, r as projectEffectiveExecPolicy } from "./session-permission-exec-mode-DVjh0Bo7.mjs";
+import { l as isRecord } from "./record-coerce-BTbqdJ3-.mjs";
+import { n as registerPluginMetadataProcessMemoLifecycleClear } from "./plugin-metadata-lifecycle-CZ-JhIFE.mjs";
+import { i as finalizeAgentToolAvailability, n as bindAgentToolExecutionSchema } from "./agent-tool-availability-Dwck3H-i.mjs";
+import { a as wrapToolWithAbortSignal } from "./agent-tools.abort-DiQ0_X1U.mjs";
+import { t as applyToolAvailabilityDescriptions } from "./agent-tools.deferred-followup-BgIvRitJ.mjs";
+import { t as filterToolsByMessageProvider } from "./agent-tools.message-provider-policy-RMbWKuo6.mjs";
+import { n as CORE_TOOL_DEFINITIONS } from "./tool-catalog-BVOxJzQk.mjs";
+import { r as filterToolsByPolicy } from "./tool-operation-policy-D__OAUM2.mjs";
+import { r as createToolPolicyMatcher } from "./tool-policy-match-CL9e_wI8.mjs";
+import { a as createToolExecutionMatcher, d as normalizeToolPolicyName, o as expandToolGroups } from "./tool-policy-shared-FE4Neh8l.mjs";
+import { r as githubPublishToolDefinition } from "./github-publish-tool-1fByxplP.mjs";
+import { a as warnIfMemoryFlushFileWriterUnavailable, i as resolveMemoryFlushToolSetup, n as assertMemoryFlushPersistenceToolAvailable, r as projectMemoryFlushTools } from "./agent-tools.memory-flush-B-OJ-uL0.mjs";
+import { r as resolveLocalModelLeanPreserveToolNames, t as filterLocalModelLeanTools } from "./local-model-lean-CzZG9XFg.mjs";
+import { t as resolveNativeWebSearchRoute } from "./native-web-search-CIpAAHE4.mjs";
+import { r as mergeAgentRingZeroTools, t as getActiveAgentRingZeroTools } from "./agent-tools.ring-zero-context-Cx1ZbLhY.mjs";
+import { n as resolveTurnToolSurface, t as isHostSystemTurn } from "./agent-tools.turn-authority-9gfmpDkP.mjs";
+import { s as registerOneShotExecScopeCleanup } from "./bash-process-control-BHJlxVUY.mjs";
+import { n as resolveProcessToolScopeKey } from "./bash-process-scope-TNPsZ56z.mjs";
+import { d as resolveSessionPlacementComputer, i as resolveConversationCapabilityProfile, n as prepareDelegatedToolDenyFloor, t as prepareConversationCapabilityProfile } from "./conversation-capability-profile-BDUyX4FA.mjs";
+import { t as applyDelegationCapability } from "./delegation-capability-B9fus2_6.mjs";
+import { i as resolveGatewayExecAuthority } from "./execution-authority-xnylBqK9.mjs";
+import { t as buildHarnessHostRequester } from "./host-requester-BQnvsKop.mjs";
+import { i as isWorkspaceReadTool, o as wrapReadSourceCapture, t as bindMemoryImportWorkspace } from "./knowledge-memory-scribe-DKb-Bdr5.mjs";
+import { r as isMemoryScribeSelection } from "./knowledge-scribe-scope-DBE4pRf4.mjs";
+import { t as createMemoryWriteProvenanceObserver } from "./memory-write-provenance-B1S60_u_.mjs";
+import { a as prepareSessionToolListingClientCaps, i as gateToolsByClientCaps } from "./scheduled-owner-tool-guard-DImvVv0s.mjs";
+import { a as filterParticipationTools, s as gateParticipationTool, u as participationAllowsTool } from "./participation-ceiling-CWbZcqW4.mjs";
+import { c as normalizeOptionalLowercaseString } from "./string-coerce-CpTFcSwY.mjs";
+import { r as resolveImageSanitizationLimits } from "./image-sanitization-Cd9eCNMs.mjs";
+import { a as resolveToolFsConfig } from "./tool-fs-policy-CyRFnV5U.mjs";
+import { n as resolveSandboxFileIdentity } from "./file-mutation-identity-Bj2q4fct.mjs";
+import { i as logWarn } from "./logger-C_oV0uvP.mjs";
+import { t as applyToolPolicyPipeline } from "./tool-policy-pipeline-DqpvIXuK.mjs";
+import { t as resolveScheduledToolCallerContext } from "./scheduled-tool-policy-By8Qcj_6.mjs";
+import { r as subagentAttachmentRootForRun } from "./subagent-attachment-paths-D9kJEpO2.mjs";
+import { t as applySwarmCollectorToolContract } from "./swarm-collector-capability-CO3TXsKy.mjs";
+import { t as buildDeclaredToolAllowlistContext } from "./tool-policy-declared-context-Buj-w3BK.mjs";
+import { i as resolveToolSearchConfig, r as listsFixedToolSet, t as boundPreparedToolSearchConfig } from "./tool-search-config-DYXRyogo.mjs";
+import { i as TOOL_SEARCH_CONTROL_TOOL_NAMES } from "./tool-search-protocol-DfRnBvkL.mjs";
+import { n as createToolSearchTools } from "./tool-search-DjTHOQN6.mjs";
+import { t as AUTOMATIONS_TOOL_NAME } from "./automations-tool-name-BUsfBpGO.mjs";
+import { p as replaceWithEffectiveCronCreatorToolAllowlist } from "./cron-tool-creator-cap-CS3OoPrp.mjs";
+import { n as getSessionRowProjection } from "./session-row-projection-access-w2LnU_PB.mjs";
+import { t as captureSessionPortalTarget } from "./session-portal-target-DJEekRlp.mjs";
+import { c as resolveGatewayOwnerOnlyToolDenylist, i as assertGatewayOwnerToolAuthority, l as resolveOperatorScopedToolDenylist } from "./dangerous-tools-OLl9RY0z.mjs";
+import { a as bindCronRequesterGrant, r as bindCronManagementGrant, t as bindActiveCronCreatorAuthorityResolver } from "./cron-creator-authority-context-Dk4j71YJ.mjs";
+import { a as getInProcessGatewayToolContext } from "./in-process-gateway-CgNx9E_4.mjs";
+import { t as withPreparedToolConstruction } from "./tool-construction-preparation-C1DGK3R6.mjs";
+import { getPublishedRuntimeToolInputSchema, normalizeToolParameterSchema, publishRuntimeToolInputSchema } from "@openclaw/ai/internal/tool-schema";
+
+//#region src/agents/agent-tools.caller.ts
+function createCodingToolsGatewayCaller(params) {
+	const { options, agentId, sessionKey, capabilityProfile } = params;
+	const toolMetadata = /* @__PURE__ */ new Map();
+	for (const tool of params.tools ?? []) {
+		const meta = getPluginToolMeta(tool);
+		if (meta) for (const id of toolPolicyNames(tool)) toolMetadata.set(normalizeToolPolicyName(id), {
+			pluginId: meta.pluginId,
+			...meta.ownerUnverified ? { ownerUnverified: true } : {}
+		});
+	}
+	const activeCaller = getGatewayToolCallerIdentity();
+	const delegationAssertionForTool = createDelegatedToolExecutionAssertion({
+		config: options?.config,
+		capabilityProfile
+	});
+	const settleBatch = capabilityProfile.policy.requesterPolicySource === "completion-handoff" ? options?.trustedInternalHandoff?.settleBatch : void 0;
+	const identity = options && agentId && sessionKey?.trim() ? {
+		agentId,
+		sessionKey: sessionKey.trim(),
+		readOnly: params.readOnly,
+		requesterOrigin: activeCaller?.agentId === agentId && activeCaller.sessionKey === sessionKey.trim() ? activeCaller.requesterOrigin ?? capabilityProfile.requesterOrigin : capabilityProfile.requesterOrigin,
+		sessionEventToolsAllow: params.sessionEventSourcePolicy?.toolsAllow,
+		...params.sessionEventSourcePolicy ? { sessionEventToolsAllowHostPrepared: true } : {},
+		...!options.sessionEventSourcePolicy && options.toolPolicyScope === "conversation" && !toolPolicyRestrictsTools(capabilityProfile.policy.groupPolicy) && !toolPolicyRestrictsTools(capabilityProfile.policy.senderPolicy) ? { sessionEventToolsAllowSessionScoped: true } : {},
+		...options.sessionEventSteerEligible ? { sessionEventSteerEligible: options.sessionEventSteerEligible } : {},
+		...options.sessionEventSteerNarrowed ? { sessionEventSteerNarrowed: options.sessionEventSteerNarrowed } : {},
+		sessionEventSettings: params.sessionEventSourcePolicy?.settings ?? { permissionMode: options.pluginExecutionAuthority?.participationCeiling ? options.sessionPermissionPolicy?.sourceMode : options.sessionPermissionPolicy?.mode },
+		...options.sourceReplyDeliveryMode === "message_tool_only" ? { sessionEventDelivery: false } : {},
+		...options.requesterModel ? { sessionEventModel: options.requesterModel } : {},
+		sessionEventCwd: options.sandbox?.enabled && options.sandbox.workspaceSource === "managed-worktree" ? void 0 : options.cwd,
+		receiptAdmissions: settleBatch?.receiptAdmission ? [settleBatch.receiptAdmission] : void 0,
+		assertToolAllowed: (toolName) => {
+			if (!isConversationToolAllowed(capabilityProfile, toolName, toolMetadata.get(normalizeToolPolicyName(toolName)))) throw new Error(`${toolName} is not allowed by this conversation's tool policy`);
+		},
+		...options.abortSignal ? { approvalSignals: [options.abortSignal] } : {},
+		turnSourceChannel: resolveGatewayMessageChannel(options.messageChannel ?? options.messageProvider),
+		turnSourceTo: options.currentMessagingTarget ?? options.currentChannelId ?? options.messageTo,
+		turnSourceAccountId: params.accountId,
+		turnSourceThreadId: options.currentThreadTs ?? options.messageThreadId
+	} : void 0;
+	return (tool) => {
+		const assertDelegationCurrent = delegationAssertionForTool?.(tool);
+		if (!identity || !assertDelegationCurrent) return wrapToolWithGatewayCallerIdentity(tool, identity);
+		const guarded = bindAgentToolSourceExecutionGuard(tool, assertDelegationCurrent);
+		return wrapToolWithGatewayCallerIdentity(isToolWrappedWithBeforeToolCallHook(guarded) ? rewrapToolWithBeforeToolCallHook(guarded) : guarded, {
+			...identity,
+			receiptAuthority: assertDelegationCurrent
+		});
+	};
+}
+
+//#region src/agents/agent-tools.execution-policy.ts
+function projectAgentToolsExecPolicy(params) {
+	const { options } = params;
+	const policy = projectEffectiveExecPolicy({
+		base: params.execConfig,
+		overrides: options?.exec,
+		permissionPolicy: options?.sessionPermissionPolicy,
+		participationCeiling: options?.pluginExecutionAuthority?.participationCeiling,
+		scheduledExecTarget: options?.scheduledToolPolicy?.execTarget,
+		modelExecCeilings: resolveModelExecCeilings({
+			cfg: options?.config,
+			agentId: params.agentId,
+			modelProvider: params.model.provider,
+			modelId: params.model.id
+		})
+	});
+	const sessionFullAccessConsent = policy.security === "full" && policy.ask === "off" && resolveSessionFullAccessConsent({
+		sessionId: options?.sessionId,
+		permissionMode: options?.sessionPermissionPolicy?.mode,
+		fullAccessConsentSessionId: options?.sessionPermissionPolicy?.fullAccessConsentSessionId
+	}) !== void 0;
+	return {
+		...policy,
+		sessionFullAccessConsent
+	};
+}
+function captureLocalBrowserLoopbackConfig(config) {
+	const readConfig = config ? createRuntimeConfigReader(config) : () => selectLiveRuntimeConfig();
+	const capturedConfig = readConfig();
+	return () => {
+		if (readConfig() !== capturedConfig) throw new Error("Automatic loopback preview policy changed; retry with the current tool catalog");
+	};
+}
+function canPrepareLocalBrowserLoopback(params) {
+	return !params.sandboxed && !params.workspaceOnly && params.options?.config?.browser?.ssrfPolicy === void 0 && isConversationToolAllowed(params.capabilityProfile, "exec") && (params.options?.nativeHarnessExecution === true || isGatewayToolAllowedWithoutAction("exec", params.options?.config));
+}
+function prepareLocalBrowserLoopbackPolicy(params, sandbox) {
+	if (!canPrepareLocalBrowserLoopback(params) || sandbox?.sandboxed) return;
+	const sessionPermissionPolicy = params.options?.sessionPermissionPolicy;
+	const preparation = prepareExecDefaults({
+		cfg: params.options?.config,
+		execApprovals: params.execApprovals,
+		agentId: params.capabilityProfile.policy.agentId,
+		sessionKey: params.options?.sessionKey,
+		sandboxAvailable: false,
+		sessionEntry: sessionPermissionPolicy ? { permissionMode: sessionPermissionPolicy.mode } : void 0,
+		execOverrides: params.effectiveExecPolicy
+	}, sandbox);
+	const possible = preparation.kind === "resolved" ? preparation.defaults : preparation.resolve({ version: 1 });
+	return possible.effectiveHost === "gateway" && possible.security === "full" && possible.ask === "off" ? preparation : void 0;
+}
+function createLocalBrowserLoopbackAssertion(params, readExecApprovals, preparation = prepareLocalBrowserLoopbackPolicy(params)) {
+	if (!preparation) return;
+	const assertConfigCurrent = params.assertConfigCurrent ?? captureLocalBrowserLoopbackConfig(params.options?.config);
+	assertConfigCurrent();
+	const resolve = preparation.kind === "resolved" ? () => preparation.defaults : () => preparation.resolve(readExecApprovals?.() ?? params.execApprovals ?? loadExecApprovals());
+	const allowed = () => {
+		const current = resolve();
+		return current.security === "full" && current.ask === "off";
+	};
+	if (!allowed()) return;
+	return () => {
+		params.options?.abortSignal?.throwIfAborted();
+		params.options?.assertInvocationCurrent?.();
+		assertConfigCurrent();
+		if (!allowed()) throw new Error("Automatic loopback preview requires current unrestricted local execution");
+	};
+}
+function createLocalBrowserLoopbackPreparation(params) {
+	if (!canPrepareLocalBrowserLoopback(params)) return;
+	const pending = {
+		assertCurrent: void 0,
+		sync() {
+			try {
+				const policy = prepareLocalBrowserLoopbackPolicy(params, params.options?.sessionKey ? resolveSandboxRuntimeStatus({
+					cfg: params.options.config,
+					agentId: params.capabilityProfile.policy.agentId,
+					sessionKey: params.options.sessionKey
+				}) : void 0);
+				if (policy) pending.assertCurrent = createLocalBrowserLoopbackAssertion(params, loadExecApprovals, policy);
+			} catch {
+				pending.assertCurrent = void 0;
+			}
+		},
+		async prepare(shared) {
+			try {
+				const prepare = async (sandbox) => {
+					const policy = prepareLocalBrowserLoopbackPolicy(params, sandbox);
+					if (!policy) return;
+					const read = policy.kind === "needs-approvals" ? await prepareExecApprovalsCurrentRead(captureOpenClawStateWorkerContext({ env: shared.env })) : void 0;
+					shared.assertCurrent();
+					pending.assertCurrent = createLocalBrowserLoopbackAssertion(params, read, policy);
+				};
+				if (params.options?.sessionKey) await withSandboxRuntimeStatusInWorker({
+					cfg: params.options.config,
+					agentId: params.capabilityProfile.policy.agentId,
+					sessionKey: params.options.sessionKey
+				}, shared, prepare);
+				else await prepare();
+			} catch {
+				pending.assertCurrent = void 0;
+			}
+			shared.assertCurrent();
+		}
+	};
+	return pending;
+}
+
+//#region src/agents/agent-tools.finalize.ts
+function createSchemaMemo() {
+	return {
+		normalized: /* @__PURE__ */ new WeakMap(),
+		published: /* @__PURE__ */ new WeakMap()
+	};
+}
+let processSchemas = createSchemaMemo();
+let snapshotSchemas = /* @__PURE__ */ new WeakMap();
+registerPluginMetadataProcessMemoLifecycleClear(() => {
+	processSchemas = createSchemaMemo();
+	snapshotSchemas = /* @__PURE__ */ new WeakMap();
+});
+function isObjectSchemaWithNoRequiredParams(schema) {
+	if (!isRecord(schema)) return false;
+	const type = schema.type;
+	if (!(type === "object" || Array.isArray(type) && type.some((entry) => entry === "object"))) return false;
+	return !schemaHasRequiredParams(schema);
+}
+function schemaHasRequiredParams(schema) {
+	if (Array.isArray(schema.required) && schema.required.length > 0) return true;
+	for (const key of [
+		"allOf",
+		"anyOf",
+		"oneOf"
+	]) {
+		const variants = schema[key];
+		if (!Array.isArray(variants)) continue;
+		if (variants.some((variant) => isRecord(variant) && schemaHasRequiredParams(variant))) return true;
+	}
+	return false;
+}
+function bindToolParameterSchema(tool, parameters) {
+	const normalized = {
+		...tool,
+		parameters
+	};
+	if (isObjectSchemaWithNoRequiredParams(parameters)) normalized.prepareArguments = (args) => {
+		const prepared = tool.prepareArguments ? tool.prepareArguments(args) : args;
+		return prepared === null || prepared === void 0 ? {} : prepared;
+	};
+	return copyAgentToolMetadata(tool, normalized);
+}
+function publishParameters(memo, parameters, name) {
+	if (getPublishedRuntimeToolInputSchema(parameters)) return parameters;
+	const cached = memo.published.get(parameters);
+	if (cached) return cached;
+	const projected = publishRuntimeToolInputSchema(parameters, `${name}.parameters`, name);
+	if (projected.violations.length > 0 || !isRecord(projected.schema)) return parameters;
+	memo.published.set(parameters, projected.schema);
+	return projected.schema;
+}
+function finalizeAgentTools(options) {
+	finalizeAgentToolAvailability(options.tools, { beforeNormalization: true });
+	const pluginMetadataSnapshot = options.preparedModelRuntime?.metadataSnapshot;
+	const memo = pluginMetadataSnapshot ? snapshotSchemas.get(pluginMetadataSnapshot) ?? createSchemaMemo() : processSchemas;
+	if (pluginMetadataSnapshot) snapshotSchemas.set(pluginMetadataSnapshot, memo);
+	const key = JSON.stringify([
+		options.modelProvider,
+		options.modelId,
+		options.modelApi,
+		options.modelCompat
+	]);
+	const normalized = options.tools.map((tool) => {
+		if (!tool.parameters || typeof tool.parameters !== "object") return bindToolParameterSchema(tool, tool.parameters);
+		let variants = memo.normalized.get(tool.parameters);
+		if (!variants) {
+			variants = /* @__PURE__ */ new Map();
+			memo.normalized.set(tool.parameters, variants);
+		}
+		let parameters = variants.get(key);
+		if (parameters === void 0) {
+			parameters = publishParameters(memo, normalizeToolParameterSchema(tool.parameters, {
+				modelProvider: options.modelProvider,
+				modelId: options.modelId,
+				modelCompat: options.modelCompat,
+				toolName: tool.name
+			}), tool.name);
+			variants.set(key, parameters);
+		}
+		return bindToolParameterSchema(tool, parameters);
+	});
+	options.recordToolPrepStage?.("schema-normalization");
+	const hookOptions = {
+		emitDiagnostics: options.emitBeforeToolCallDiagnostics,
+		...options.approvalMode ? { approvalMode: options.approvalMode } : {}
+	};
+	const hookContext = options.hookContext.config || !options.config ? options.hookContext : {
+		...options.hookContext,
+		config: options.config
+	};
+	const withHooks = options.wrapBeforeToolCallHook === false ? normalized : normalized.map((tool) => typeof options.wrapBeforeToolCallHook === "function" && !options.wrapBeforeToolCallHook(tool) ? tool : rewrapToolWithBeforeToolCallHook(tool, hookContext, hookOptions));
+	options.recordToolPrepStage?.("tool-hooks");
+	const abortSignal = options.abortSignal;
+	const withAbort = abortSignal ? withHooks.map((tool) => wrapToolWithAbortSignal(tool, abortSignal)) : withHooks;
+	options.recordToolPrepStage?.("abort-wrappers");
+	const finalized = applyToolAvailabilityDescriptions(withAbort);
+	options.recordToolPrepStage?.("deferred-followup-descriptions");
+	return finalized.map((tool, index) => {
+		const canonicalParameters = options.tools[index]?.parameters ?? tool.parameters;
+		const parameters = publishParameters(memo, tool.parameters, tool.name);
+		const outputSchema = tool.outputSchema ? publishParameters(memo, tool.outputSchema, tool.name) : void 0;
+		const projected = parameters === tool.parameters && outputSchema === tool.outputSchema ? tool : copyAgentToolMetadata(tool, {
+			...tool,
+			parameters,
+			outputSchema
+		});
+		return parameters === canonicalParameters ? projected : bindAgentToolExecutionSchema(projected, canonicalParameters);
+	});
+}
+
+//#region src/agents/agent-tools.inheritance.ts
+function captureChildToolAllowlist(params) {
+	const { options, capabilityProfile } = params;
+	const captureAllowlist = capabilityProfile.policy.inheritancePolicies.some(hasRestrictiveAllowPolicy);
+	const extraNames = options?.additionalInheritedToolNamesRef ?? [];
+	extraNames.length = 0;
+	if ((captureAllowlist || options?.additionalInheritedToolNamesRef) && params.includeOpenClawTools && !params.isMemoryFlushRun && options?.githubPublicationAvailable === false) {
+		const permitted = filterToolsByMessageProvider([githubPublishToolDefinition], options?.toolPolicyMessageProvider ?? options?.messageProvider).filter(({ name }) => isConversationToolAllowed(capabilityProfile, name));
+		extraNames.push(...applyGatewayToolPolicy(permitted, options?.config).map((tool) => tool.name));
+	}
+	const grant = params.delegatedToolDenyFloor;
+	if (!captureAllowlist && !grant?.allow) return;
+	const ordinary = params.inheritedToolAllowlist;
+	const initial = [...params.tools, ...extraNames.map((name) => ({ name }))];
+	if (!grant?.allow) {
+		replaceWithEffectiveToolAllowlist(ordinary, initial);
+		return;
+	}
+	const refresh = (tools) => {
+		if (grant.requesterAllow) replaceWithEffectiveToolAllowlist(grant.requesterAllow, tools);
+		if (!captureAllowlist) return;
+		grant.fallbackDeny = [];
+		const groups = buildPluginToolGroups({
+			tools,
+			toolMeta: getPluginToolMeta
+		});
+		const fallback = grant.continuation ? capabilityProfile.policy.inheritedToolPolicyForSpawn : void 0;
+		replaceWithEffectiveToolAllowlist(ordinary, filterToolsByPolicy(tools, expandPolicyWithPluginGroups(fallback, groups)));
+		if (!ordinary.length) {
+			grant.fallbackDeny.push("*");
+			return;
+		}
+		const configured = createToolPolicyMatcher(expandPolicyWithPluginGroups({
+			allow: ordinary,
+			deny: [...params.inheritedToolDenylist]
+		}, groups));
+		const exact = createToolExecutionMatcher(ordinary);
+		for (const { id } of CORE_TOOL_DEFINITIONS) if (configured(id) && !exact(id)) grant.fallbackDeny.push(id);
+	};
+	refresh(initial);
+	return refresh;
+}
+
+//#region src/agents/agent-tools.model-provider-policy.ts
+function applyModelProviderToolPolicy(toolsInput, params) {
+	const tools = filterLocalModelLeanTools({
+		tools: toolsInput,
+		config: params?.config,
+		agentId: params?.agentId,
+		sessionKey: params?.sessionKey,
+		preserveToolNames: params?.localModelLeanPreserveToolNames ?? params?.runtimeToolAllowlist
+	});
+	if (params?.suppressManagedWebSearch !== false && resolveNativeWebSearchRoute({
+		config: params?.config,
+		modelProvider: params?.modelProvider,
+		modelApi: params?.modelApi,
+		modelBaseUrl: params?.modelBaseUrl,
+		modelParams: params?.modelParams,
+		modelId: params?.modelId,
+		agentId: params?.agentId,
+		sessionKey: params?.sessionKey,
+		agentDir: params?.agentDir,
+		runtimeToolAllowlist: params?.runtimeToolAllowlist,
+		preparedRequesterPolicy: params?.preparedRequesterPolicy,
+		pluginMetadataSnapshot: params?.preparedModelRuntime?.metadataSnapshot
+	}).kind === "native") return tools.filter((tool) => tool.name !== "web_search");
+	return tools;
+}
+
+//#region src/agents/automations-run-scope.ts
+function resolveAutomationsRunScope(options) {
+	const scope = readScheduledOccurrenceAutomationsScope(options) ?? readScheduledIngressAutomationsScope(options);
+	if (!scope) return { denied: false };
+	const selfJobId = readScheduledAutomationsSelfJobId(scope);
+	return selfJobId ? {
+		selfJobId,
+		denied: false
+	} : { denied: true };
+}
+
+//#region src/agents/prepared-tool-surface.ts
+function prepareCoreToolPolicy(options, execConfig = resolveExecToolConfig({
+	cfg: options.config,
+	agentId: options.agentId
+})) {
+	const participationCeiling = options.pluginExecutionAuthority?.participationCeiling;
+	const sessionPolicy = options.sessionPermissionPolicy ? resolveSessionPermissionCoreToolPolicy(options.sessionPermissionPolicy) : void 0;
+	const workspaceOnly = participationCeiling !== void 0 || options.requireWorkspaceOnly === true || options.trigger === "memory" || (sessionPolicy?.workspaceOnly ?? resolveToolFsConfig({
+		cfg: options.config,
+		agentId: options.agentId
+	}).workspaceOnly === true);
+	const readOnly = resolveEffectiveSessionReadOnly({
+		sessionPermissionPolicy: options.sessionPermissionPolicy,
+		participationCeiling
+	});
+	const patch = execConfig.applyPatch;
+	const applyPatchContainmentSource = participationCeiling || options.requireWorkspaceOnly ? "required-root" : sessionPolicy ? "session" : "config";
+	return {
+		workspaceOnly,
+		...participationCeiling ? { strictWorkspaceRoot: true } : {},
+		readOnly,
+		applyPatchEnabled: !readOnly && patch?.enabled !== false && isApplyPatchAllowedForModel(options, patch?.allowModels),
+		applyPatchWorkspaceOnly: workspaceOnly || (sessionPolicy?.applyPatchWorkspaceOnly ?? patch?.workspaceOnly === true),
+		applyPatchContainmentSource,
+		imageSanitization: resolveImageSanitizationLimits(options.config),
+		modelContextWindowTokens: options.modelContextWindowTokens,
+		modelHasVision: options.modelHasVision,
+		...isAgentToolRepeatGuardEnabled(options.config, options.agentId) ? {} : { toolRepeatGuard: false },
+		...options.trigger === "memory" && options.memoryFlushWritePath ? { memoryFlushWritePath: options.memoryFlushWritePath } : {}
+	};
+}
+function isApplyPatchAllowedForModel(options, allowModels) {
+	if (!Array.isArray(allowModels) || allowModels.length === 0) return true;
+	const normalizedModelId = normalizeOptionalLowercaseString(options.modelId);
+	if (!normalizedModelId) return false;
+	const provider = normalizeOptionalLowercaseString(options.modelProvider);
+	const normalizedFull = provider && !normalizedModelId.includes("/") ? `${provider}/${normalizedModelId}` : normalizedModelId;
+	return allowModels.some((entry) => {
+		const normalized = normalizeOptionalLowercaseString(entry);
+		return Boolean(normalized && (normalized === normalizedModelId || normalized === normalizedFull));
+	});
+}
+
+//#region src/agents/scheduled-message-invocation.ts
+function createScheduledMessageInvocationAdmission(params) {
+	let cached;
+	return () => {
+		const config = getRuntimeConfigSnapshot() ?? params.config;
+		if (!config) throw new Error("Scheduled message tools require an active runtime configuration.");
+		if (cached?.config !== config) cached = {
+			config,
+			allowed: params.isAllowed(config)
+		};
+		if (!cached.allowed) throw new Error("Scheduled message invocation is not allowed by the current tool policy.");
+		return config;
+	};
+}
+function createEmbeddedMessageInvocationPolicy(params) {
+	const resolvePolicies = (capabilityProfile, listingAlsoAllow = []) => resolveConversationToolPolicies({
+		capabilityProfile,
+		additionalProfileAllow: [...params.runtimeProfileAlsoAllow, ...listingAlsoAllow],
+		additionalPolicyAllow: params.toolSearchControlAllowlist
+	});
+	const policies = resolvePolicies(params.capabilityProfile);
+	const filter = (currentProfile = params.capabilityProfile, onFilter, scope = "turn", listing, includeParticipation = true) => {
+		const currentPolicies = currentProfile === params.capabilityProfile && !listing ? policies : resolvePolicies(currentProfile, listing?.profileAlsoAllow);
+		const { tools, declaredToolAllowlist, unavailableCoreToolReason } = params.catalog();
+		return applyToolPolicyPipeline({
+			tools,
+			toolMeta: (tool) => getPluginToolMeta(tool),
+			warn: logWarn,
+			steps: buildConversationToolPolicyPipelineSteps({
+				capabilityProfile: currentProfile,
+				policies: {
+					...currentPolicies,
+					groupPolicy: listing ? void 0 : policies.groupPolicy,
+					senderPolicy: listing ? void 0 : policies.senderPolicy,
+					sandboxPolicy: policies.sandboxPolicy,
+					subagentPolicy: policies.subagentPolicy,
+					runtimeToolPolicy: policies.runtimeToolPolicy,
+					inheritedToolPolicy: scope === "session" ? params.capabilityProfile.policy.sessionInheritedToolPolicy : policies.inheritedToolPolicy
+				},
+				includeRuntimeToolPolicy: listing?.includeRuntimeToolPolicy ?? true,
+				includeParticipation,
+				unavailableCoreToolReason
+			}),
+			declaredToolAllowlist,
+			onFilter
+		});
+	};
+	return {
+		filter,
+		admit: createScheduledMessageInvocationAdmission({
+			config: params.config,
+			isAllowed: (config) => {
+				const profile = params.capabilityProfile;
+				const currentProfile = config === params.config ? profile : resolveConversationCapabilityProfile({
+					...profile.conversation,
+					config,
+					agentId: profile.policy.agentId,
+					sessionKey: profile.policy.sessionKey,
+					agentAccountId: profile.serviceIdentity.accountId,
+					modelProvider: profile.model.provider,
+					modelId: profile.model.id,
+					senderIsOwner: profile.sender.isOwner,
+					scheduledToolPolicy: params.scheduledToolPolicy,
+					runtimePluginToolGrant: profile.policy.runtimePluginToolGrant,
+					pluginMetadataSnapshot: params.pluginMetadataSnapshot,
+					preparedSessionCapabilityStore: {}
+				});
+				return params.isAvailable() && filter(currentProfile).some((tool) => tool.name === "message");
+			}
+		})
+	};
+}
+
+//#region src/agents/tools/session-portal-target.ts
+function prepareSessionPortalToolAccess(input) {
+	const cronCreatorAuthorityResolver = bindActiveCronCreatorAuthorityResolver(input.runId);
+	const hasAutomationGrant = Boolean(input.cronSelfRemoveOnlyJobId || cronCreatorAuthorityResolver || bindCronRequesterGrant(input.runId) || bindCronManagementGrant(input.runId));
+	const sessionPortalTarget = input.senderIsOwner === false && !input.sandboxed ? prepareSessionPortalToolTarget(input) : void 0;
+	const operatorAuthority = input.pluginExecutionAuthority;
+	const hasIndependentAuthority = (name) => operatorAuthority?.participationCeiling && participationAllowsTool(operatorAuthority.participationCeiling, name) || name === "sessions" || name === "portal" && sessionPortalTarget !== void 0 || name === "automations" && hasAutomationGrant;
+	return {
+		sessionPortalTarget,
+		ownerOnlyCoreToolDenylist: [...resolveGatewayOwnerOnlyToolDenylist(input.senderIsOwner, operatorAuthority, input.isTurnTainted?.()), ...resolveOperatorScopedToolDenylist(input.senderIsOwner, operatorAuthority)].filter((name) => !hasIndependentAuthority(name)),
+		ownerToolCurrentAssertion: operatorAuthority ? (toolName) => hasIndependentAuthority(toolName) ? void 0 : () => assertGatewayOwnerToolAuthority(toolName, input.senderIsOwner, operatorAuthority, input.isTurnTainted?.()) : void 0,
+		cronCreatorAuthorityResolver
+	};
+}
+function prepareSessionPortalToolTarget(input) {
+	if (!input.sessionId || !input.sessionKey || !input.agentId) return;
+	const context = getInProcessGatewayToolContext();
+	const environments = context?.workerEnvironmentService;
+	const projection = getSessionRowProjection(context);
+	const query = {
+		agentId: input.agentId,
+		key: input.sessionKey
+	};
+	const readCurrentTarget = () => {
+		const row = projection?.capture(query);
+		const state = projection?.sharingTargetState(query);
+		if (!row?.storedEntry || row.unresolvedDatabaseFacts || !projection?.isCurrent(row) || state?.status !== "ready" || state.target.generation !== row.generation || state.target.agentId !== row.agentId || state.target.canonicalKey !== row.key || state.target.storePath !== row.storeTarget.storePath || state.target.entry.sessionId !== row.storedEntry.sessionId || state.target.entry.lifecycleRevision !== row.storedEntry.lifecycleRevision || row.storedEntry.modelSelectionLocked === true) return;
+		return state.target;
+	};
+	const row = readCurrentTarget();
+	const generation = row?.generation;
+	const record = row && {
+		agentId: row.agentId,
+		sessionKey: row.canonicalKey,
+		sessionId: row.entry.sessionId,
+		sessionLifecycleRevision: row.entry.lifecycleRevision
+	};
+	if (!context?.portalService || !environments || !record || record.sessionKey !== input.sessionKey || record.agentId !== input.agentId || record.sessionId !== input.sessionId) return;
+	try {
+		const target = captureSessionPortalTarget(environments, record);
+		return {
+			sessionKey: record.sessionKey,
+			agentId: record.agentId,
+			environmentId: target.binding.environmentId,
+			assertCurrent: () => {
+				if (getInProcessGatewayToolContext() !== context) throw new Error("Session preview belongs to a different or retired Gateway");
+				const current = readCurrentTarget();
+				if (!current || current.generation !== generation || current.entry.sessionId !== record.sessionId || current.entry.lifecycleRevision !== record.sessionLifecycleRevision) throw new Error("Conversation preview policy or session identity changed");
+				target.assertCurrent();
+			}
+		};
+	} catch {
+		return;
+	}
+}
+
+//#region src/agents/agent-tools.assembly.ts
+function* assembleOpenClawCodingTools(options, skillReadResources, onPolicyFilter, preparedSurface, assertLoopbackConfigCurrent = captureLocalBrowserLoopbackConfig(options?.config)) {
+	const participationCeiling = options?.pluginExecutionAuthority?.participationCeiling;
+	const reviewerDeviceId = participationCeiling ? void 0 : options?.approvalReviewerDeviceId;
+	const preparedTools = preparedSurface?.tools;
+	const listingClientCaps = options?.listingClientCaps;
+	const sandbox = options?.sandbox?.enabled ? options.sandbox : void 0;
+	const { isMemoryFlushRun, memoryFlush, memoryFlushWritePath } = resolveMemoryFlushToolSetup(options);
+	const automationsScope = resolveAutomationsRunScope(options);
+	const cronSelfRemoveOnlyJobId = automationsScope.selfJobId;
+	const capabilityProfile = options?.conversationCapabilityProfile ?? resolveConversationCapabilityProfile({
+		...options,
+		agentId: options?.policyAgentId ?? options?.agentId,
+		sandboxToolPolicy: sandbox?.tools,
+		pluginMetadataSnapshot: options?.preparedModelRuntime?.metadataSnapshot
+	});
+	const { agentId, runtimePluginToolGrant } = capabilityProfile.policy;
+	const skipOrdinaryToolConstruction = capabilityProfile.policy.globalPolicy?.deny?.some((name) => name.trim() === "*") === true && !(options?.swarmCollector && options.swarmOutputSchema);
+	const executionAgentId = options?.agentId ?? (options?.runSessionKey ? resolveSessionAgentId({
+		config: options.config,
+		sessionKey: options.runSessionKey
+	}) : agentId);
+	const executionSessionKey = options?.runSessionKey ?? options?.sessionKey;
+	const attachmentReadRoot = subagentAttachmentRootForRun(executionAgentId, executionSessionKey);
+	const toolSearchConfig = options?.toolSearchConfig ? boundPreparedToolSearchConfig(options.toolSearchConfig) : resolveToolSearchConfig(options?.config);
+	const toolSearchControlsEnabled = options?.includeToolSearchControls === true && toolSearchConfig.enabled;
+	const toolSearchControlAllowlist = toolSearchControlsEnabled ? [...TOOL_SEARCH_CONTROL_TOOL_NAMES] : [];
+	const fixedListing = !isMemoryFlushRun && listsFixedToolSet(options?.sessionKey) ? {
+		profileAlsoAllow: ["message"],
+		includeRuntimeToolPolicy: false
+	} : void 0;
+	const runtimeToolAllowlistIncludesMessage = expandToolGroups(options?.runtimeToolAllowlist ?? []).some((toolName) => {
+		const normalized = normalizeToolPolicyName(toolName);
+		return normalized === "*" || normalized === "message";
+	});
+	const sourceReplyOnly = capabilityProfile.policy.requesterPolicySource === "completion-handoff" && options?.sourceReplyDeliveryMode === "message_tool_only";
+	const localModelLeanPreserveToolNames = resolveLocalModelLeanPreserveToolNames({
+		toolNames: capabilityProfile.policy.explicitToolOverrideAllowlist,
+		forceMessageTool: options?.forceMessageTool,
+		sourceReplyDeliveryMode: options?.sourceReplyDeliveryMode
+	});
+	const runtimeProfileAlsoAllow = [
+		...options && messageToolOwnsVisibleReply(options) ? ["message"] : [],
+		...runtimeToolAllowlistIncludesMessage ? ["message"] : [],
+		...toolSearchControlAllowlist
+	];
+	const mediaReadAllowed = isConversationToolAllowed(capabilityProfile, "read");
+	const scopeKey = resolveProcessToolScopeKey({
+		scopeKey: options?.exec?.scopeKey,
+		sessionKey: executionSessionKey,
+		sessionId: options?.sessionId,
+		agentId: executionAgentId
+	});
+	registerOneShotExecScopeCleanup(options, scopeKey);
+	options?.recordToolPrepStage?.("tool-policy");
+	const execConfig = resolveExecToolConfig({
+		cfg: options?.config,
+		agentId
+	});
+	const sessionPermissionPolicy = options?.sessionPermissionPolicy;
+	const coreToolPolicy = preparedSurface?.policy ?? prepareCoreToolPolicy({
+		...options,
+		agentId
+	}, execConfig);
+	const sandboxRoot = sandbox?.workspaceDir;
+	const sandboxFsBridge = sandbox?.fsBridge;
+	const allowWorkspaceWrites = sandbox?.workspaceAccess !== "ro";
+	const { workspaceRoot, runtimeRoot } = capabilityProfile.workspace;
+	const codingRoot = sandboxRoot ?? runtimeRoot;
+	const permissionRoot = participationCeiling?.source?.root ?? sessionPermissionPolicy?.root;
+	const containmentRoot = sandboxRoot ?? permissionRoot ?? codingRoot;
+	const memoryWriteProvenance = createMemoryWriteProvenanceObserver({
+		mutationRoot: sandboxRoot ?? workspaceRoot,
+		workspaceDir: sandboxRoot ?? workspaceRoot,
+		resolvePath: sandboxFsBridge ? (filePath) => resolveSandboxFileIdentity({
+			bridge: sandboxFsBridge,
+			filePath,
+			cwd: sandboxRoot,
+			signal: options?.abortSignal
+		}) : void 0,
+		resolveOriginClass: () => options?.senderIsOwner === false || options?.isTurnTainted?.() === true ? "untrusted" : "agent",
+		sessionId: options?.sessionId,
+		sessionKey: options?.runSessionKey ?? options?.sessionKey
+	});
+	const includeCoreTools = options?.includeCoreTools !== false;
+	const toolConstructionPlan = options?.toolConstructionPlan ?? {
+		includeBaseCodingTools: includeCoreTools,
+		includeShellTools: includeCoreTools,
+		includeChannelTools: includeCoreTools,
+		includeOpenClawTools: includeCoreTools,
+		includePluginTools: true
+	};
+	const includeBaseCodingTools = includeCoreTools && toolConstructionPlan.includeBaseCodingTools;
+	const includeShellTools = includeCoreTools && toolConstructionPlan.includeShellTools;
+	const includeOpenClawTools = includeCoreTools && toolConstructionPlan.includeOpenClawTools;
+	const includeChannelTools = toolConstructionPlan.includeChannelTools;
+	const includePluginTools = toolConstructionPlan.includePluginTools;
+	const fsPolicy = {
+		workspaceOnly: coreToolPolicy.workspaceOnly,
+		readOnly: coreToolPolicy.readOnly,
+		...sessionPermissionPolicy ? { root: sessionPermissionPolicy.root } : {},
+		...attachmentReadRoot ? { readOnlyRoots: [attachmentReadRoot] } : {}
+	};
+	options?.recordToolPrepStage?.("workspace-policy");
+	const scheduledExecTarget = options?.scheduledToolPolicy?.execTarget;
+	const effectiveExecPolicy = projectAgentToolsExecPolicy({
+		options,
+		execConfig,
+		agentId,
+		model: capabilityProfile.model
+	});
+	const browserLoopback = createLocalBrowserLoopbackPreparation({
+		options,
+		capabilityProfile,
+		effectiveExecPolicy,
+		sandboxed: Boolean(sandbox),
+		workspaceOnly: coreToolPolicy.workspaceOnly,
+		assertConfigCurrent: assertLoopbackConfigCurrent
+	});
+	if (browserLoopback) yield { prepareBrowserLoopback: browserLoopback };
+	const observe = options?.toolBindings?.knowledge_memory_import_progress;
+	const scribe = options?.toolBindings?.knowledge_scribe;
+	const coreTools = preparedTools === void 0 && !skipOrdinaryToolConstruction ? yield { coreTools: {
+		abortSignal: options?.abortSignal,
+		spillOwner: options?.spillOwner,
+		prepareHostFileMutation: options?.prepareHostFileMutation,
+		attachmentReadRoot,
+		codingRoot,
+		containmentRoot,
+		includeBaseCodingTools,
+		shellTools: includeShellTools ? "full" : "disabled",
+		...coreToolPolicy,
+		sandbox,
+		skillsSnapshot: options?.skillsSnapshot,
+		skillReadResources,
+		skillInstructionPaths: options?.skillUsagePaths?.map((entry) => entry.readPath),
+		skillInstructionDeliveryCache: options?.skillInstructionDeliveryCache,
+		memoryWriteProvenance,
+		execDefaults: {
+			...options?.exec,
+			...effectiveExecPolicy,
+			spillOwner: options?.spillOwner,
+			config: options?.exec?.config ?? options?.config,
+			preparedRunEnvironment: options?.exec?.preparedRunEnvironment,
+			reviewer: options?.exec?.reviewer ?? execConfig.reviewer,
+			participation: participationCeiling !== void 0,
+			trigger: options?.trigger,
+			node: options?.exec?.node ?? execConfig.node,
+			pathPrepend: mergeGatewayAgentCliPath(options?.exec?.pathPrepend ?? execConfig.pathPrepend),
+			safeBins: options?.exec?.safeBins ?? execConfig.safeBins,
+			strictInlineEval: options?.exec?.strictInlineEval ?? execConfig.strictInlineEval,
+			commandHighlighting: options?.exec?.commandHighlighting ?? execConfig.commandHighlighting,
+			safeBinTrustedDirs: options?.exec?.safeBinTrustedDirs ?? execConfig.safeBinTrustedDirs,
+			safeBinProfiles: options?.exec?.safeBinProfiles ?? execConfig.safeBinProfiles,
+			agentId,
+			executionAgentId,
+			cleanupMs: options?.exec?.cleanupMs ?? execConfig.cleanupMs,
+			scopeKey,
+			sessionKey: options?.sessionKey,
+			runId: options?.runId,
+			operationalRunInstance: options?.operationalRunInstance,
+			runSessionKey: executionSessionKey,
+			sessionId: options?.sessionId,
+			sessionStore: options?.config?.session?.store,
+			eventRouting: resolveEventSessionRoutingPolicy({
+				cfg: options?.config,
+				sessionKey: options?.runSessionKey ?? options?.sessionKey,
+				channel: options?.messageProvider,
+				accountId: options?.agentAccountId
+			}),
+			messageProvider: options?.messageProvider,
+			currentChannelId: options?.currentChannelId,
+			currentMessagingTarget: options?.currentMessagingTarget,
+			currentThreadTs: options?.currentThreadTs,
+			channelContext: options?.channelContext,
+			accountId: options?.agentAccountId,
+			approvalReviewerDeviceId: reviewerDeviceId,
+			nonInteractiveApproval: options?.swarmCollector || readSessionForkSource(options?.inputProvenance) !== void 0,
+			backgroundMs: options?.exec?.backgroundMs ?? execConfig.backgroundMs,
+			runWaitsForJobs: options?.runWaitsForJobs,
+			timeoutSec: options?.exec?.timeoutSec ?? execConfig.timeoutSec,
+			approvalRunningNoticeMs: options?.exec?.approvalRunningNoticeMs ?? execConfig.approvalRunningNoticeMs,
+			notifyOnExit: participationCeiling || options?.oneShotCliRun ? false : options?.exec?.notifyOnExit ?? execConfig.notifyOnExit,
+			approvalFollowupMode: participationCeiling ? void 0 : options?.exec?.approvalFollowupMode,
+			notifyOnExitEmptySuccess: options?.exec?.notifyOnExitEmptySuccess ?? execConfig.notifyOnExitEmptySuccess
+		},
+		processDefaults: {
+			readOnly: Boolean(participationCeiling),
+			includeAncestors: !participationCeiling,
+			scopeKey,
+			sessionKey: executionSessionKey,
+			agentId: executionAgentId,
+			sessionStore: options?.config?.session?.store
+		},
+		recordToolPrepStage: options?.recordToolPrepStage
+	} } : [];
+	const sessionToolAccess = prepareSessionPortalToolAccess({
+		...options,
+		sessionKey: executionSessionKey,
+		agentId: executionAgentId,
+		sandboxed: Boolean(sandbox),
+		cronSelfRemoveOnlyJobId
+	});
+	const { sessionPortalTarget, cronCreatorAuthorityResolver } = sessionToolAccess;
+	const ownerOnlyCoreToolDenylist = automationsScope.denied ? [...sessionToolAccess.ownerOnlyCoreToolDenylist, AUTOMATIONS_TOOL_NAME] : sessionToolAccess.ownerOnlyCoreToolDenylist;
+	const pluginToolAllowlist = appendRuntimePluginToolGrant(fixedListing ? [DEFAULT_PLUGIN_TOOLS_ALLOWLIST_ENTRY, ...capabilityProfile.policy.explicitToolAllowlist] : capabilityProfile.policy.explicitToolAllowlist, runtimePluginToolGrant);
+	const pluginToolDenylist = fixedListing ? capabilityProfile.policy.sessionToolDenylist : capabilityProfile.policy.explicitToolDenylist;
+	const requesterToolDenylist = capabilityProfile.policy.explicitToolDenylist.concat(capabilityProfile.policy.inheritedToolPolicy?.deny ?? [], ownerOnlyCoreToolDenylist);
+	const inheritedToolDenylist = requesterToolDenylist.concat(capabilityProfile.policy.inheritedToolPolicyForSpawn?.deny ?? []);
+	const delegatedToolDenyFloor = prepareDelegatedToolDenyFloor(capabilityProfile, ownerOnlyCoreToolDenylist);
+	const inheritedToolAllowlist = options?.inheritedToolAllowlistRef ?? [];
+	const cronCreatorToolAllowlist = options?.cronCreatorToolAllowlistRef ?? [];
+	const gatewayCaller = resolveScheduledToolCallerContext({
+		scheduledToolPolicy: options?.scheduledToolPolicy,
+		accountId: options?.agentAccountId,
+		channel: resolveGatewayMessageChannel(options?.messageChannel ?? options?.messageProvider)
+	});
+	let messageToolAvailable = true;
+	const pluginToolOptions = {
+		...options,
+		toolBindings: bindMemoryImportWorkspace(options?.toolBindings, sandbox),
+		listingClientCaps,
+		retainUnavailableMessageTool: true,
+		onMessageToolAvailability: (available) => {
+			messageToolAvailable = available;
+			options?.onMessageToolAvailability?.(available);
+		},
+		agentSessionKey: options?.sessionKey,
+		agentChannel: resolveGatewayMessageChannel(options?.messageChannel ?? options?.messageProvider),
+		agentTo: options?.messageTo,
+		agentThreadId: options?.messageThreadId,
+		workspaceDir: workspaceRoot,
+		fsPolicy,
+		mediaHostReadAllowed: mediaReadAllowed,
+		requesterSenderId: options?.senderId,
+		memoryFlush,
+		sandboxBrowserBridgeUrl: sandbox?.browser?.bridgeUrl,
+		allowHostBrowserControl: sandbox ? sandbox.browserAllowHostControl : true,
+		allowLocalBrowserLoopback: browserLoopback?.assertCurrent !== void 0,
+		assertLocalBrowserLoopbackCurrent: browserLoopback?.assertCurrent,
+		sandboxed: Boolean(sandbox),
+		pluginToolAllowlist,
+		pluginToolDenylist,
+		fixedToolListing: fixedListing !== void 0,
+		...runtimePluginToolGrant ? { runtimePluginToolOwnerId: runtimePluginToolGrant.pluginId } : {},
+		disableMessageTool: options?.swarmCollector || options?.disableMessageTool === true && !fixedListing,
+		requesterAgentIdOverride: executionAgentId
+	};
+	const ringZeroTools = includeOpenClawTools && !isMemoryFlushRun ? getActiveAgentRingZeroTools() : [];
+	const toolSearchTools = toolSearchControlsEnabled && ringZeroTools.length === 0 ? createToolSearchTools({
+		...options,
+		runtimeConfig: options?.config,
+		toolSearchConfig,
+		agentId,
+		catalogRef: options?.toolSearchCatalogRef,
+		executeTool: options?.toolSearchCatalogExecutor
+	}) : [];
+	const scheduledCoreTools = scheduledExecTarget || typeof observe === "function" ? coreTools.map((tool) => {
+		if (typeof observe === "function" && isWorkspaceReadTool(tool)) return copyAgentToolMetadata(tool, wrapReadSourceCapture(tool, codingRoot, (readPage) => observe({
+			completed: [],
+			readPage
+		}), {
+			bridge: sandboxFsBridge,
+			workspaceDir: sandbox ? sandbox.workspaceCwd ?? "." : fsPolicy.root ?? workspaceRoot,
+			sources: isMemoryScribeSelection(scribe) ? scribe.sources : void 0
+		}));
+		return scheduledExecTarget && tool.name === "exec" ? copyAgentToolMetadata(tool, pinExecToolTarget(tool, scheduledExecTarget)) : tool;
+	}) : coreTools;
+	const channelTools = !skipOrdinaryToolConstruction && includeChannelTools ? yield { channelTools: { cfg: options?.config } } : [];
+	const existingToolNames = new Set([
+		...scheduledCoreTools,
+		...channelTools,
+		...ringZeroTools,
+		...toolSearchTools
+	].map((tool) => tool.name));
+	const pluginToolsOnly = gateToolsByClientCaps(skipOrdinaryToolConstruction || includeOpenClawTools || !includePluginTools ? [] : yield { pluginTools: {
+		options: pluginToolOptions,
+		resolvedConfig: options?.config,
+		existingToolNames
+	} }, options?.clientCaps, fixedListing ? void 0 : listingClientCaps ?? []);
+	const messageInvocationPolicy = createEmbeddedMessageInvocationPolicy({
+		config: options?.config,
+		capabilityProfile,
+		runtimeProfileAlsoAllow,
+		toolSearchControlAllowlist,
+		scheduledToolPolicy: options?.scheduledToolPolicy,
+		pluginMetadataSnapshot: options?.preparedModelRuntime?.metadataSnapshot,
+		catalog: () => ({
+			tools: toolsForModelProvider,
+			declaredToolAllowlist,
+			unavailableCoreToolReason
+		}),
+		isAvailable: () => turnAuthorized({ name: "message" })
+	});
+	const assembledTools = [
+		...scheduledCoreTools,
+		...channelTools,
+		...!skipOrdinaryToolConstruction && includeOpenClawTools ? mergeAgentRingZeroTools(ringZeroTools, yield {
+			...pluginToolOptions,
+			existingToolNames,
+			requireCronCreationPlan: options?.trigger === "user" && Boolean(options.sessionKey) && !options.jobId,
+			cronSandboxContext: sandbox,
+			sessionPortalTarget,
+			sandboxSessionRenameOnly: capabilityProfile.policy.sandboxSessionRenameOnly,
+			questionInputMode: capabilityProfile.conversation.questionInputMode,
+			sessionPermissionPolicy,
+			requesterIsSubagent: capabilityProfile.policy.subagentPolicy !== void 0,
+			execSession: sessionPermissionPolicy ? { permissionMode: sessionPermissionPolicy.mode } : void 0,
+			delegationExecAuthority: () => resolveGatewayExecAuthority(options, scheduledCoreTools, callableTools),
+			execOverrides: {
+				host: effectiveExecPolicy.host,
+				mode: effectiveExecPolicy.mode,
+				security: effectiveExecPolicy.security,
+				ask: effectiveExecPolicy.ask,
+				node: options?.exec?.node ?? execConfig.node
+			},
+			approvalReviewerDeviceIds: reviewerDeviceId ? [reviewerDeviceId] : void 0,
+			gatewayCallerAccountId: gatewayCaller.accountId,
+			gatewayCallerChannel: gatewayCaller.channel,
+			gatewayCallerLocal: gatewayCaller.local,
+			gatewayCallerScheduled: gatewayCaller.scheduled,
+			scheduledToolTargets: readScheduledToolTargets(options),
+			admitScheduledMessageInvocation: options?.messageActionTurnCapability ? messageInvocationPolicy.admit : void 0,
+			agentGroupId: options?.groupId ?? null,
+			agentGroupChannel: options?.groupChannel ?? null,
+			agentGroupSpace: options?.groupSpace ?? null,
+			agentMemberRoleIds: options?.memberRoleIds,
+			sandboxRoot,
+			sandboxAgentId: sandbox?.agentId,
+			sandboxContainerWorkdir: sandbox?.containerWorkdir,
+			sandboxFsBridge,
+			sandboxReadOnlyResourceMounts: sandbox?.readOnlyResourceMounts,
+			sandboxWorkspaceMediaReadAllowed: mediaReadAllowed,
+			spawnWorkspaceDir: capabilityProfile.workspace.spawnWorkspaceRoot,
+			cwd: sandbox ? capabilityProfile.workspace.spawnWorkspaceRoot ?? runtimeRoot : runtimeRoot,
+			gatewayManagementActionsAllowed: capabilityProfile.policy.gatewayManagementActionsAllowed,
+			cronCreatorToolAllowlist,
+			cronCreatorToolAllowlistCaptureRef: options?.cronCreatorToolAllowlistCaptureRef,
+			resolveCronCreatorToolAuthority: cronCreatorAuthorityResolver,
+			currentChatType: options?.chatType,
+			isTurnTainted: options?.isTurnTainted,
+			preparedModelRuntime: options?.preparedModelRuntime,
+			computerTransport: options?.computerTransport === null ? null : options?.computerTransport ?? resolveSessionPlacementComputer(options?.operationalRunInstance),
+			sourceReplyOnly,
+			disablePluginTools: !includePluginTools,
+			wrapBeforeToolCallHook: false,
+			...cronSelfRemoveOnlyJobId ? { cronSelfRemoveOnlyJobId } : {},
+			inheritedToolAllowlist,
+			inheritedToolDenylist,
+			delegatedToolDenyFloor,
+			requesterToolDenylist,
+			readDelegationConfig: options?.readDelegationConfig ?? (options?.config ? createRuntimeConfigReader(options.config) : void 0),
+			inheritedToolPolicySource: capabilityProfile.policy.inheritedToolPolicySource,
+			processScopeKey: scopeKey
+		}) : pluginToolsOnly,
+		...toolSearchTools
+	];
+	options?.recordToolPrepStage?.("openclaw-tools");
+	const tools = preparedTools ? [...new Map([...assembledTools, ...preparedTools].map((tool) => [tool.name, tool])).values()] : assembledTools;
+	const swarmStructuredOutputTool = options?.swarmCollector && options.swarmOutputSchema ? tools.find((tool) => tool.name === "structured_output") : void 0;
+	const toolsForMemoryFlush = projectMemoryFlushTools(tools, isMemoryFlushRun && memoryFlushWritePath ? {
+		root: sandboxRoot ?? workspaceRoot,
+		relativePath: memoryFlushWritePath,
+		memoryWriteProvenance,
+		containerWorkdir: sandbox?.containerWorkdir,
+		sandbox: sandboxRoot && sandboxFsBridge ? {
+			root: sandboxRoot,
+			bridge: sandboxFsBridge
+		} : void 0
+	} : isMemoryFlushRun ? options?.memoryFlushTools : void 0);
+	const unavailableCoreToolReason = isMemoryFlushRun && memoryFlushWritePath ? "memory-triggered compaction runs expose only read and append-only write" : void 0;
+	const toolsForMessageProvider = filterToolsByMessageProvider(toolsForMemoryFlush, options?.toolPolicyMessageProvider ?? options?.messageProvider);
+	options?.recordToolPrepStage?.("message-provider-policy");
+	const toolsForModelProvider = applyModelProviderToolPolicy(toolsForMessageProvider, {
+		...options,
+		agentId,
+		preparedRequesterPolicy: capabilityProfile.policy,
+		localModelLeanPreserveToolNames
+	});
+	options?.recordToolPrepStage?.("model-provider-policy");
+	const declaredToolAllowlist = buildDeclaredToolAllowlistContext({
+		config: options?.config,
+		metadataSnapshot: options?.preparedModelRuntime?.metadataSnapshot,
+		workspaceDir: workspaceRoot,
+		toolDenylist: pluginToolDenylist
+	});
+	const completeTurnTools = (filtered) => applyGatewayToolPolicy(applySwarmCollectorToolContract(applyDelegationCapability(mergeAgentRingZeroTools(ringZeroTools, filtered), options?.delegationCapability), {
+		swarmCollector: options?.swarmCollector,
+		structuredOutputTool: swarmStructuredOutputTool
+	}), options?.config);
+	const handoff = capabilityProfile.policy.requesterPolicySource === "completion-handoff";
+	const turnTools = completeTurnTools(messageInvocationPolicy.filter(capabilityProfile, onPolicyFilter));
+	const participatingTools = filterParticipationTools(turnTools, participationCeiling, getPluginToolMeta);
+	if (options?.swarmCollector && swarmStructuredOutputTool && turnTools.includes(swarmStructuredOutputTool) && !participatingTools.includes(swarmStructuredOutputTool)) participatingTools.push(swarmStructuredOutputTool);
+	const { tools: authorizedTools, turnAuthorized, callableTools, exportedTools } = resolveTurnToolSurface({
+		turnTools: participatingTools.filter((tool) => tool.name !== "message" || options?.disableMessageTool !== true),
+		sessionTools: participationCeiling || handoff || fixedListing ? completeTurnTools(messageInvocationPolicy.filter(capabilityProfile, void 0, handoff ? "session" : "turn", fixedListing, participationCeiling === void 0)) : void 0,
+		participation: participationCeiling ? {
+			toolsBeforeParticipation: completeTurnTools(messageInvocationPolicy.filter(capabilityProfile, void 0, "turn", void 0, false)).filter((tool) => tool.name !== "message" || options?.disableMessageTool !== true),
+			gate: (tool) => gateParticipationTool(tool, participationCeiling)
+		} : void 0,
+		outsideTurnReason: handoff ? void 0 : (name) => name === "message" ? "message cannot send on this turn: its reply delivery or tool policy does not allow the message tool. Do not retry message." : `${name} is outside the tools this run allows. Do not retry ${name}.`,
+		ownerOnlyDenied: new Set(ownerOnlyCoreToolDenylist),
+		ownerToolCurrentAssertion: sessionToolAccess.ownerToolCurrentAssertion,
+		hostSystemTurn: isHostSystemTurn(options ?? {})
+	});
+	assertMemoryFlushPersistenceToolAvailable(authorizedTools, options?.memoryFlushTools);
+	authorizedTools.forEach(bindAssembledAgentToolActionDescriptor);
+	const refreshChildTools = captureChildToolAllowlist({
+		options,
+		capabilityProfile,
+		tools: exportedTools,
+		inheritedToolAllowlist,
+		delegatedToolDenyFloor,
+		inheritedToolDenylist,
+		includeOpenClawTools,
+		isMemoryFlushRun
+	});
+	if (options?.childToolPolicyCapture) options.childToolPolicyCapture.refresh = refreshChildTools;
+	replaceWithEffectiveCronCreatorToolAllowlist(cronCreatorToolAllowlist, callableTools, (tool) => getPluginToolMeta(tool));
+	warnIfMemoryFlushFileWriterUnavailable({
+		tools: authorizedTools,
+		relativePath: memoryFlushWritePath,
+		messageProvider: options?.toolPolicyMessageProvider ?? options?.messageProvider
+	});
+	options?.recordToolPrepStage?.("authorization-policy");
+	const turnSourceChannel = options?.messageChannel ?? options?.messageProvider;
+	const turnSourceTo = options?.currentMessagingTarget ?? options?.currentChannelId;
+	const requester = buildHarnessHostRequester(options ?? {});
+	const hookContext = {
+		awaitSessionDiffBaseline: options?.awaitSessionDiffBaseline,
+		watchdogAttempt: options?.watchdogAttempt,
+		getRunAbortDeadlineAtMs: options?.getRunAbortDeadlineAtMs,
+		agentId: executionAgentId,
+		...options?.config ? { config: options.config } : {},
+		cwd: codingRoot,
+		workspaceDir: workspaceRoot,
+		...options?.skillsSnapshot ? { skillsSnapshot: options.skillsSnapshot } : {},
+		...options?.skillUsagePaths ? { skillUsagePaths: options.skillUsagePaths } : {},
+		...sandboxRoot && sandboxFsBridge && allowWorkspaceWrites ? { sandbox: {
+			root: sandboxRoot,
+			bridge: sandboxFsBridge
+		} } : {},
+		sessionKey: executionSessionKey,
+		sessionId: options?.sessionId,
+		runId: options?.runId,
+		trigger: options?.trigger,
+		approvalReviewerDeviceId: reviewerDeviceId,
+		channelId: options?.hookChannelId ?? options?.currentChannelId,
+		...Object.keys(requester).length > 0 ? { requester } : {},
+		...turnSourceChannel ? { turnSourceChannel } : {},
+		...turnSourceTo ? { turnSourceTo } : {},
+		...options?.agentAccountId ? { turnSourceAccountId: options.agentAccountId } : {},
+		...options?.currentThreadTs ? { turnSourceThreadId: options.currentThreadTs } : {},
+		...options?.trace ? { trace: options.trace } : {},
+		onToolOutcome: options?.onToolOutcome,
+		allocateToolOutcomeOrdinal: options?.allocateToolOutcomeOrdinal
+	};
+	const finalizedTools = finalizeAgentTools({
+		...options,
+		abortSignal: options?.deferToolAbortWrapping ? void 0 : options?.abortSignal,
+		tools: messageToolAvailable || options?.retainUnavailableMessageTool ? authorizedTools : authorizedTools.filter((tool) => tool.name !== "message"),
+		wrapBeforeToolCallHook: preparedTools ? (tool) => options?.wrapBeforeToolCallHook !== false && !preparedTools.some((prepared) => prepared.name === tool.name) : options?.wrapBeforeToolCallHook,
+		hookContext,
+		...options?.swarmCollector ? { approvalMode: "deny" } : {}
+	});
+	return finalizedTools.map(createCodingToolsGatewayCaller({
+		options,
+		agentId: executionAgentId,
+		sessionKey: executionSessionKey,
+		accountId: gatewayCaller.accountId,
+		capabilityProfile,
+		readOnly: coreToolPolicy.readOnly,
+		tools: finalizedTools,
+		sessionEventSourcePolicy: options?.sessionEventSourcePolicy ?? { toolsAllow: [...finalizedTools.filter(turnAuthorized).flatMap(toolPolicyNames), ...!finalizedTools.some((tool) => tool.name === "web_search") && isConversationToolAllowed(capabilityProfile, "web_search") ? ["web_search"] : []] }
+	}));
+}
+
+//#region src/agents/agent-tools.preparation.ts
+async function prepareCodingToolAssemblyAsync(assembly, shared) {
+	let step = assembly.next();
+	while (!step.done) {
+		if ("prepareBrowserLoopback" in step.value) {
+			await step.value.prepareBrowserLoopback.prepare(shared);
+			step = assembly.next([]);
+			continue;
+		}
+		let tools;
+		if ("coreTools" in step.value) {
+			const { createCoreCodingTools } = await import("./core-coding-tools-CFJdSC5n.mjs");
+			shared.assertCurrent();
+			tools = createCoreCodingTools(step.value.coreTools);
+		} else if ("channelTools" in step.value) {
+			const { listChannelAgentTools } = await import("./channel-tools-WD4NVEm3.mjs");
+			shared.assertCurrent();
+			tools = listChannelAgentTools(step.value.channelTools);
+		} else if ("pluginTools" in step.value) {
+			const { resolveOpenClawPluginToolsForOptionsAsync } = await import("./openclaw-plugin-tools-CGMV0tB3.mjs");
+			shared.assertCurrent();
+			tools = await resolveOpenClawPluginToolsForOptionsAsync(step.value.pluginTools);
+		} else {
+			const { createOpenClawToolsWithPreparation } = await import("./openclaw-tools-BWaTO2GF.mjs");
+			shared.assertCurrent();
+			tools = await createOpenClawToolsWithPreparation(step.value, shared);
+		}
+		shared.assertCurrent();
+		step = assembly.next(tools);
+	}
+	return step.value;
+}
+
+//#region src/agents/agent-tools.async.ts
+async function createOpenClawCodingToolsInternalAsync(options, skillReadResources, onPolicyFilter, preparedSurface, preparation = {}) {
+	const assertLoopbackConfigCurrent = captureLocalBrowserLoopbackConfig(options?.config);
+	return withPreparedToolConstruction(options?.config, {
+		...preparation,
+		signal: options?.abortSignal && preparation.signal ? AbortSignal.any([options.abortSignal, preparation.signal]) : options?.abortSignal ?? preparation.signal
+	}, async (shared) => {
+		const conversationCapabilityProfile = options?.conversationCapabilityProfile ?? await prepareConversationCapabilityProfile({
+			...options,
+			config: shared.config,
+			agentId: options?.policyAgentId ?? options?.agentId,
+			sandboxToolPolicy: options?.sandbox?.enabled ? options.sandbox.tools : void 0,
+			pluginMetadataSnapshot: options?.preparedModelRuntime?.metadataSnapshot
+		});
+		const listingClientCaps = await prepareSessionToolListingClientCaps({
+			...options,
+			config: shared.config
+		});
+		const assembly = assembleOpenClawCodingTools({
+			...options,
+			config: shared.config,
+			conversationCapabilityProfile,
+			listingClientCaps
+		}, skillReadResources, onPolicyFilter, preparedSurface, assertLoopbackConfigCurrent);
+		return prepareCodingToolAssemblyAsync(assembly, shared);
+	});
+}
+function createOpenClawCodingToolsAsync(options) {
+	return createOpenClawCodingToolsInternalAsync({
+		...options,
+		unverifiedExecutionPolicy: true,
+		readDelegationConfig: void 0,
+		sessionEventSteerEligible: void 0,
+		sessionEventSteerNarrowed: void 0
+	});
+}
+
+export { createScheduledMessageInvocationAdmission as a, prepareSessionPortalToolTarget as i, createOpenClawCodingToolsInternalAsync as n, prepareCoreToolPolicy as o, assembleOpenClawCodingTools as r, projectAgentToolsExecPolicy as s, createOpenClawCodingToolsAsync as t };

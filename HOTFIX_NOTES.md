@@ -1,6 +1,6 @@
-# Current port: 1.5.5 / OpenClaw 2026.10.9, 2026.11.1, and 2026.11.3
+# Stable port: 1.5.5 / OpenClaw 2026.10.9, 2026.11.1, and 2026.11.3
 
-The current kit supports 2026.10.9, 2026.11.1, and 2026.11.3. Earlier builds discussed below are
+The stable kit supports 2026.10.9, 2026.11.1, and 2026.11.3. Earlier builds discussed below are
 historical. Content locators/assertions follow the new ingress, reply-deliverer,
 follow-up, command-delivery and spawn layouts. Upstream allowed updates,
 owner-context forwarding and Ultrafast value normalization need no old patches.
@@ -25,12 +25,35 @@ and the real guest registry, including a newer query arriving before delivery.
 
 ## December 2026 compatibility checks
 
+### 2026.12.15 — 1.6.0-beta.1 (static review only)
+
+Use [the versioned commands](README.md#openclaw-20261215--160-beta1),
+not the legacy plan. The new installer targets the minified npm build
+by exact file hashes. It applies the ordered edits to pinned, unminified
+OpenClaw source inputs and backs up the actual npm bytes. It refuses to
+merge third-party changes. All modules are prepared before the first
+installation write. Files are replaced individually, not in one filesystem
+transaction. An interrupted install requires a full restore.
+
+The new ingress uses sendMediaWarning and inboundDebouncer.enqueue. Guest
+queries retain authorization but skip batching and ordinary-chat errors.
+Registration and sessions_send follow-up now live in separate bundles.
+Queue admission, settlement and the announce path track the original query.
+Media receipts come from the originating bot rather than a global hook on
+outbound sends. The optional service tier patch is not part of this plan.
+
+No functional or installation checks have been run on this beta. In particular,
+isolation, child delivery, attachment permissions, repeat application and
+rollback are unverified. A live deployment is not recommended.
+
+### 2026.12.10 and 2026.12.3 — unsupported (npm package checks)
+
 On the pristine npm packages for 2026.12.10 and 2026.12.3, the default installer
 returns `status=refused` with zero planned writes. A diagnostic dry run against
 each minified build fails at target discovery for all 18 default patch groups,
 including guest ingress, reply delivery and child follow-up.
 
-To reproduce the check on a disposable unpacked package, run
+To reproduce the check on a disposable unpacked package of either of these two versions, run
 `npm run test:unsupported -- /path/to/package`. The test hashes the runtime
 JavaScript before and after each dry run. It exercises ordinary apply only on
 a temporary fixture with a single sentinel file.

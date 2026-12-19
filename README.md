@@ -2,13 +2,49 @@
 
 Portable patch layer that adds Telegram Bot API guest-query support
 (`supports_guest_queries` / `guest_message` / `answerGuestQuery`, Bot API 10.3)
-to OpenClaw. Version 1.5.5 supports OpenClaw `2026.10.9`, `2026.11.1`, and `2026.11.3`.
+to OpenClaw. The [stable 1.5.5 release](https://github.com/aspalagin/openclaw-telegram-guest-mode/releases/tag/v1.5.5)
+targets OpenClaw `2026.10.9`, `2026.11.1` and `2026.11.3`.
 
-**OpenClaw 2026.12.10 and 2026.12.3 are unsupported by Guest Mode 1.5.5.**
-The installer refuses both builds before writing files. Their npm bundles have
-different code layouts. On each pristine build all 18 default patch groups fail
-to locate their targets. Keep the version guard enabled. See the
-[compatibility checks](HOTFIX_NOTES.md#december-2026-compatibility-checks).
+## OpenClaw 2026.12.15 — 1.6.0-beta.1
+
+**Experimental, static review only. No tests or CI runs for this port.**
+Use a disposable, offline copy of the exact npm package, not a running gateway.
+Do not enable it for untrusted callers. Neither `2026.12.3` nor `2026.12.10`
+is supported. The ordinary installer still rejects December builds by default.
+Do not use `--allow-untested`: it selects the wrong patch plan.
+
+Use the versioned entry points below. Supply real paths and create the backup
+directory outside the package first. Use a standalone unpacked package rather
+than symlinks or a hard-linked package store.
+
+```bash
+npm run dry-run:12.15 -- --package-root /path/to/copy
+npm run apply:12.15 -- --package-root /path/to/copy --backup-dir /path/to/backups
+npm run check:installed:12.15 -- --package-root /path/to/copy
+```
+
+The [December installer](scripts/guest-2026-12-15.mjs) reconstructs the
+expected output from [readable OpenClaw inputs](upstream/README.md).
+It compares 21 targets and four read-only dependencies against the
+[manifest](lib/plan-2026.12.15.json). Unknown edits or partial installs are
+refused. To roll back, restore **all** the .mjs files from the printed backup
+directory to the package's dist/ directory, not the readable inputs. If a
+write is interrupted, restore the pristine package before trying again.
+
+- Do **not** stack with the 2026.12.15 Threaded Mode or Rich Media kits.
+  They also modify get-reply and Telegram delivery, respectively.
+- A guest must have a user identity and pass DM access policy. Guest queries
+  skip pairing prompts, text batching and album aggregation.
+- Child runs keep upstream authorization. This port does not grant owner
+  scopes or install the legacy Ultrafast option. Query ownership is held
+  in memory; restarting loses in-flight bindings.
+- Attachments require a **numeric**, separate `mediaStagingChatId` and
+  authorized absolute local paths. The staging chat retains a copy. Guest
+  tool sends may not redirect to another chat or thread. Remote URLs and
+  standalone message-tool text are not supported. No Rich Media kit is required.
+
+The sections below describe the **stable installer** and its legacy options.
+Do not apply the older composition instructions to this beta.
 
 This repository is an operator patch, not an upstream OpenClaw release. It
 patches built `dist/*.mjs` bundles in an installed OpenClaw package, so review
