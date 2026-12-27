@@ -1,0 +1,224 @@
+import { S as completionRequiresMessageToolDelivery, b as resolveSubagentAnnounceTimeoutMs, m as resolveGeneratedMediaSessionDeliveryRoute, p as resolveCompletionDeliveryOrigins, x as summarizeDeliveryError } from "./subagent-announce-obligation-G4-m5k7H.mjs";
+import "./config-Cg-2Ssvx.mjs";
+import { n as scheduleSessionDelivery } from "./session-delivery-queue-runtime-9iJ3oauu.mjs";
+import { d as releaseSessionDeliveryClaim, r as enqueueClaimedSessionDelivery } from "./session-delivery-queue-storage-CzwAroJD.mjs";
+import { h as readRuntimeConfig } from "./runtime-snapshot-E7moLna2.mjs";
+import { t as INTERNAL_MESSAGE_CHANNEL } from "./message-channel-constants-BbP_hczw.mjs";
+import { i as SessionDeliveryDeadLetteredError } from "./session-delivery-queue.records-B_FJg6AL.mjs";
+import { t as createSubsystemLogger } from "./subsystem-B2JOCpEp.mjs";
+import { r as defaultRuntime } from "./runtime-Bqo3Lsc9.mjs";
+import { f as isAgentMediatedCompletionSourceTool, r as INTERNAL_PROVENANCE_SOURCE_CHANNEL } from "./input-provenance-BIqYY_sR.mjs";
+import { o as hasNetworkChildResult, s as markNetworkChildResult } from "./session-controller.operation-ClAXEWh8.mjs";
+import { a as isCronSessionKey } from "./session-key-utils-DVh6Cg8W.mjs";
+import { n as createUserTurnTranscriptRecorder } from "./user-turn-transcript-C6u0bV-A.mjs";
+import { r as captureOpenClawStateWorkerContext } from "./openclaw-state-worker-context-CfJjCgmH.mjs";
+import "./message-channel-DaQSO9hi.mjs";
+import { r as hasGeneratedMediaCompletionEvent } from "./internal-event-contract-BcLTtCRc.mjs";
+import { i as formatGeneratedMediaDeliveredForPrompt, n as collectAgentInternalEventMedia, t as buildAgentInternalEventContext } from "./internal-events-xvuF316k.mjs";
+import { i as RUNTIME_EVENT_USER_PROMPT } from "./internal-runtime-context-BoIiXXQh.mjs";
+import { t as admitCorrelatedSubagentSessionDelivery } from "./subagent-completion-delivery-CekQxwiu.mjs";
+import { t as getSubagentDepthFromSessionStore } from "./subagent-depth-D4zBSiQi.mjs";
+import { i as loadRequesterSessionEntry, s as withSubagentRequesterDelivery } from "./subagent-announce-delivery.runtime.js";
+import { t as sendSubagentAnnounceDirectly } from "./subagent-announce-direct-delivery-Ca9-EzOa.mjs";
+import { a as resolveRequesterStoreKey } from "./requester-tool-policy-5fcba7ot.mjs";
+
+//#region src/agents/subagents/announce/subagent-announce-delivery.ts
+const log = createSubsystemLogger("agents/subagent-announce");
+function isInternalAnnounceRequesterSession(sessionKey) {
+	return getSubagentDepthFromSessionStore(sessionKey) >= 1 || isCronSessionKey(sessionKey);
+}
+function collectExpectedMediaFromInternalEvents(events) {
+	const { mediaUrls: expectedMediaUrls, attachments } = collectAgentInternalEventMedia(events);
+	const expectedMediaAttachments = Object.fromEntries(expectedMediaUrls.map((mediaUrl, index) => [mediaUrl, attachments[index] ?? {}]));
+	return {
+		expectedMediaUrls,
+		...expectedMediaUrls.length > 0 ? { expectedMediaAttachments } : {}
+	};
+}
+async function deliverSubagentAnnouncement(params) {
+	return withSubagentRequesterDelivery(params.targetRequesterSessionKey, params, deliverSubagentAnnouncementBound);
+}
+async function deliverSubagentAnnouncementBound(params) {
+	const sourceOwnerChanged = () => params.isSourceSessionEffectsAllowed?.() === false || params.isSourceSessionAdmissionAllowed?.() === false;
+	if (sourceOwnerChanged()) return {
+		delivered: false,
+		path: "none",
+		reason: "source_owner_changed"
+	};
+	const expectedMedia = collectExpectedMediaFromInternalEvents(params.internalEvents);
+	let internalEvents = params.internalEvents;
+	const durableGeneratedMediaHandoff = expectedMedia.expectedMediaUrls.length > 0 && params.expectsCompletionMessage && isAgentMediatedCompletionSourceTool(params.sourceTool) && hasGeneratedMediaCompletionEvent(params.internalEvents);
+	let durableQueue;
+	if (durableGeneratedMediaHandoff) try {
+		const cfg = readRuntimeConfig();
+		const canonicalSessionKey = params.preparedRequester?.binding.sessionKey ?? resolveRequesterStoreKey(cfg, params.targetRequesterSessionKey, params.requesterAgentId);
+		const queuedRoute = resolveGeneratedMediaSessionDeliveryRoute({
+			...params,
+			sessionKey: canonicalSessionKey
+		});
+		const { requesterSessionOrigin, effectiveDirectOrigin } = resolveCompletionDeliveryOrigins(params);
+		const requesterEntry = params.preparedRequester?.entry ?? (await loadRequesterSessionEntry(params.targetRequesterSessionKey, params.requesterAgentId)).entry;
+		const sourceReplyDeliveryMode = queuedRoute.route.channel === "webchat" ? "automatic" : completionRequiresMessageToolDelivery({
+			cfg,
+			requesterSessionKey: params.requesterSessionKey,
+			targetRequesterSessionKey: canonicalSessionKey,
+			requesterEntry,
+			directOrigin: effectiveDirectOrigin,
+			requesterSessionOrigin
+		}) ? "message_tool_only" : "automatic";
+		const queuePayload = {
+			kind: "agentTurn",
+			sessionKey: canonicalSessionKey,
+			messageId: `${params.directIdempotencyKey}:agent-loop`,
+			route: queuedRoute.route,
+			...queuedRoute.deliveryContext ? { deliveryContext: queuedRoute.deliveryContext } : {},
+			inputProvenance: {
+				kind: "inter_session",
+				...params.sourceSessionKey ? { sourceSessionKey: params.sourceSessionKey } : {},
+				sourceChannel: INTERNAL_PROVENANCE_SOURCE_CHANNEL,
+				sourceTool: params.sourceTool ?? "subagent_announce"
+			},
+			sourceReplyDeliveryMode,
+			...expectedMedia,
+			idempotencyKey: `${params.directIdempotencyKey}:agent-loop`,
+			...params.preparedRequester ? { requesterBinding: params.preparedRequester.binding } : {}
+		};
+		const queueContext = captureOpenClawStateWorkerContext();
+		const enqueueContext = {
+			...queueContext,
+			admission: {
+				...queueContext.admission,
+				assertCurrent: () => {
+					queueContext.admission.assertCurrent();
+					if (sourceOwnerChanged()) throw new SessionDeliveryDeadLetteredError("media completion source owner changed");
+				}
+			}
+		};
+		const queued = params.sourceRunId ? await admitCorrelatedSubagentSessionDelivery({
+			runId: params.sourceRunId,
+			payload: queuePayload,
+			queueContext: enqueueContext
+		}) : await enqueueClaimedSessionDelivery(queuePayload, resolveSubagentAnnounceTimeoutMs(cfg), enqueueContext);
+		if (queued.status === "failed") throw new SessionDeliveryDeadLetteredError("generated media session handoff was already dead-lettered");
+		if (queued.status !== "completed") durableQueue = {
+			id: queued.id,
+			claimed: queued.claimed,
+			context: queueContext
+		};
+		else {
+			const deliveredMediaContext = formatGeneratedMediaDeliveredForPrompt(expectedMedia.expectedMediaUrls);
+			internalEvents = params.internalEvents?.map((event) => ({
+				...event,
+				mediaUrls: void 0,
+				attachments: void 0,
+				replyInstruction: `${event.replyInstruction}\n\n${deliveredMediaContext}`
+			}));
+		}
+	} catch (error) {
+		if (!(error instanceof SessionDeliveryDeadLetteredError)) defaultRuntime.log(`[warn] Generated media session handoff could not be persisted; refusing ambiguous fallback: ${summarizeDeliveryError(error)}`);
+		return {
+			delivered: false,
+			path: "none",
+			reason: "completion_handoff_unavailable",
+			error: summarizeDeliveryError(error)
+		};
+	}
+	if (durableQueue) {
+		if (durableQueue.claimed) await releaseSessionDeliveryClaim(durableQueue.id, durableQueue.context).catch((error) => {
+			defaultRuntime.log(`[warn] Generated media session handoff lease release failed; durable recovery remains pending: ${summarizeDeliveryError(error)}`);
+		});
+		await scheduleSessionDelivery(durableQueue.id, durableQueue.context).catch((error) => {
+			defaultRuntime.log(`[warn] Generated media session handoff retry scheduling failed; durable recovery remains pending: ${summarizeDeliveryError(error)}`);
+		});
+		return {
+			delivered: false,
+			path: "queued"
+		};
+	}
+	const runtimeContextFragments = buildAgentInternalEventContext(internalEvents);
+	let createCompletionUserTurnTranscriptRecorder;
+	if (params.expectsCompletionMessage) {
+		const directIdempotencyKey = params.directIdempotencyKey;
+		const requesterAgentId = params.requesterAgentId;
+		const sourceSessionKey = params.sourceSessionKey;
+		const sourceTool = params.sourceTool;
+		const targetRequesterSessionKey = params.targetRequesterSessionKey;
+		const transcriptMessage = runtimeContextFragments.length ? RUNTIME_EVENT_USER_PROMPT : params.triggerMessage;
+		const provenance = {
+			kind: "inter_session",
+			...sourceSessionKey ? { sourceSessionKey } : {},
+			sourceChannel: INTERNAL_PROVENANCE_SOURCE_CHANNEL,
+			sourceTool: sourceTool ?? "subagent_announce"
+		};
+		createCompletionUserTurnTranscriptRecorder = (sessionId) => {
+			const receivingOperation = hasNetworkChildResult(params.controllerInput) ? params.controllerInput?.mailbox.owner.active : void 0;
+			return createUserTurnTranscriptRecorder({
+				input: {
+					text: transcriptMessage,
+					subagentCompletions: params.subagentCompletions,
+					idempotencyKey: `${directIdempotencyKey}:active-wake`,
+					provenance
+				},
+				target: async () => {
+					const loaded = await loadRequesterSessionEntry(targetRequesterSessionKey, requesterAgentId);
+					if (!loaded.entry || loaded.entry.sessionId?.trim() !== sessionId || !loaded.agentId) return;
+					return {
+						sessionId,
+						expectedSessionId: sessionId,
+						sessionKey: loaded.canonicalKey,
+						sessionEntry: loaded.entry,
+						...loaded.storePath ? { storePath: loaded.storePath } : {},
+						agentId: loaded.agentId,
+						config: loaded.cfg
+					};
+				},
+				onMessagePersisted: receivingOperation ? () => markNetworkChildResult(receivingOperation) : void 0,
+				errorContext: "active requester completion transcript"
+			});
+		};
+	}
+	if (sourceOwnerChanged()) return {
+		delivered: false,
+		path: "none",
+		reason: "source_owner_changed"
+	};
+	if (params.signal?.aborted) return {
+		delivered: false,
+		path: "none",
+		error: summarizeDeliveryError(params.signal.reason)
+	};
+	let directError;
+	const delivery = await sendSubagentAnnounceDirectly({
+		...params,
+		internalEvents,
+		createUserTurnTranscriptRecorder: createCompletionUserTurnTranscriptRecorder,
+		onDeliveryError: (error) => {
+			directError = error;
+			params.onDeliveryError?.(error);
+		}
+	});
+	if (delivery.error && !delivery.delivered && delivery.path === "direct" && (params.expectsCompletionMessage || params.sourceTool === "subagent_announce" || params.sourceTool === "subagent_settle")) {
+		const source = params.sourceRunId ? `run ${params.sourceRunId}` : `session ${params.sourceSessionKey ?? params.requesterSessionKey}`;
+		log.warn(`Subagent completion direct announce failed for ${source}`, {
+			err: directError ?? delivery.error,
+			runId: params.sourceRunId,
+			requesterSessionKey: params.targetRequesterSessionKey,
+			sourceTool: params.sourceTool,
+			directIdempotencyKey: params.directIdempotencyKey
+		});
+	}
+	return {
+		...delivery,
+		phases: [{
+			phase: "direct-primary",
+			delivered: delivery.delivered,
+			path: delivery.path,
+			deliveredAt: delivery.deliveredAt,
+			enqueuedAt: delivery.enqueuedAt,
+			...delivery.reason ? { reason: delivery.reason } : {},
+			error: delivery.error
+		}]
+	};
+}
+
+export { isInternalAnnounceRequesterSession as n, deliverSubagentAnnouncement as t };

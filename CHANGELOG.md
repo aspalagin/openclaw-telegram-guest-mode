@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.7.0-beta.1 — 2026-12-27
+
+- Add an opt-in, hash-pinned installer for the OpenClaw 2026.12.21 npm package.
+  The 2026.12.15 installer and the stable plan are unchanged.
+- Follow the upstream split of direct announce delivery into its own bundle and
+  the per-batch requester reads in the settle wake. Re-pin three renamed helper
+  bundles used for guest attachments.
+- Fix the answer of a queued guest follow-up run on 2026.12.21: it failed with
+  a `TypeError` before inline delivery. The 2026.12.15 port keeps this defect,
+  as in 1.6.0-beta.1.
+- Late command completions, new in 2026.12.21, are not delivered to guests.
+- Installer checks only: apply, check, repeated apply and restore on a pristine
+  package. Not validated for live use. No Ultrafast option in this beta.
+
 ## 1.6.0-beta.1 — 2026-12-20
 
 - Add an opt-in, hash-pinned installer for the OpenClaw 2026.12.15 npm package.

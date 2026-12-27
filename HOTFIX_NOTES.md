@@ -25,6 +25,53 @@ and the real guest registry, including a newer query arriving before delivery.
 
 ## December 2026 compatibility checks
 
+### 2026.12.21 — 1.7.0-beta.1 (installer checks only)
+
+Use [the versioned commands](README.md#openclaw-20261221--170-beta1). The
+installer, manifest format and limits are those of the 2026.12.15 beta below;
+`scripts/guest-2026-12-21.mjs` differs from the 12.15 entry point only in the
+release it accepts. Of the 39 module steps, 33 are the 2026.12.15 modules and
+produce the same edits. Six steps use `modules-dec/2026.12.21/`:
+
+- `guest-announce-fallback-skip` and `guest-announce-fallback-skip.2`. Upstream
+  moved `sendSubagentAnnounceDirectlyBound` into `subagent-announce-direct-delivery`;
+  `deliverSubagentAnnouncementBound` stayed in `subagent-announce-delivery`.
+  Both bodies are unchanged. The edits are split the same way and each bundle
+  gets its own copy of the recipient predicate.
+- `guest-query-ownership-settle`. The settle wake no longer keeps one snapshot
+  of the requester's runs. The same-query filter now sits on
+  `readRequesterRuns()` for an unfrozen wave and on
+  `readRequesterRuns(batchRunIds)` for the current batch. A frozen batch is
+  still read whole and rejected when it is mixed or incomplete.
+- `guest-media-staging-bot-origin` and `guest-media-staging-delivery`. Three
+  imported helper bundles were renamed (`read-capability`, `runtime-snapshot`,
+  `channel-read-authority`); the imported exports are the same.
+  `bounded-read-file` is byte-identical in both releases.
+- `guest-query-ownership-followup`. One corrected line. The queued follow-up
+  branch of the 2026.12.15 module calls `operatorAuthority.assertCurrent()`,
+  which the authority object does not provide, so the answer of a queued guest
+  run failed with a `TypeError` before inline delivery. The 2026.12.21 module
+  checks the authority's abort signal instead, as upstream does.
+
+Upstream changes inside the other touched functions were read against each
+edit and needed no module change. Among them: edit refresh of buffered and
+queued messages, separate command text in ingress, the media rejection notice
+in the durable Telegram send (guest replies skip that branch), the origin flag
+of the follow-up failure renderer, and the session route check for `message`
+with `run: true`, which runs before the guest attachment path.
+
+Not covered: 2026.12.21 adds late command completions
+(`announce:late-exec:…`). They go through the guarded direct delivery without
+a query binding, so for a guest requester they are refused and stay
+undelivered; nothing is sent to another chat.
+
+Checked offline on a pristine copy of the npm package: dry run, apply, check
+(fails before, passes after), a repeated apply with no writes and a restore
+from the backup. The 22 rebuilt bundles pass `node --check` and load against
+the release's own dependencies in a sandbox without network. No functional,
+live Telegram or CI runs: isolation, child delivery and attachment permissions
+remain unverified on this build. A live deployment is not recommended.
+
 ### 2026.12.15 — 1.6.0-beta.1 (static review only)
 
 Use [the versioned commands](README.md#openclaw-20261215--160-beta1),
@@ -44,7 +91,9 @@ outbound sends. The optional service tier patch is not part of this plan.
 
 No functional or installation checks have been run on this beta. In particular,
 isolation, child delivery, attachment permissions, repeat application and
-rollback are unverified. A live deployment is not recommended.
+rollback are unverified. A live deployment is not recommended. Known defect,
+fixed for 2026.12.21 only: the answer of a queued guest follow-up run fails
+before inline delivery (see `guest-query-ownership-followup` above).
 
 ### 2026.12.10 and 2026.12.3 — unsupported (npm package checks)
 

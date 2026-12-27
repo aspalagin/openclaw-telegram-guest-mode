@@ -5,6 +5,38 @@ Portable patch layer that adds Telegram Bot API guest-query support
 to OpenClaw. The [stable 1.5.5 release](https://github.com/aspalagin/openclaw-telegram-guest-mode/releases/tag/v1.5.5)
 targets OpenClaw `2026.10.9`, `2026.11.1` and `2026.11.3`.
 
+## OpenClaw 2026.12.21 — 1.7.0-beta.1
+
+**Experimental. No functional tests or CI runs for this port.** Only the
+installer was exercised, offline, on a pristine copy of the npm package: dry
+run, apply, check, a repeated apply and a restore from the backup. Guest
+behaviour on this build is unverified. The rules stated for the
+[2026.12.15 beta](#openclaw-20261215--160-beta1) below apply here as well:
+a disposable copy of the exact npm package, no untrusted callers, no
+`--allow-untested`, the same limits and the same rollback.
+
+```bash
+npm run dry-run:12.21 -- --package-root /path/to/copy
+npm run apply:12.21 -- --package-root /path/to/copy --backup-dir /path/to/backups
+npm run check:installed:12.21 -- --package-root /path/to/copy
+```
+
+[This installer](scripts/guest-2026-12-21.mjs) accepts `2026.12.21` only. It
+compares 22 targets and four read-only dependencies against
+[its manifest](lib/plan-2026.12.21.json). The 2026.12.15 entry points are
+unchanged. Do not stack this port with the Threaded Mode or Rich Media kits:
+a target changed by another kit is refused.
+
+- Upstream moved direct announce delivery into its own bundle. The guest
+  completion guard is installed in both bundles.
+- The answer of a queued guest follow-up run no longer fails before inline
+  delivery (a `TypeError` in the follow-up branch). The 2026.12.15 port below
+  still has this defect.
+- Late command completions, new in this release, carry no guest query
+  binding. For a guest requester they are refused, not sent elsewhere.
+- Modules that differ from 2026.12.15 live in `modules-dec/2026.12.21/`. See
+  the [port notes](HOTFIX_NOTES.md#20261221--170-beta1-installer-checks-only).
+
 ## OpenClaw 2026.12.15 — 1.6.0-beta.1
 
 **Experimental, static review only. No tests or CI runs for this port.**
@@ -42,9 +74,11 @@ write is interrupted, restore the pristine package before trying again.
   authorized absolute local paths. The staging chat retains a copy. Guest
   tool sends may not redirect to another chat or thread. Remote URLs and
   standalone message-tool text are not supported. No Rich Media kit is required.
+- Known defect of the 2026.12.15 port: the answer of a queued guest follow-up
+  run fails before inline delivery. The 2026.12.21 port fixes it.
 
 The sections below describe the **stable installer** and its legacy options.
-Do not apply the older composition instructions to this beta.
+Do not apply the older composition instructions to the December betas.
 
 This repository is an operator patch, not an upstream OpenClaw release. It
 patches built `dist/*.mjs` bundles in an installed OpenClaw package, so review

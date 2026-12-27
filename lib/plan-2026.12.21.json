@@ -1,0 +1,185 @@
+{
+  "enqueue-D30ZC9am.mjs": {
+    "stock": "8de6301a7eaa63494d3e1b525011a0ee6dd5d767438137d42edb5ff93e6cc1fa",
+    "source": "d9e15d8f61ebcf8c07f37a4cf2dc14ecc53733d4c90c388a25022d5ffbc70d03",
+    "modules": [
+      "guest-query-ownership-enqueue",
+      "guest-query-ownership-collector-guard"
+    ]
+  },
+  "session-controller.mailbox-Dmmv2XZb.mjs": {
+    "stock": "c4b772903a5a7d2f3f3bab19bd0194e6c03bca7bc7bd9350d3f1880396641fc5",
+    "source": "957bfac5047b81a4985437ffc1aa0e557d951fa32489427e33c1197f45fe21a7",
+    "modules": [
+      "guest-query-ownership-collector"
+    ]
+  },
+  "delivery-context-BU9nFTNQ.mjs": {
+    "stock": "2c9b2cc40199f49e36c245919a363420f01c966adb8d6fab225219cad944ae18",
+    "source": "10d43b28aa45d2a9438c4fe544375d292d8ebf3a4377ddde1b3aae7a52dfc889",
+    "modules": [
+      "guest-query-ownership-delivery-key"
+    ]
+  },
+  "route-reply-DGfEEHkT.mjs": {
+    "stock": "85c38e1e8a2af26b150378f6905abd5e1d25d20d45f09e7310eaa0da2137b887",
+    "source": "7ab6e119e62190a4e8cdff0b2003dd916f280a989b901f83adcbcd7eaf56bf24",
+    "modules": [
+      "guest-query-ownership-route"
+    ]
+  },
+  "subagent-completion-mutation.kernel-CGebtJbV.mjs": {
+    "stock": "378b7fbccddccc2aaa30943a7fd33792504c488cc1ba45c151053810d1f4429a",
+    "source": "afdcd6056ec335d5993b07aa97993315c725be6c7574981f1f4aebfe361eb808",
+    "modules": [
+      "guest-query-ownership-blocked-notice"
+    ]
+  },
+  "get-reply-CR1vgVkK.mjs": {
+    "stock": "2ff05a2da7c890b43f5cb336140227a1375c2b139ecefdd17bf3a408b6cb42fb",
+    "source": "4fe2c724ca67bdfe3cd9fb0559fd5e5a028520e4b549d0b98837a07c7fdcffb5",
+    "modules": [
+      "guest-query-ownership-admission"
+    ]
+  },
+  "transport-status-CLV05n-X.mjs": {
+    "stock": "2e5a2f84109b4cae98b8946ba284df46497c8fd2927bbd41ed06eac05a398973",
+    "source": "47b6afb3789a75a921b6e4c634631be1454e55fffce615a88af6baca6e0b9955",
+    "modules": [
+      "telegram-guest-mode-bot.1"
+    ]
+  },
+  "bot-message-Buk3OAif.mjs": {
+    "stock": "62edc611bc778873e953094fcb22b67995decc122700597fa1a93ed75602a3a0",
+    "source": "30370295a9b26ff78563257c112c1ebbb5792f6b381df981dbf6dcb5b768fc87",
+    "modules": [
+      "telegram-guest-mode-bot.2",
+      "guest-plain-bot-hint",
+      "base/guest-inbound-kind-user-request",
+      "guest-ack-edit-bot",
+      "2026.12.21/guest-media-staging-bot-origin",
+      "base/guest-session-per-chat",
+      "guest-context-isolation",
+      "guest-inbound-log-sender"
+    ]
+  },
+  "delivery-D91sLIrb.mjs": {
+    "stock": "381f70a6955942fd97aeb67b5df82cc4c7b01dc9ca82ba98aca798be935b539d",
+    "source": "56f97d85e38bda6372bd4181ed2b3f3caa2b8ceea393d50514686a399f2b10ff",
+    "modules": [
+      "base/telegram-guest-mode-delivery",
+      "base/guest-plain-delivery-normalize",
+      "base/guest-single-answer-guard",
+      "base/guest-no-chat-fallback",
+      "base/guest-ack-edit-delivery",
+      "2026.12.21/guest-media-staging-delivery"
+    ]
+  },
+  "agent-tools.async-BX-XivUi.mjs": {
+    "stock": "1e8fbec1ab9325e7728cadd9b350a9a9e6c1a09cd6056885a71ff9258e36e790",
+    "source": "92b756e97440489530291b7aa9b5585158589172fda566b833797cdff9cd7a0c",
+    "modules": [
+      "guest-deny-delivery-tools"
+    ]
+  },
+  "agent-runner-run-D3llEyCK.mjs": {
+    "stock": "ea121a38cb3e849f07cb0be5e897590d6d00b0ce3b08a5d95b97754ca77823dd",
+    "source": "809d42dadf92ca2273569630ce616cc659f4eb4a96a479dd8f883b8a8b977ef3",
+    "modules": [
+      "2026.12.21/guest-query-ownership-followup",
+      "guest-suppress-verbose-payloads"
+    ]
+  },
+  "dispatch-from-config-DQp-FwKX.mjs": {
+    "stock": "164b252062de80676555508b2a60e78dddf9f6e7a4ec0040b265423440b3505b",
+    "source": "7393e85410a82ca6a7aaf05e1109b5a44450e8b031ee5d996dd072d689ae6fd4",
+    "modules": [
+      "guest-suppress-inrun-progress"
+    ]
+  },
+  "delivery-BdDGDcB-.mjs": {
+    "stock": "e41af55f2971f6db3dd8df25e8382c0a15ffb15d1049f2bf2cdb52119fae4c71",
+    "source": "fa7affbdf1d716de7702d3bea081ea880e9d70724114531a0ff612baa399df26",
+    "modules": [
+      "guest-announce-final-inline"
+    ]
+  },
+  "subagent-announce-kcRcucdb.mjs": {
+    "stock": "6a24196a21b914b8d4c36b367fda730a778cc48f60561d04e97d68d12d00ba69",
+    "source": "3e4d12ad73a9e71990377b54079b74e221c519f9fdc1349ca4a0237843807c9f",
+    "modules": [
+      "guest-query-ownership-announce",
+      "guest-announce-final-text-instruction"
+    ]
+  },
+  "subagent-announce.requester-settle-message-C8a8LjhX.mjs": {
+    "stock": "2c0f7d3d3bb3e05553e2e40b03946f50026fbbd58cd09d3103b2b99124f690d6",
+    "source": "1adf23dd34924efb18050ef97dd2d63213b4a44c9a312747ad73b9fb17c7758d",
+    "modules": [
+      "guest-announce-final-text-settle-wake-message"
+    ]
+  },
+  "subagent-announce.requester-settle-wake-DauIlGFd.mjs": {
+    "stock": "93a01fd6e32594feb4b946d84d43d3ac6c434b51e82b0ce06c07a70f58b392d1",
+    "source": "0e88fa53b0ce44984793f093911bf5db653eab67c8998c38ab996d45344abdf1",
+    "modules": [
+      "2026.12.21/guest-query-ownership-settle",
+      "guest-announce-final-text-settle-wake"
+    ]
+  },
+  "subagent-announce-obligation-G4-m5k7H.mjs": {
+    "stock": "97fd89bbeb79cbc6ec34a151163e5f11a56359cd7910eeed68cebaf95eedda97",
+    "source": "cafe9626f2500c62dfd1c4620721233b33d7f2248e0f3d3df78baa367fbbf404",
+    "modules": [
+      "guest-query-ownership-terminal"
+    ]
+  },
+  "subagent-announce-direct-delivery-Ca9-EzOa.mjs": {
+    "stock": "f5401b44dac11a9e1c30b683275c41a13875699c8db2934556d72b67adbdf89a",
+    "source": "4f01fc2163ecdcc43d27084f9d8d2e27dcfa77f6651f92c3194e4b952fef686a",
+    "modules": [
+      "2026.12.21/guest-announce-fallback-skip"
+    ]
+  },
+  "subagent-announce-delivery-C-19jEwS.mjs": {
+    "stock": "7849d8071a3a862840ca611e301a507972a7589ba33624d410501884bd1865e5",
+    "source": "40c2aeac957ee41383cedb1d6c21e7fa0206a5e795a84de7765b5090ee93ac7f",
+    "modules": [
+      "2026.12.21/guest-announce-fallback-skip.2"
+    ]
+  },
+  "message-action-runner-D5wQB_wu.mjs": {
+    "stock": "cf5eeba2bb87fce71b51f229abced6f7130d53a62ecded8b35b18712fde857aa",
+    "source": "ddc0a94848b4173f2189e20da83b1394dbce7ac86585a4af50b8be6883e6c844",
+    "modules": [
+      "message-inbound-turn-kind-normalize",
+      "guest-media-staging-runner"
+    ]
+  },
+  "subagent-spawn-Dc9gOmum.mjs": {
+    "stock": "e01045b1771e0d5647d2dee19d2017a3be836768c88da88e73ab2f699eb0b435",
+    "source": "164eb2aa5c6359948135c8fcaec21e8b94519771b1e94efdf40b7bd0c37d06da",
+    "modules": [
+      "guest-query-ownership-spawn"
+    ]
+  },
+  "sessions-spawn-tool-DklXxv1x.mjs": {
+    "stock": "e3e6269fdbb1a266ce21692d2ace4fa53cd9e08e99b49e72db024035ba508785",
+    "source": "05c661cf2a444aec49043ef826d1a7d3e054e829586d0f4216c2b27871a40110",
+    "modules": [
+      "guest-query-ownership-child-followup"
+    ]
+  },
+  "bounded-read-file-CRupQ8BN.mjs": {
+    "stock": "37932eaee4ba2d7945d587376f699b026b48d9461c716678b7524ce3ffd1761d"
+  },
+  "channel-read-authority-6rjhow_v.mjs": {
+    "stock": "b9e0c36293f5d55fdea5d6d6acb0a6d08cabca71bffd69b9f01b3d235ab3b8b4"
+  },
+  "read-capability-B6zAb9V0.mjs": {
+    "stock": "e25074f97876ff71f32a450ca20e944844ba73cecc072da41f7ad28820b70a0c"
+  },
+  "runtime-snapshot-E7moLna2.mjs": {
+    "stock": "c40caeb4d042ea3499f6361f5eec10b3fbdb3692407509e8f940cc6eb0da7f6b"
+  }
+}
