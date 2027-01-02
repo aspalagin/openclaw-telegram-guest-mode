@@ -46,3 +46,23 @@ jobs:
           mkdir -p "$RUNNER_TEMP/fixture"
           tar -xzf "$RUNNER_TEMP/openclaw-$OPENCLAW_VERSION.tgz" -C "$RUNNER_TEMP/fixture"
           npm run test:unsupported -- "$RUNNER_TEMP/fixture/package"
+
+  guest-2026-12-27:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.15.1'
+      - name: Check the beta on a pristine OpenClaw 2026.12.27 package
+        run: |
+          npm pack openclaw@2026.12.27 --ignore-scripts --silent --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/backups"
+          tar -xzf "$RUNNER_TEMP/openclaw-2026.12.27.tgz" -C "$RUNNER_TEMP/fixture"
+          root="$RUNNER_TEMP/fixture/package"
+          npm run dry-run:12.27 -- --package-root "$root" | grep 'changes=22$'
+          if npm run check:installed:12.27 -- --package-root "$root"; then exit 1; fi
+          npm run apply:12.27 -- --package-root "$root" --backup-dir "$RUNNER_TEMP/backups"
+          npm run check:installed:12.27 -- --package-root "$root"
+          npm run test:12.27 -- "$root/dist"
+          npm run apply:12.27 -- --package-root "$root" --backup-dir "$RUNNER_TEMP/backups" | grep 'changes=0$'

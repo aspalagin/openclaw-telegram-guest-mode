@@ -1,0 +1,624 @@
+import { t as deliverGoalCommandResult } from "./goal-continuation-DpYdjTL3.mjs";
+import "./config-BaUTuJJO.mjs";
+import { r as isIncognitoSessionKey } from "./session-key-B38__Suk.mjs";
+import { i as runWithMainThreadTaskStep } from "./main-thread-stall-b_fy3X9e.mjs";
+import { o as isOperatorAuthorityUnavailable } from "./operator-authority-error-0nfeU43-.mjs";
+import { s as getSharedGatewayContextResolver } from "./gateway-context-binding-DlxL7OSP.mjs";
+import "./gateway-request-scope-D5-mq--H.mjs";
+import { d as isGatewayRestartDraining } from "./gateway-work-admission-DXpD2ejl.mjs";
+import { t as chatRef } from "./chat-ref-DFIHpEiJ.mjs";
+import { n as isUnusedInput, o as retireUnusedInput } from "./owed-BEIkww3Y.mjs";
+import { s as markNetworkChildResult } from "./session-controller.operation-RAL6FoCC.mjs";
+import "./session-controller.mailbox-Bz_M8g-v.mjs";
+import { a as isCronSessionKey } from "./session-key-utils-DVh6Cg8W.mjs";
+import { D as retireSessionControllerInput } from "./session-controller.lifecycle-D0QuUa3l.mjs";
+import { l as normalizeDeliveryContext } from "./delivery-context.shared-ClbNHlOW.mjs";
+import { g as isAgentRunRestartAbortReason } from "./run-termination-DBCtpDE9.mjs";
+import { a as resolveSubagentChildAgentId, c as resolveSubagentRequesterAgentId, i as resolveRecordedRequester, s as resolveSubagentSessionAddress, t as createSubagentReadRequesterResolver } from "./subagent-child-owner-match-CjnDJ4IG.mjs";
+import { n as getFollowupForCohort, s as withFollowupSuccessor } from "./session-followup-completion-BGrdyn8S.mjs";
+import { t as SubagentCompletionSourceChangedError } from "./subagent-completion-admission.store-CZbZlL9Y.mjs";
+import { x as settleRetiredSubagentControllerInput } from "./subagent-registry-helpers-BVV-SUt6.mjs";
+import { R as resolveRequesterDeliveryOutcome, rt as isSameSubagentRunOwner, t as SubagentSessionReadLookup, y as hasConsumedRequesterInput } from "./subagent-session-read-scope-BtaYoUl_.mjs";
+import { r as withSubagentProgressDraft } from "./subagent-progress-draft-Dlr3vpAZ.mjs";
+import { C as subagentRuns, O as getSubagentRegistryPublicationRevision, m as getSubagentRunsForRequesterSession, o as getCurrentSubagentRunOwner } from "./subagent-registry-memory-Cu6Bjgdi.mjs";
+import { n as buildScopedSubagentRunReadIndexFromRuns, p as selectConnectedSettledSubagentWave } from "./subagent-registry-queries-BszzJdQe.mjs";
+import { i as getLatestLiveSubagentRunByChildSessionKey, p as listSubagentRunsForRequester } from "./subagent-registry-read-ByBLmbzV.mjs";
+import { t as observeSubagentRequesterDelivery } from "./subagent-requester-delivery-D4Ex6U7f.mjs";
+import { _ as settledCompletions, m as resolveCurrentRequesterSettleWakeBatch, o as hasRequesterCompletionCohort, t as buildRequesterSettleWakeIdentity, u as isSubagentObligationRetired } from "./subagent-requester-settle-identity-CfJ6wwcK.mjs";
+import { r as reserveSubagentControllerSource, t as isClaimedByLiveRequesterTurn } from "./subagent-requester-turn-liveness-BCeF44TW.mjs";
+import { i as isRequesterSettleMemberReady, n as getSubagentRunStaleAt } from "./subagent-run-liveness-W8vwMwXT.mjs";
+import { t as captureRequesterContinuationCaller } from "./requester-cron-authority-C-7D8YHB.mjs";
+import { i as transferRequesterFinalAttachment } from "./requester-final-attachment-XiplcmZw.mjs";
+import { n as getSubagentDepthFromSessionStoreInWorker } from "./subagent-depth-CEetEA4X.mjs";
+import { d as resolveAnnounceOrigin, x as summarizeDeliveryError } from "./subagent-announce-obligation-C0jLGut4.mjs";
+import { t as deliverSubagentAnnouncement } from "./subagent-announce-delivery-KOCkowew.mjs";
+import { c as withSubagentRequesterSource, i as loadRequesterSessionEntry, r as hasUsableSessionEntry, t as captureRequesterSessionEntryCurrent } from "./subagent-announce-delivery.runtime.js";
+import { a as readChildCompletionFindings, f as selectCurrentRequesterCompletionRows } from "./subagent-announce-output-BWFbaXbg.mjs";
+import { a as getRuntimeConfigSnapshot, h as readRuntimeConfig } from "./runtime-snapshot-BSXgpUVn.mjs";
+import { c as getSubagentSessionListReadSnapshotIdentity, d as getSubagentSessionListRunsSnapshotForSessions, v as prepareSubagentSessionListReadCache } from "./subagent-registry-state-KQPjCPFk.mjs";
+import { a as isRequesterSettleDeliveryClosed, c as readSharedBatchState, d as waitForRequesterDescendants, i as createRequesterSettleBatchCompletion, l as resolveRequesterSettlePolicy, o as isRequesterStopped, r as captureRequesterRunOwner, s as needsRequesterSettleFindings, t as buildRequesterSettleWakeMessage, u as resolveSharedYieldWakes } from "./subagent-announce.requester-settle-message-s8HJ9Txd.mjs";
+import "./session-key-DAfp-xN5.mjs";
+import { i as evaluateGatewayToolCallerReceiptAdmission } from "./gateway-caller-context-DcwZrrVT.mjs";
+import { isDeepStrictEqual } from "node:util";
+
+//#region src/agents/subagents/announce/subagent-announce.requester-settle-descendants.ts
+const snapshotsByRegistry = /* @__PURE__ */ new WeakMap();
+function createRequesterDescendantReader(params) {
+	const rearmGeneration = params.settledEntry.requesterSettleWake?.rearmGeneration;
+	const isCurrent = () => {
+		if (params.signal?.aborted || !params.isSourceCurrent()) return false;
+		const current = getCurrentSubagentRunOwner(subagentRuns, params.settledEntry);
+		return current?.requesterSettleWake !== void 0 && current.requesterSessionKey === params.requesterSessionKey.trim() && (!params.requesterAgentId || resolveRecordedRequester(current) === params.requesterAgentId) && (current.requesterStorePath ?? null) === params.requesterStorePath && current.requesterSettleWake.rearmGeneration === rearmGeneration;
+	};
+	return async () => {
+		if (!isCurrent()) return;
+		await prepareSubagentSessionListReadCache();
+		if (!isCurrent()) return;
+		const cfg = getRuntimeConfigSnapshot({ capture: true });
+		const identity = getSubagentSessionListReadSnapshotIdentity();
+		const memoryRevision = subagentRuns.mutationRevision;
+		const publicationRevision = getSubagentRegistryPublicationRevision();
+		const requester = getSubagentRunsForRequesterSession(params.requesterSessionKey.trim());
+		let requesterSnapshots = identity && snapshotsByRegistry.get(identity);
+		if (!requesterSnapshots) {
+			requesterSnapshots = /* @__PURE__ */ new WeakMap();
+			if (identity) snapshotsByRegistry.set(identity, requesterSnapshots);
+		}
+		let snapshots = requesterSnapshots.get(requester);
+		if (!snapshots) {
+			snapshots = /* @__PURE__ */ new Map();
+			requesterSnapshots.set(requester, snapshots);
+		}
+		const scope = JSON.stringify([
+			params.requesterSessionKey,
+			params.requesterAgentId,
+			params.requesterStorePath
+		]);
+		const context = {
+			cfg,
+			requesterAgentId: params.requesterAgentId
+		};
+		let snapshot = snapshots.get(scope);
+		const sameConfig = snapshot && snapshot.cfg === cfg;
+		if (!snapshot || !sameConfig || snapshot.memoryRevision !== memoryRevision || snapshot.publicationRevision !== publicationRevision) {
+			const runs = getSubagentSessionListRunsSnapshotForSessions(subagentRuns, [params.requesterSessionKey], context);
+			for (const runId of runs.keys()) {
+				const live = subagentRuns.get(runId);
+				if (live) runs.set(runId, live);
+			}
+			const previous = snapshot?.runs.values();
+			if (!snapshot || !sameConfig || snapshot.runs.size !== runs.size || !Array.from(runs.values()).every((run) => run === previous?.next().value)) {
+				snapshot = {
+					cfg,
+					memoryRevision,
+					publicationRevision,
+					runs,
+					checks: /* @__PURE__ */ new WeakMap()
+				};
+				snapshots.set(scope, snapshot);
+			} else {
+				snapshot.memoryRevision = memoryRevision;
+				snapshot.publicationRevision = publicationRevision;
+			}
+		}
+		const now = Date.now();
+		const batch = params.rootRunIds ? JSON.stringify([...params.rootRunIds]) : "";
+		const checked = snapshot.checks.get(params.settledEntry);
+		if (checked && checked.batch === batch && checked.settledBefore === params.settledBefore && checked.now <= now && now <= checked.validThrough) return checked.facts;
+		const allRuns = snapshot.runs;
+		let runs = allRuns;
+		if (params.rootRunIds) {
+			const rootChildren = [...params.rootRunIds].flatMap((runId) => {
+				const run = allRuns.get(runId);
+				return run ? [run.childSessionKey, resolveSubagentSessionAddress(run.childSessionKey, resolveSubagentChildAgentId(run))] : [];
+			});
+			const lookup = snapshot.lookup ??= new SubagentSessionReadLookup(runs);
+			runs = new Map(lookup.selectSessions(rootChildren, lookup, context).cacheKeys.map((runId) => [runId, allRuns.get(runId)]));
+		}
+		const { unsettled, active, latestEnd } = buildScopedSubagentRunReadIndexFromRuns(runs, params.requesterSessionKey, params.requesterAgentId, params.requesterStorePath, params.rootRunIds, {
+			now,
+			...cfg ? { resolveRequesterAgentId: createSubagentReadRequesterResolver(cfg) } : {}
+		}).readDescendantSettleFacts(params.requesterSessionKey, params.settledEntry.runId, params.settledBefore);
+		const deliveryWaitUntil = unsettled && active === 0 ? Math.max(latestEnd, params.settledEntry.execution.endedAt ?? 0) + 3e5 : void 0;
+		const facts = {
+			unsettled,
+			active,
+			...deliveryWaitUntil !== void 0 ? { deliveryWaitUntil } : {}
+		};
+		if (unsettled) {
+			let validThrough = Infinity;
+			for (const run of runs.values()) validThrough = Math.min(validThrough, getSubagentRunStaleAt(run));
+			snapshot.checks.set(params.settledEntry, {
+				batch,
+				settledBefore: params.settledBefore,
+				now,
+				validThrough,
+				facts
+			});
+		}
+		return facts;
+	};
+}
+
+//#region src/agents/subagents/announce/subagent-announce.requester-settle-receipt.ts
+function createRequesterSettleReceiptAdmission(params) {
+	const isEntryCurrent = (entry) => entry !== void 0;
+	const admission = { async prepare() {
+		const [{ withSessionEntryReadOnlyInWorker }, { captureSessionEntryCurrentRead, captureNativeSessionEntryCurrentRead }] = await Promise.all([import("./session-entry-read-runtime-Da00F7_X.mjs"), import("./session-entry-current-runtime-DA6YxCwy.mjs")]);
+		const scope = {
+			sessionKey: params.requester.canonicalKey,
+			agentId: params.requester.agentId,
+			storePath: params.requester.storePath,
+			projection: "list"
+		};
+		const bind = (current, entry) => {
+			let currentEntry = entry;
+			const isCurrent = () => {
+				try {
+					current.assertSourceCurrent();
+					return isEntryCurrent(current.kind === "file" ? currentEntry : current.readCurrent());
+				} catch {
+					return false;
+				}
+			};
+			return {
+				current: {
+					sources: current.kind === "file" ? [current.source] : [],
+					assertCurrent(entries) {
+						if (current.kind === "file") currentEntry = entries[0];
+						if (!isCurrent()) throw new Error("Requester session ended during watch admission");
+					}
+				},
+				isCurrent
+			};
+		};
+		if (isIncognitoSessionKey(scope.sessionKey)) return bind(captureNativeSessionEntryCurrentRead(scope), void 0);
+		return withSessionEntryReadOnlyInWorker(scope, () => {}, async (read, owner) => {
+			if (!read.ok) throw read.error;
+			return bind(captureSessionEntryCurrentRead(scope, owner), read.value);
+		});
+	} };
+	return Object.assign(admission, { isRequesterCurrent: () => {
+		try {
+			return evaluateGatewayToolCallerReceiptAdmission(admission, () => isEntryCurrent(params.readCurrent()));
+		} catch {
+			return false;
+		}
+	} });
+}
+
+//#region src/agents/subagents/announce/subagent-announce.requester-settle-wake.ts
+async function maybeWakeRequesterAfterAllChildrenSettled(params) {
+	let input;
+	return runWithMainThreadTaskStep("subagents:requester-settle-wake", () => withSubagentRequesterSource(params.requesterSessionKey, params.settledEntry.requesterAgentId, async (isRequesterCurrent) => {
+		return maybeWakeRequesterAfterAllChildrenSettledBound({
+			...isRequesterCurrent ? {
+				...params,
+				isSourceCurrent: () => isRequesterCurrent() && params.isSourceCurrent()
+			} : params,
+			onControllerInput: (reserved) => {
+				input = reserved;
+			}
+		});
+	}, () => input));
+}
+async function maybeWakeRequesterAfterAllChildrenSettledBound(params) {
+	if (params.signal?.aborted || !params.isSourceCurrent()) return false;
+	const requesterSessionKey = params.requesterSessionKey.trim();
+	const cfg = readRuntimeConfig();
+	const requesterAgentId = resolveSubagentRequesterAgentId(cfg, params.settledEntry);
+	const requesterStorePath = params.settledEntry.requesterStorePath ?? null;
+	const initialState = params.settledEntry.requesterSettleWake;
+	const pauseNotice = params.settledEntry.pauseReason === "sessions_yield" ? initialState?.pauseNotice : void 0;
+	const pause = pauseNotice !== void 0;
+	if (!requesterSessionKey || !initialState) return false;
+	const readRequesterRuns = (runIds) => listSubagentRunsForRequester(requesterSessionKey, {
+		requesterAgentId,
+		requesterStorePath
+	}, runIds);
+	const completeBatch = createRequesterSettleBatchCompletion({
+		completeBatch: params.completeBatch,
+		requesterAgentId,
+		requesterSessionKey,
+		pause
+	});
+	const checkSavedInputs = async (runIds, { agentId, canonicalKey, storePath }, check) => {
+		if (!agentId || !storePath) return false;
+		const to = chatRef({
+			agentId,
+			storePath,
+			sessionKey: canonicalKey
+		});
+		let unused = true;
+		for (const runId of runIds) unused = await check({
+			id: `${runId}:user`,
+			to
+		}) && unused;
+		return unused;
+	};
+	const readSavedInputRunIds = (batch) => new Set(batch.flatMap((entry) => entry.requesterSettleWake?.privateInput?.runId ?? []));
+	const settleCoveredBatch = async (batch, requester) => {
+		await checkSavedInputs(readSavedInputRunIds(batch), requester, retireUnusedInput);
+		await completeBatch(batch, readSharedBatchState(batch), {
+			delivered: true,
+			path: "direct"
+		});
+	};
+	if (isCronSessionKey(requesterSessionKey)) {
+		await completeBatch([params.settledEntry], initialState);
+		return false;
+	}
+	const currentSettledEntry = readRequesterRuns([params.settledEntry.runId]).find((entry) => entry.runId === params.settledEntry.runId);
+	const currentState = currentSettledEntry?.requesterSettleWake;
+	if (!currentSettledEntry || !isSameSubagentRunOwner(currentSettledEntry, params.settledEntry) || !currentState || currentState.rearmGeneration !== initialState.rearmGeneration) return false;
+	const frozenBatchRunIds = currentState.batchRunIds;
+	const frozen = Boolean(frozenBatchRunIds?.length);
+	const currentRearmGeneration = currentState.rearmGeneration;
+	const hasCurrentWake = (entry) => entry?.requesterSettleWake !== void 0 && entry.requesterSettleWake.rearmGeneration === currentRearmGeneration && isDeepStrictEqual(entry.requesterSettleWake.batchRunIds, frozenBatchRunIds);
+	let settledBatch;
+	let pendingMembers = [];
+	if (pauseNotice) settledBatch = [currentSettledEntry];
+	else if (frozenBatchRunIds?.length) {
+		const cohort = subagentRuns.selectCompletionAuthorityBatch(readRequesterRuns(frozenBatchRunIds).filter(hasCurrentWake), currentSettledEntry);
+		settledBatch = cohort.filter(isRequesterSettleMemberReady);
+		pendingMembers = cohort.filter((entry) => !isRequesterSettleMemberReady(entry));
+	} else settledBatch = selectConnectedSettledSubagentWave(subagentRuns.selectCompletionAuthorityBatch(readRequesterRuns().filter((entry) => hasCurrentWake(entry) && isRequesterSettleMemberReady(entry)), currentSettledEntry), currentSettledEntry);
+	if (settledBatch.length === 0 || settledBatch.some((entry) => isClaimedByLiveRequesterTurn(entry))) return false;
+	if (subagentRuns.isCompletionAuthorityRetired(currentSettledEntry)) {
+		await completeBatch(settledBatch, currentState, {
+			delivered: false,
+			path: "none",
+			error: "Child result delivery lost its Gateway owner. Inspect the saved child results and retry."
+		});
+		return false;
+	}
+	const resolveGatewayContext = getSharedGatewayContextResolver(settledBatch);
+	const hadGatewayContext = resolveGatewayContext ? Boolean(resolveGatewayContext()) : false;
+	if (resolveGatewayContext && !hadGatewayContext) return false;
+	const isGatewayClosed = () => {
+		try {
+			return hadGatewayContext && !resolveGatewayContext?.();
+		} catch {
+			return hadGatewayContext;
+		}
+	};
+	const preparation = requesterAgentId ? resolveGatewayContext?.()?.agentDatabaseStartup?.waitForAgentPreparation(requesterAgentId, { signal: params.signal }) : void 0;
+	if (preparation) await preparation;
+	const batchRunIds = settledBatch.map((entry) => entry.runId).toSorted();
+	const closedRunIds = (frozenBatchRunIds ?? []).filter((runId) => !batchRunIds.includes(runId) && !readRequesterRuns([runId])[0]?.requesterSettleWake);
+	const batchSessionKeys = [...new Set(settledBatch.map((run) => run.childSessionKey))].toSorted();
+	const currentCompletionRows = (rows) => selectCurrentRequesterCompletionRows({
+		rows,
+		requesterSessionKey,
+		requesterAgentId,
+		frozenBatch: frozen,
+		latestForSession: getLatestLiveSubagentRunByChildSessionKey
+	});
+	const readCurrentBatch = () => resolveCurrentRequesterSettleWakeBatch({
+		observed: settledBatch,
+		currentRuns: readRequesterRuns(batchRunIds),
+		rearmGeneration: currentRearmGeneration,
+		pause,
+		isClaimedByLiveRequesterTurn
+	});
+	const isBatchCurrent = () => readCurrentBatch() !== void 0;
+	const refreshBatch = () => {
+		const current = readCurrentBatch();
+		if (!current) return false;
+		settledBatch = current;
+		return true;
+	};
+	const selectedState = readSharedBatchState(settledBatch);
+	const createDescendantReader = (settledEntry, batch, rootRunIds) => createRequesterDescendantReader({
+		requesterSessionKey,
+		requesterAgentId,
+		requesterStorePath,
+		settledEntry,
+		settledBefore: Math.min(...batch.map((entry) => entry.createdAt)),
+		rootRunIds,
+		signal: params.signal,
+		isSourceCurrent: params.isSourceCurrent
+	});
+	const readRequesterDescendants = createDescendantReader(currentSettledEntry, settledBatch, frozen ? new Set(batchRunIds) : void 0);
+	const initialDescendants = await readRequesterDescendants();
+	if (!initialDescendants) return false;
+	const waitForDescendants = (facts) => !pauseNotice && waitForRequesterDescendants(facts, frozen, params.onDescendantsPending);
+	const followup = pauseNotice || pendingMembers.length > 0 ? void 0 : getFollowupForCohort(settledBatch);
+	const readRequesterRun = (continuationRunId, matchesContinuation) => {
+		if (followup) return;
+		const latest = getLatestLiveSubagentRunByChildSessionKey(requesterSessionKey, void 0, requesterAgentId);
+		if (continuationRunId && latest && matchesContinuation?.(latest, continuationRunId)) return latest;
+		return getLatestLiveSubagentRunByChildSessionKey(requesterSessionKey, (entry) => entry.pauseReason === "sessions_yield", requesterAgentId) ?? latest;
+	};
+	const requesterRun = readRequesterRun();
+	const isRequesterRunCurrent = captureRequesterRunOwner(requesterRun);
+	let activeContinuationRunId;
+	const getRequesterRun = () => readRequesterRun(activeContinuationRunId, isRequesterRunCurrent);
+	const isBatchDeliveryClosed = () => isRequesterSettleDeliveryClosed({
+		requesterRun,
+		currentRequester: getRequesterRun(),
+		currentRuns: readRequesterRuns(batchRunIds),
+		batch: settledBatch,
+		requesterYieldBatch: selectedState.requesterYieldBatch === true
+	});
+	if (isBatchDeliveryClosed()) {
+		await completeBatch(settledBatch, selectedState);
+		return false;
+	}
+	if (!pauseNotice && settledBatch.every(hasConsumedRequesterInput)) {
+		await completeBatch(settledBatch, selectedState, {
+			delivered: settledBatch.every((entry) => entry.delivery?.status === "delivered"),
+			path: "direct"
+		});
+		return true;
+	}
+	const requiredSettled = settledBatch.filter((entry) => entry.expectsCompletionMessage === true);
+	const requesterYieldedAfterDelivery = selectedState.afterRequesterYield === true || selectedState.requesterYieldBatch === true && selectedState.rearmGeneration !== void 0;
+	const requesterDepth = await getSubagentDepthFromSessionStoreInWorker(requesterSessionKey, {
+		cfg,
+		agentId: requesterAgentId
+	});
+	if (!pauseNotice && (requiredSettled.every((entry) => !needsRequesterSettleFindings(entry)) && (requiredSettled.length === 0 || !requesterYieldedAfterDelivery || pendingMembers.length > 0) || !requesterYieldedAfterDelivery && !hasRequesterCompletionCohort(currentSettledEntry) && requesterDepth >= 1)) {
+		await completeBatch(settledBatch, selectedState);
+		return false;
+	}
+	if (waitForDescendants(initialDescendants)) return false;
+	const requesterCurrent = await captureRequesterSessionEntryCurrent(requesterSessionKey, requesterAgentId);
+	let controllerInput;
+	try {
+		const requester = await loadRequesterSessionEntry(requesterSessionKey, requesterAgentId);
+		const requesterEntry = requester.entry;
+		if (!hasUsableSessionEntry(requesterEntry)) return false;
+		if (params.isRecovering && settledBatch.some(params.isRecovering) && isRequesterStopped(requester)) {
+			if (params.isSourceCurrent() && isBatchCurrent()) await completeBatch(settledBatch, selectedState);
+			return false;
+		}
+		const completionRows = currentCompletionRows(settledBatch);
+		if (completionRows.length === 0) {
+			await completeBatch(settledBatch, selectedState);
+			return false;
+		}
+		const { privateRows, parentOnly, requesterBinding, admissionMarker, ...policy } = resolveRequesterSettlePolicy(completionRows, requesterYieldedAfterDelivery, selectedState);
+		const requireVisibleReply = policy.requireVisibleReply && pendingMembers.length === 0;
+		const preparedFindings = pauseNotice ? {
+			text: pauseNotice.acknowledgment,
+			turnTainted: void 0,
+			isCurrent: () => true
+		} : await readChildCompletionFindings(completionRows.filter(needsRequesterSettleFindings));
+		const currentDescendants = await readRequesterDescendants();
+		if (!currentDescendants || !params.isSourceCurrent() || !refreshBatch() || waitForDescendants(currentDescendants)) return false;
+		let state = {
+			...readSharedBatchState(settledBatch),
+			...admissionMarker
+		};
+		const buildIdentity = (retainedWake) => buildRequesterSettleWakeIdentity({
+			requesterSessionKey,
+			requesterAgentId,
+			batchRunIds,
+			rearmGeneration: selectedState.rearmGeneration,
+			pause,
+			retainedWake,
+			hasPrivateCompletion: privateRows.length > 0
+		});
+		let identity = buildIdentity(state);
+		let coveredBatches = [];
+		if (!pauseNotice && !followup && requesterRun?.pauseReason !== "sessions_yield") {
+			const covered = await resolveSharedYieldWakes({
+				batch: settledBatch,
+				requester,
+				readRequesterRuns: () => currentCompletionRows(readRequesterRuns()),
+				hasSettledDescendants: async ({ entries, newest }) => {
+					const roots = new Set(entries.map((entry) => entry.runId));
+					const facts = await createDescendantReader(newest, entries, roots)();
+					return facts !== void 0 && !waitForRequesterDescendants(facts, true);
+				},
+				hasUnusedInput: ({ entries }) => checkSavedInputs(readSavedInputRunIds(entries), requester, isUnusedInput),
+				wakeRunIds: [identity.runId, identity.retainedRunId]
+			});
+			if (!covered || !params.isSourceCurrent() || !refreshBatch()) return false;
+			const savedRunId = state.privateInput?.runId;
+			if (covered.length === 0 || !savedRunId) coveredBatches = covered;
+			else {
+				if (!parentOnly && await checkSavedInputs([savedRunId], requester, retireUnusedInput)) {
+					state = {
+						...state,
+						status: "pending",
+						nextAttemptAt: Date.now(),
+						privateInput: void 0
+					};
+					identity = buildIdentity(state);
+					coveredBatches = covered;
+				}
+				if (!params.isSourceCurrent() || !refreshBatch()) return false;
+			}
+		}
+		const { batchKey, runId: directIdempotencyKey } = identity;
+		activeContinuationRunId = directIdempotencyKey;
+		const sourceReceiptAdmission = createRequesterSettleReceiptAdmission({
+			requester,
+			readCurrent: requesterCurrent.readCurrent
+		});
+		let dispatchAccepted = false;
+		const isRequesterCurrent = () => {
+			if (!sourceReceiptAdmission.isRequesterCurrent()) return false;
+			if (dispatchAccepted) return true;
+			if (followup) try {
+				followup.assertCurrent();
+				return true;
+			} catch (error) {
+				if (isOperatorAuthorityUnavailable(error)) throw error;
+				return false;
+			}
+			return isRequesterRunCurrent(getRequesterRun(), directIdempotencyKey);
+		};
+		const areCompletionRowsCurrent = () => {
+			const currentRows = currentCompletionRows(readCurrentBatch() ?? []);
+			return completionRows.every((observed) => currentRows.some((row) => isSameSubagentRunOwner(row, observed)));
+		};
+		const isSourceSessionEffectsAllowed = () => !params.signal?.aborted && params.isSourceCurrent() && preparedFindings.isCurrent() && !isGatewayClosed() && areCompletionRowsCurrent() && isRequesterCurrent() && !isBatchDeliveryClosed();
+		const continuationCaller = captureRequesterContinuationCaller({
+			requesterSessionKey,
+			requesterSessionId: requesterEntry.sessionId,
+			requesterAgentId,
+			batch: settledBatch,
+			rearmGeneration: state.requesterYieldBatch && pendingMembers.length === 0 ? state.rearmGeneration : void 0,
+			runId: directIdempotencyKey,
+			isCurrent: isSourceSessionEffectsAllowed,
+			deliveryRoute: normalizeDeliveryContext(params.requesterOrigin)
+		});
+		const wakeRows = [...completionRows, ...coveredBatches.flat()];
+		const wakeRunIds = [...new Set(wakeRows.flatMap((entry) => entry.requesterSettleWake?.batchRunIds ?? []))];
+		const wakeMembers = readRequesterRuns(wakeRunIds);
+		const readEarlier = pendingMembers.length > 0 || wakeRows.some(needsRequesterSettleFindings) ? [] : currentCompletionRows(wakeMembers).filter((entry) => entry.requesterSettleWake === void 0 && entry.expectsCompletionMessage === true && entry.completionTarget === currentSettledEntry.completionTarget && !needsRequesterSettleFindings(entry) && !isSubagentObligationRetired(entry));
+		const requesterSessionOrigin = continuationCaller.deliveryRoute;
+		const directOrigin = resolveAnnounceOrigin(requesterEntry, requesterSessionOrigin);
+		const liveMessage = buildRequesterSettleWakeMessage({
+			findings: preparedFindings.text,
+			requireVisibleReply,
+			parentOnly,
+			yieldedFinalDeliverable: admissionMarker.yieldedFinalDeliverable,
+			descendantsUnsettled: !pauseNotice && currentDescendants.unsettled,
+			children: [...wakeRows, ...readEarlier],
+			hasRemovedChildren: wakeMembers.length < wakeRunIds.length,
+			pendingMembers,
+			requesterIsSubagent: requesterDepth >= 1,
+			completionChannel: directOrigin?.channel,
+			requesterOrigin: directOrigin
+		});
+		const wakeMessage = state.privateInput?.runId === directIdempotencyKey ? state.privateInput.message : liveMessage;
+		const dispatchState = {
+			...state,
+			privateInput: {
+				runId: directIdempotencyKey,
+				message: wakeMessage,
+				...!parentOnly ? { privateOnly: false } : {}
+			}
+		};
+		const reservedInput = await reserveSubagentControllerSource(settledBatch[0], batchKey, directIdempotencyKey, continuationCaller, {
+			requester,
+			signal: params.signal
+		});
+		if (!reservedInput) return false;
+		if (preparedFindings.turnTainted && wakeMessage === liveMessage) markNetworkChildResult(reservedInput);
+		if (reservedInput.custody.rpcAdopted) return false;
+		controllerInput = reservedInput;
+		params.onControllerInput(reservedInput);
+		const retireUnadoptedInput = () => {
+			if (!reservedInput.custody.rpcAdopted) retireSessionControllerInput(reservedInput);
+		};
+		const settleRevokedBatch = async () => {
+			if (reservedInput.abortSignal.aborted && !reservedInput.custody.rpcAdopted && !dispatchAccepted && params.isSourceCurrent() && isBatchCurrent() && !isBatchDeliveryClosed() && isRequesterCurrent() && !isGatewayClosed()) {
+				await params.transitionBatch(settledBatch, state, refreshBatch);
+				return true;
+			}
+			if (params.signal?.aborted || isAgentRunRestartAbortReason(reservedInput.abortSignal.reason) || isGatewayClosed() || !isBatchCurrent()) return true;
+			const deliveryClosed = isBatchDeliveryClosed();
+			if (!deliveryClosed && isRequesterCurrent()) return false;
+			if (!deliveryClosed && sourceReceiptAdmission.isRequesterCurrent()) {
+				await params.transitionBatch(settledBatch, state, refreshBatch);
+				return true;
+			}
+			await completeBatch(settledBatch, state);
+			return true;
+		};
+		if (isSourceSessionEffectsAllowed() && !pauseNotice && requesterAgentId && state.requesterYieldBatch && state.rearmGeneration !== void 0) transferRequesterFinalAttachment({
+			requesterAgentId,
+			requesterSessionKey,
+			requesterSessionId: requesterEntry.sessionId,
+			batchRunIds,
+			rearmGeneration: state.rearmGeneration,
+			requesterTurnRunId: directIdempotencyKey
+		});
+		let dispatchPrepared = false;
+		const attemptCount = state.status === "dispatching" ? state.attemptCount : Math.max(1, state.attemptCount + 1);
+		let delivery;
+		const waitForRequesterDelivery = !pauseNotice && params.recordRequesterDelivery ? observeSubagentRequesterDelivery(reservedInput, (fact) => params.recordRequesterDelivery(settledBatch, fact, refreshBatch)) : void 0;
+		const acceptDispatch = () => {
+			dispatchAccepted = true;
+			params.onAccepted?.();
+		};
+		try {
+			const requesterDelivery = pauseNotice ? void 0 : {
+				state: "waiting",
+				runId: directIdempotencyKey,
+				at: Date.now(),
+				blockingRunId: reservedInput.mailbox.claim?.inputs.find((source) => source !== reservedInput)?.protocolRunId
+			};
+			const dispatch = () => {
+				const deliver = (requesterCwd) => deliverSubagentAnnouncement({
+					requesterSessionKey,
+					requesterAgentId,
+					...requesterCwd ? { requesterCwd } : {},
+					triggerMessage: wakeMessage,
+					subagentCompletions: pauseNotice ? void 0 : settledCompletions(completionRows),
+					requesterSessionOrigin,
+					directOrigin,
+					sourceSessionKey: batchSessionKeys[0],
+					settleWakeSourceSessionKeys: batchSessionKeys,
+					sourceTool: "subagent_settle",
+					targetRequesterSessionKey: requesterSessionKey,
+					requesterIsSubagent: requesterDepth >= 1,
+					expectsCompletionMessage: false,
+					...requesterBinding,
+					...!pauseNotice && requireVisibleReply ? { requireVisibleReply } : {},
+					directIdempotencyKey,
+					signal: params.signal,
+					resolveGatewayContext,
+					isSourceSessionEffectsAllowed,
+					sourceReceiptAdmission,
+					controllerInput: reservedInput,
+					onAccepted: acceptDispatch,
+					onExecutionStarted: acceptDispatch,
+					onBeforeDispatch: async () => {
+						await params.transitionBatch(settledBatch, {
+							...dispatchState,
+							batchRunIds: pauseNotice ? dispatchState.batchRunIds : batchRunIds.concat(closedRunIds).toSorted(),
+							status: "dispatching",
+							attemptCount,
+							nextAttemptAt: void 0,
+							lastError: void 0
+						}, refreshBatch, requesterDelivery);
+						dispatchPrepared = true;
+					}
+				});
+				if (!isSourceSessionEffectsAllowed()) throw new SubagentCompletionSourceChangedError("Requester completion source changed before continuation admission.");
+				return subagentRuns.runWithCompletionBatchAuthority(settledBatch, (authority, requesterCwd) => authority?.requesterOrigin || authority?.runtimePolicySessionKey ? authority.runWithRequester(() => deliver(requesterCwd)) : deliver(requesterCwd));
+			};
+			try {
+				delivery = await deliverGoalCommandResult({
+					sessionKey: requesterSessionKey,
+					runId: directIdempotencyKey
+				}, () => withSubagentProgressDraft(settledBatch, directIdempotencyKey, () => followup ? withFollowupSuccessor(followup.successor(settledBatch, directIdempotencyKey, () => {
+					if (!isSourceSessionEffectsAllowed()) throw new Error("Followup completion cohort changed.");
+				}), dispatch) : dispatch()));
+			} finally {
+				await waitForRequesterDelivery?.();
+			}
+		} catch (error) {
+			retireUnadoptedInput();
+			if (!dispatchPrepared) throw error;
+			if (await settleRevokedBatch()) return false;
+			delivery = {
+				delivered: false,
+				path: "none",
+				error: summarizeDeliveryError(error)
+			};
+		}
+		if (delivery.path !== "queued") retireUnadoptedInput();
+		const currentBatch = readCurrentBatch() ?? settledBatch;
+		const settledDelivery = resolveRequesterDeliveryOutcome(currentBatch, delivery);
+		if (!settledDelivery.delivered && (delivery.reason === "gateway_restarting" || isGatewayRestartDraining() || await settleRevokedBatch() || delivery.path === "queued")) return false;
+		try {
+			if (delivery.delivered) for (const batch of coveredBatches) await settleCoveredBatch(batch, requester);
+		} finally {
+			await completeBatch(settledBatch, state, delivery, requesterEntry.sessionId, directIdempotencyKey);
+		}
+		return settledDelivery.delivered;
+	} finally {
+		if (controllerInput) settleRetiredSubagentControllerInput(controllerInput);
+		if (controllerInput?.custody.rpcAdopted) controllerInput.settlement.promise.then(requesterCurrent.release, requesterCurrent.release);
+		else requesterCurrent.release();
+	}
+}
+
+export { maybeWakeRequesterAfterAllChildrenSettled };

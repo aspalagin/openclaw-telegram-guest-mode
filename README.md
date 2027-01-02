@@ -5,6 +5,35 @@ Portable patch layer that adds Telegram Bot API guest-query support
 to OpenClaw. The [stable 1.5.5 release](https://github.com/aspalagin/openclaw-telegram-guest-mode/releases/tag/v1.5.5)
 targets OpenClaw `2026.10.9`, `2026.11.1` and `2026.11.3`.
 
+## OpenClaw 2026.12.27 — 1.8.0-beta.1
+
+**Experimental.** Use a disposable standalone copy of `openclaw@2026.12.27`
+and trusted callers only. Keep the backup outside the package. Guest Mode
+shares files with Threaded Mode and Rich Media, so use a separate clean copy
+for this kit. The ordinary installer and `--allow-untested` use a different plan.
+
+```bash
+npm run dry-run:12.27 -- --package-root /path/to/copy
+npm run apply:12.27 -- --package-root /path/to/copy --backup-dir /path/to/existing-backups
+npm run check:installed:12.27 -- --package-root /path/to/copy
+npm run test:12.27 -- /path/to/copy/dist
+```
+
+The [installer](scripts/guest-2026-12-27.mjs) verifies 22 targets and four
+read-only dependencies against the [manifest](lib/plan-2026.12.27.json).
+To roll back, restore all 22 backed-up `.mjs` files to `dist/`. The backup
+manifest lists the original and installed hashes.
+
+Guest requests still require a user identity and DM authorization. A restart
+loses in-flight query bindings. Attachments require an authorized local path
+and a separate numeric `mediaStagingChatId`. The staging chat keeps a copy.
+Guest sends cannot include ClawHub recommendations. Keep Guest Mode disabled
+for untrusted callers pending live validation.
+
+The offline tests cover denied requests, mixed batches, late answers, delivery
+suppression and attachment routing with a simulated Telegram transport.
+See the [port notes](HOTFIX_NOTES.md#20261227--180-beta1) for the limits.
+
 ## OpenClaw 2026.12.21 — 1.7.0-beta.1
 
 **Experimental. No functional tests or CI runs for this port.** Only the
