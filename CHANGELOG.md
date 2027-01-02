@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0-beta.1 — 2027-01-02
+
+- Add an opt-in installer for OpenClaw 2026.12.27 with 22 pinned targets and four pinned dependencies.
+- Keep DM authorization, automatic delivery suppression and query ownership across the new Telegram, command and settle paths.
+- Add offline checks for denied requests, late and mixed replies, local media access, staging and deduplication. Retain all previous version commands.
+
 ## 1.7.0-beta.1 — 2026-12-27
 
 - Add an opt-in, hash-pinned installer for the OpenClaw 2026.12.21 npm package.

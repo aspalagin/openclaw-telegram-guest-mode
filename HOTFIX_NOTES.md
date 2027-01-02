@@ -25,6 +25,29 @@ and the real guest registry, including a newer query arriving before delivery.
 
 ## December 2026 compatibility checks
 
+### 2026.12.27 — 1.8.0-beta.1
+
+The [versioned installer](scripts/guest-2026-12-27.mjs) retains the December
+plan format and the 2026.12.21 follow-up fix. Eight of the 39 steps use
+[2026.12.27 modules](modules-dec/2026.12.27/).
+
+- Ingress keeps both DM access checks and the new native link-start rule.
+- The command sender respects `automaticDeliverySuppression`. Guest replies
+  use the bound inline message and keep the original receipt handling.
+- The settle wake binds the final upstream turn ID. It refuses mixed or
+  incomplete frozen batches and excludes guest turns from shared yield wakes.
+  The message builder preserves read-result summaries. The announce guard
+  still precedes durable queueing when the direct sender runs in a callback.
+- The new message action runner can look up recommendations before sending.
+  Guest actions reject these requests before lookup. Plain local attachments
+  still require the original chat, thread, account and an active file grant.
+  Three helper filenames changed. `bounded-read-file` stayed byte-identical.
+
+The offline checks exercise installed code with synthetic callers, file
+handles and Telegram responses. They do not cover a live bot, crash recovery,
+or installing multiple kits on shared files. The stable test suite targets
+the earlier stable media path. Use `test:12.27` for the December staging path.
+
 ### 2026.12.21 — 1.7.0-beta.1 (installer checks only)
 
 Use [the versioned commands](README.md#openclaw-20261221--170-beta1). The
